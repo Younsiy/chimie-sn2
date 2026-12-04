@@ -770,6 +770,18 @@ $$x = \frac{-b + \sqrt{b^2 - 4ac}}{2a}$$
 **Henderson-Hasselbalch :** $\text{pH} = \text{p}K_a + \log\frac{[\text{base conj.}]}{[\text{acide}]} = \text{p}K_a + \log\frac{n_{\text{base}}}{n_{\text{acide}}}$
 **Ajout d'acide fort ou de base forte :** réaction complète d'abord (tableau I – R – F en moles), puis Henderson-Hasselbalch.
 **Choix d'un tampon :** p$K_a$ le plus proche du pH voulu.
+**Titrages :** au point d'équivalence, $n(\ce{H+})$ donnés par l'acide = $n(\ce{OH-})$. Quatre zones : départ (acide ou base seul) ; avant l'équivalence (tampon) ; point d'équivalence (fort/fort : pH = 7 ; acide faible : base conjuguée seule, pH &gt; 7 ; base faible : acide conjugué seul, pH &lt; 7) ; après (excès du titrant). À la demi-équivalence : pH = p$K_a$.
+**Indicateur :** sa zone de virage doit contenir le pH du point d'équivalence (partie verticale de la courbe).
+        </div>
+        <div class="box blue" data-render>
+<div class="box-title">Chapitre 6 — Oxydoréduction</div>
+**Nombres d'oxydation :** élément libre = 0 ; ion monoatomique = sa charge (Na, K : +1 ; Ca, Mg : +2) ; O = −2 (peroxydes : −1) ; H = +1 (avec un métal : −1) ; F = −1 ; somme = 0 (molécule) ou charge (ion).
+**Oxydant** : gagne des électrons (se réduit). **Réducteur** : perd des électrons (s'oxyde). Anode = oxydation ; cathode = réduction.
+**Fem standard :** $\epsilon^{\circ}_{\text{cell}} = \epsilon^{\circ}_{\text{cathode}} - \epsilon^{\circ}_{\text{anode}}$ ; spontanée si positive. Multiplier une demi-réaction ne change pas $\epsilon^{\circ}$.
+**Règle de la diagonale :** dans le tableau 6.2, une espèce de gauche (oxydant) réagit avec une espèce de droite (réducteur) placée plus bas qu'elle.
+**Nernst (25 °C) :** $\epsilon = \epsilon^{\circ} - \frac{0,0592}{n}\log Q = \epsilon^{\circ} - \frac{0,0257}{n}\ln Q$ (solides absents de Q ; gaz en atm).
+**Diagramme de cellule :** anode | solution || solution | cathode (Pt si les deux formes sont en solution ou gazeuses).
+**Potentiels du tableau 6.2 utilisés dans les exercices (V) :** {{F2}}/{{F-}} 2,87 ; {{MnO4-}}/{{Mn^{2+}}} 1,51 ; {{Au^{3+}}}/Au 1,50 ; {{Cl2}}/{{Cl-}} 1,36 ; {{O2}}/{{H2O}} (acide) 1,23 ; {{Br2}}/{{Br-}} 1,07 ; {{Ag+}}/Ag 0,80 ; {{Fe^{3+}}}/{{Fe^{2+}}} 0,77 ; {{O2}}/{{OH-}} (basique) 0,40 ; {{Cu^{2+}}}/Cu 0,34 ; {{Cu^{2+}}}/{{Cu+}} 0,15 ; {{H+}}/{{H2}} 0,00 ; {{Pb^{2+}}}/Pb −0,13 ; {{Sn^{2+}}}/Sn −0,14 ; {{Ni^{2+}}}/Ni −0,26 ; {{Cd^{2+}}}/Cd −0,40 ; {{Fe^{2+}}}/Fe −0,45 ; {{Cr^{3+}}}/Cr −0,74 ; {{Zn^{2+}}}/Zn −0,76 ; {{Mg^{2+}}}/Mg −2,37 ; {{Ca^{2+}}}/Ca −2,87.
         </div>
         <div class="box-title" style="margin-top:6px">Tableau 4.2 (p. 167, Chang 6<sup>e</sup> éd.) — K<sub>a</sub> à 25 &deg;C</div>
         <table class="data-table">
@@ -1029,7 +1041,7 @@ $\vec{E} = -\left(\frac{\partial V}{\partial x}\vec{i} + \frac{\partial V}{\part
   <!-- ===================== MODALE : FORMULES DE PROBABILITÉS ===================== -->
   <div id="refModalProba" class="modal" onclick="if(event.target===this) closeModal('refModalProba')">
     <div class="modal-card wide">
-      <div class="modal-head"><h3>Formules fournies à l'examen 3</h3><button class="tb-btn" style="width:auto;padding:0 .6rem;font-weight:600" onclick="document.getElementById('probaTableZ').scrollIntoView({behavior:'smooth'})">Table Z</button><button class="tb-btn" style="width:auto;padding:0 .6rem;font-weight:600" onclick="document.getElementById('probaTableT').scrollIntoView({behavior:'smooth'})">Table t</button><button class="tb-btn" onclick="closeModal('refModalProba')" aria-label="Fermer"><span data-ic="x"></span></button></div>
+      <div class="modal-head"><h3>Formules fournies à l'examen 3</h3><button class="tb-btn" style="width:auto;padding:0 .6rem;font-weight:600" onclick="document.getElementById('probaTableZ').scrollIntoView({behavior:'smooth'})">Table Z</button><button class="tb-btn" style="width:auto;padding:0 .6rem;font-weight:600" onclick="document.getElementById('probaTableT').scrollIntoView({behavior:'smooth'})">Table t</button><button class="tb-btn" style="width:auto;padding:0 .6rem;font-weight:600" onclick="document.getElementById('probaTableKhi2').scrollIntoView({behavior:'smooth'})">Table &chi;<sup>2</sup></button><button class="tb-btn" onclick="closeModal('refModalProba')" aria-label="Fermer"><span data-ic="x"></span></button></div>
       <div class="modal-body selectable">
         <p style="margin:0 0 .6rem;font-size:.95em">Voici seulement les formules fournies durant l'examen #3 (guide d'étude), plus les deux tables. Les autres formules sont à connaître par cœur.</p>
         <div class="ref-grid">
@@ -1055,6 +1067,15 @@ $$n = \frac{z_{\alpha/2}^{2}\,N p(1 - p)}{(N - 1)(ME)^{2} + z_{\alpha/2}^{2}\,p(
         <div class="box slate" data-render>
 **Note 1 :** Assumez que vous devez connaître toutes les formules nécessaires pour faire les exercices et qui sont absentes de cette page.
 **Note 2 :** Avec ces formules, vous aurez aussi une feuille avec une table de loi normale centrée réduite au recto et une table de loi de Student au verso.
+        </div>
+        <div class="box green" data-render>
+<div class="box-title">Tests d'hypothèses (notes de cours C5.2 et C5.3)</div>
+**Les 7 étapes :** 1) formulation des hypothèses $H_{0}$ et $H_{1}$ ; 2) choix du seuil $\alpha$ ; 3) vérification des conditions ; 4) valeur critique ; 5) règle de décision ; 6) calcul de la statistique ; 7) décision et conclusion.
+**Moyenne :** $n \geq 30$ : $z = \frac{\bar{x} - \mu_{0}}{s/\sqrt{n}}$ (loi normale) ; $n &lt; 30$, population normale : $t = \frac{\bar{x} - \mu_{0}}{s/\sqrt{n}}$, loi de Student à $\nu = n - 1$.
+**Proportion :** conditions $n \geq 30$, $n\pi_{0} \geq 5$, $n(1 - \pi_{0}) \geq 5$ ; $z = \frac{p - \pi_{0}}{\sqrt{\pi_{0}(1 - \pi_{0})/n}}$.
+**Valeur critique :** unilatéral à gauche $-z_{\alpha}$ ; à droite $z_{\alpha}$ ; bilatéral $\pm z_{\alpha/2}$ (même chose avec $t_{\alpha ;\, n-1}$). Ex. : 1,645 (5 %, un côté) ; 1,96 (5 %, deux côtés) ; 2,05 (2 %, un côté) ; 2,33 (1 %, un côté) ; 2,575 (1 %, deux côtés).
+**Khi carré (indépendance) :** $H_{0}$ : les variables sont indépendantes ; $H_{1}$ : elles sont liées. $f_{t} = \frac{(\text{total de la ligne})(\text{total de la colonne})}{\text{grand total}}$, condition $f_{t} \geq 5$ partout. $\chi^{2} = \sum\frac{(f_{o} - f_{t})^{2}}{f_{t}}$, $\nu = (\text{nb de lignes} - 1)(\text{nb de colonnes} - 1)$ ; on rejette $H_{0}$ si $\chi^{2} \geq \chi^{2}_{\alpha ;\, \nu}$.
+**Conclusion :** « Sur la base de l'échantillon, au seuil de … et en vertu de la règle de décision, on (rejette / ne rejette pas) l'hypothèse nulle. Il (y a lieu / n'y a pas lieu) de penser que … »
         </div>
         <div class="box-title" id="probaTableZ" style="margin-top:10px">Table 1 · Loi normale centrée réduite N(0 ; 1) : aire P(0 ≤ Z ≤ z)</div>
         <p style="margin:.3rem 0;font-size:.9em">La ligne donne l'unité et la 1<sup>re</sup> décimale de z, la colonne donne la 2<sup>e</sup> décimale. Exemple : P(0 ≤ Z ≤ 1,73) → ligne 1,7, colonne 0,03 → 0,4582. Pour z ≥ 4 : ≈ 0,5000.</p>
@@ -1152,7 +1173,31 @@ $$n = \frac{z_{\alpha/2}^{2}\,N p(1 - p)}{(N - 1)(ME)^{2} + z_{\alpha/2}^{2}\,p(
           </tbody>
         </table>
         </div>
-      </div>
+        <div class="box-title" id="probaTableKhi2" style="margin-top:14px">Table 3 · Loi du khi carré : &chi;<sup>2</sup><sub>&alpha; ; &nu;</sub> (aire &alpha; à droite), &nu; = (lignes − 1)(colonnes − 1)</div>
+        <p style="margin:.3rem 0;font-size:.9em">Table des notes de cours (C5.3). Le test d'indépendance est toujours unilatéral à droite : on rejette H<sub>0</sub> si &chi;<sup>2</sup> &ge; &chi;<sup>2</sup><sub>&alpha; ; &nu;</sub>. Exemple : &alpha; = 5 %, &nu; = 4 → 9,488. (Dans la table imprimée des notes, à la ligne 16, les colonnes 0,025 et 0,02 sont inversées ; ici elles sont remises dans l'ordre.)</p>
+        <div style="overflow-x:auto">
+        <table class="data-table" style="font-size:.85em">
+          <thead><tr><th>&nu;</th><th>&alpha; = 0,1</th><th>&alpha; = 0,05</th><th>&alpha; = 0,025</th><th>&alpha; = 0,02</th><th>&alpha; = 0,01</th><th>&alpha; = 0,005</th></tr></thead>
+          <tbody>
+            <tr><th>1</th><td>2,706</td><td>3,841</td><td>5,024</td><td>5,412</td><td>6,635</td><td>7,879</td></tr>
+            <tr><th>2</th><td>4,605</td><td>5,991</td><td>7,378</td><td>7,824</td><td>9,210</td><td>10,597</td></tr>
+            <tr><th>3</th><td>6,251</td><td>7,815</td><td>9,348</td><td>9,837</td><td>11,345</td><td>12,838</td></tr>
+            <tr><th>4</th><td>7,779</td><td>9,488</td><td>11,143</td><td>11,668</td><td>13,277</td><td>14,860</td></tr>
+            <tr><th>5</th><td>9,236</td><td>11,070</td><td>12,833</td><td>13,388</td><td>15,086</td><td>16,750</td></tr>
+            <tr><th>6</th><td>10,645</td><td>12,592</td><td>14,449</td><td>15,033</td><td>16,812</td><td>18,548</td></tr>
+            <tr><th>7</th><td>12,017</td><td>14,067</td><td>16,013</td><td>16,622</td><td>18,475</td><td>20,278</td></tr>
+            <tr><th>8</th><td>13,362</td><td>15,507</td><td>17,535</td><td>18,168</td><td>20,090</td><td>21,955</td></tr>
+            <tr><th>9</th><td>14,684</td><td>16,919</td><td>19,023</td><td>19,679</td><td>21,666</td><td>23,589</td></tr>
+            <tr><th>10</th><td>15,987</td><td>18,307</td><td>20,483</td><td>21,161</td><td>23,209</td><td>25,188</td></tr>
+            <tr><th>11</th><td>17,275</td><td>19,675</td><td>21,920</td><td>22,618</td><td>24,725</td><td>26,757</td></tr>
+            <tr><th>12</th><td>18,549</td><td>21,026</td><td>23,337</td><td>24,054</td><td>26,217</td><td>28,300</td></tr>
+            <tr><th>13</th><td>19,812</td><td>22,362</td><td>24,736</td><td>25,472</td><td>27,688</td><td>29,819</td></tr>
+            <tr><th>14</th><td>21,064</td><td>23,685</td><td>26,119</td><td>26,873</td><td>29,141</td><td>31,319</td></tr>
+            <tr><th>15</th><td>22,307</td><td>24,996</td><td>27,488</td><td>28,259</td><td>30,578</td><td>32,801</td></tr>
+            <tr><th>16</th><td>23,542</td><td>26,296</td><td>28,845</td><td>29,633</td><td>32,000</td><td>34,267</td></tr>
+          </tbody>
+        </table>
+        </div>      </div>
     </div>
   </div>
 
@@ -3821,6 +3866,629 @@ But : $n(\ce{CH3COOH}) = 0,20$ mol et $n(\ce{CH3COO-}) = 0,20$ mol dans 1,0 L.
 a) Mélange direct : 500 mL de {{CH3COOH}} 0,40 mol/L (0,20 mol) + 500 mL de {{CH3COONa}} 0,40 mol/L (0,20 mol).
 b) $\ce{CH3COOH + NaOH -> CH3COONa + H2O}$ : 0,20 mol de NaOH transforme 0,20 mol de {{CH3COOH}} en 0,20 mol de {{CH3COONa}}. Il faut donc partir de 0,40 mol de {{CH3COOH}} : 500 mL de {{CH3COOH}} 0,80 mol/L + 500 mL de NaOH 0,40 mol/L.
 c) $\ce{CH3COONa + HCl -> CH3COOH + NaCl}$ : 0,20 mol de HCl transforme 0,20 mol de {{CH3COONa}} en 0,20 mol de {{CH3COOH}}. Il faut donc partir de 0,40 mol de {{CH3COONa}} : 500 mL de {{CH3COONa}} 0,80 mol/L + 500 mL de HCl 0,40 mol/L.
+
+=== ch5-ex5.5 | 5 | Titrage d'un acide fort par une base forte | interne | Exercice 5.5 (p. 210)
+Q:
+Combien de millilitres d'une solution de {{H2SO4}} 1,28 mol/L sont nécessaires pour neutraliser 60,2 mL d'une solution de KOH 0,427 mol/L?
+A:
+10,0 mL (le corrigé du manuel donne 10,1 mL ; le calcul donne 10,04 mL)
+H:
+Au point d'équivalence, les moles de {{H+}} données par l'acide égalent les moles de {{OH-}}. {{H2SO4}} est un diacide : 1 mol de {{H2SO4}} neutralise 2 mol de KOH.
+S:
+Réaction de neutralisation : $\ce{H2SO4(aq) + 2KOH(aq) -> K2SO4(aq) + 2H2O(l)}$
+1) Moles de KOH :
+$$n(\ce{KOH}) = (0,427\u{mol/L})(0,0602\u{L}) = 2,571\times10^{-2}\u{mol}$$
+2) Rapport 1 : 2 (un {{H2SO4}} pour deux KOH) :
+$$n(\ce{H2SO4}) = \frac{2,571\times10^{-2}\u{mol}}{2} = 1,285\times10^{-2}\u{mol}$$
+3) Volume d'acide :
+$$V = \frac{n}{C} = \frac{1,285\times10^{-2}\u{mol}}{1,28\u{mol/L}} = 1,004\times10^{-2}\u{L} = 10,0\u{mL}$$
+Remarque : le corrigé du manuel (p. 318) donne 10,1 mL ; avec les données de l'énoncé, le calcul donne 10,04 mL, donc 10,0 mL.
+
+=== ch5-p18 | 5 | Titrage d'un acide fort par une base forte | probleme | Problème 18 (p. 244)
+Q:
+Il a fallu 17,4 mL d'une solution de HCl 0,312 mol/L pour neutraliser 25,00 mL d'une solution de NaOH. Calculez la concentration molaire volumique du NaOH.
+A:
+0,217 mol/L
+H:
+HCl et NaOH réagissent mole pour mole : au point d'équivalence, $n(\ce{HCl}) = n(\ce{NaOH})$.
+S:
+$\ce{HCl(aq) + NaOH(aq) -> NaCl(aq) + H2O(l)}$ : rapport 1 : 1.
+$$n(\ce{HCl}) = (0,312\u{mol/L})(0,0174\u{L}) = 5,43\times10^{-3}\u{mol} = n(\ce{NaOH})$$
+$$C(\ce{NaOH}) = \frac{n}{V} = \frac{5,43\times10^{-3}\u{mol}}{0,02500\u{L}} = 0,217\u{mol/L}$$
+
+=== ch5-p19 | 5 | Titrage d'un acide fort par une base forte | probleme | Problème 19 (p. 244)
+Q:
+Calculez le volume en millilitres d'une solution de NaOH à 1,420 mol/L nécessaire pour le titrage de chacune des solutions suivantes.
+a) 25,00 mL d'une solution de HCl à 2,430 mol/L
+b) 25,00 mL d'une solution de {{H2SO4}} à 4,500 mol/L
+c) 25,00 mL d'une solution de {{H3PO4}} à 1,500 mol/L
+A:
+a) 42,78 mL b) 158,5 mL c) 79,23 mL
+H:
+Chaque H acide est neutralisé par un {{OH-}} : HCl en a 1, {{H2SO4}} en a 2, {{H3PO4}} en a 3. Donc $n(\ce{NaOH}) = (\text{nombre de H acides}) \times n(\text{acide})$.
+S:
+a) $\ce{HCl + NaOH -> NaCl + H2O}$ (rapport 1 : 1)
+$$n(\ce{NaOH}) = n(\ce{HCl}) = (2,430\u{mol/L})(0,02500\u{L}) = 0,06075\u{mol}$$
+$$V = \frac{0,06075\u{mol}}{1,420\u{mol/L}} = 0,04278\u{L} = 42,78\u{mL}$$
+b) $\ce{H2SO4 + 2NaOH -> Na2SO4 + 2H2O}$ (rapport 1 : 2)
+$$n(\ce{NaOH}) = 2 \times (4,500\u{mol/L})(0,02500\u{L}) = 2 \times 0,1125 = 0,2250\u{mol}$$
+$$V = \frac{0,2250\u{mol}}{1,420\u{mol/L}} = 0,1585\u{L} = 158,5\u{mL}$$
+c) $\ce{H3PO4 + 3NaOH -> Na3PO4 + 3H2O}$ (rapport 1 : 3)
+$$n(\ce{NaOH}) = 3 \times (1,500\u{mol/L})(0,02500\u{L}) = 3 \times 0,03750 = 0,1125\u{mol}$$
+$$V = \frac{0,1125\u{mol}}{1,420\u{mol/L}} = 0,07923\u{L} = 79,23\u{mL}$$
+
+=== ch5-p21 | 5 | Titrage d'un acide fort par une base forte | probleme | Problème 21 (p. 244)
+Q:
+Un échantillon de 0,2688 g d'un monoacide neutralise 16,4 mL d'une solution de KOH 0,081 33 mol/L. Calculez la masse molaire de l'acide.
+A:
+202 g/mol
+H:
+Monoacide : au point d'équivalence, $n(\text{acide}) = n(\ce{KOH})$. Puis $M = \frac{m}{n}$.
+S:
+$\ce{HA + KOH -> KA + H2O}$ (rapport 1 : 1)
+$$n(\ce{KOH}) = (0,081\,33\u{mol/L})(0,0164\u{L}) = 1,334\times10^{-3}\u{mol} = n(\ce{HA})$$
+$$M = \frac{m}{n} = \frac{0,2688\u{g}}{1,334\times10^{-3}\u{mol}} = 202\u{g/mol}$$
+
+=== ch5-ndc1 | 5 | Titrage d'un acide fort par une base forte | supp | Exercice 1 : courbe de titrage acide fort par une base forte
+Q:
+À 25 mL d'acide perchlorique ({{HClO4}}, acide fort) 0,01 M, on ajoute à la burette des quantités croissantes de soude (NaOH) 0,01 M.
+a) Calculer le pH de la solution acide initiale.
+b) Calculer le pH de la solution après addition de 12,0 mL de NaOH.
+c) Calculer le pH de la solution après addition de 25,0 mL de NaOH.
+d) Calculer le pH de la solution après addition de 28,0 mL de NaOH.
+A:
+a) 2,00 b) 2,45 c) 7,00 d) 10,75 (la liste donne 10,76 : écart d'arrondi)
+H:
+Acide fort + base forte : réaction complète (tableau I-R-F en moles), puis pH avec le réactif en excès divisé par le volume total. Au point d'équivalence, le sel formé est neutre.
+S:
+Moles d'acide au départ : $n(\ce{H3O+}) = (0,01\u{mol/L})(0,025\u{L}) = 2,5\times10^{-4}\u{mol}$. Réaction : $\ce{H3O+ + OH- -> 2H2O}$.
+a) Acide fort, dissociation complète : $[\ce{H3O+}] = 0,01$ mol/L.
+$$\text{pH} = -\log(0,01) = 2,00$$
+b) $n(\ce{OH-}) = (0,01\u{mol/L})(0,0120\u{L}) = 1,2\times10^{-4}\u{mol}$
+| | {{H3O+}} | {{OH-}} |
+| I | 2,5 × 10^{−4} | 1,2 × 10^{−4} |
+| R | −1,2 × 10^{−4} | −1,2 × 10^{−4} |
+| F | 1,3 × 10^{−4} | 0 |
+Volume total : 25,0 + 12,0 = 37,0 mL.
+$$[\ce{H3O+}] = \frac{1,3\times10^{-4}\u{mol}}{0,0370\u{L}} = 3,51\times10^{-3}\u{mol/L} \;\Rightarrow\; \text{pH} = -\log(3,51\times10^{-3}) = 2,45$$
+c) $n(\ce{OH-}) = (0,01)(0,0250) = 2,5\times10^{-4}$ mol $= n(\ce{H3O+})$ : c'est le point d'équivalence. Il ne reste que {{NaClO4}}, un sel neutre ({{Na+}} vient d'une base forte et {{ClO4-}} d'un acide fort) : pH = 7,00.
+d) $n(\ce{OH-}) = (0,01)(0,0280) = 2,8\times10^{-4}\u{mol}$
+| | {{H3O+}} | {{OH-}} |
+| I | 2,5 × 10^{−4} | 2,8 × 10^{−4} |
+| R | −2,5 × 10^{−4} | −2,5 × 10^{−4} |
+| F | 0 | 3,0 × 10^{−5} |
+Volume total : 25,0 + 28,0 = 53,0 mL.
+$$[\ce{OH-}] = \frac{3,0\times10^{-5}\u{mol}}{0,0530\u{L}} = 5,66\times10^{-4}\u{mol/L} \;\Rightarrow\; \text{pOH} = 3,25$$
+$$\text{pH} = 14,00 - 3,25 = 10,75$$
+
+=== ch5-ex5.6 | 5 | Titrage d'un ac. faible par une base forte | interne | Exercice 5.6 (p. 214)
+Q:
+Exactement 100 mL d'acide nitreux ({{HNO2}}) 0,10 mol/L sont titrés avec une solution de NaOH 0,10 mol/L. Calculez le pH dans les cas suivants.
+a) Au point de départ (0 mL de base ajoutée)
+b) Après l'addition de 80 mL de base
+c) Au point d'équivalence
+d) Après l'addition de 105 mL de base
+A:
+a) 2,19 (2,17 avec l'approximation) b) 3,95 c) 8,02 d) 11,39
+H:
+Quatre zones : acide faible seul (I-R-E) ; zone tampon (I-R-F en moles, puis Henderson-Hasselbalch) ; point d'équivalence (base conjuguée seule, $K_b = \frac{K_e}{K_a}$) ; après l'équivalence (excès de {{OH-}}).
+S:
+$K_a(\ce{HNO2}) = 4,5\times10^{-4}$ (tableau 4.2) et $n(\ce{HNO2}) = (0,10\u{mol/L})(0,100\u{L}) = 0,010\u{mol}$. Point d'équivalence : 100 mL de NaOH.
+a) Acide faible seul :
+| | [{{HNO2}}] | [{{H3O+}}] | [{{NO2-}}] |
+| I | 0,10 | 0 | 0 |
+| R | −x | +x | +x |
+| E | 0,10 − x | x | x |
+Test : $\frac{C_i}{K_a} = \frac{0,10}{4,5\times10^{-4}} = 222 \geq 100$ : l'approximation est permise.
+$$x = \sqrt{(4,5\times10^{-4})(0,10)} = 6,7\times10^{-3}\u{mol/L} \;\Rightarrow\; \text{pH} = 2,17$$
+Le manuel ne fait pas l'approximation et résout l'équation du 2e degré $x^{2} + 4,5\times10^{-4}x - 4,5\times10^{-5} = 0$ :
+$$x = \frac{-4,5\times10^{-4} + \sqrt{(4,5\times10^{-4})^{2} + 4(4,5\times10^{-5})}}{2} = 6,49\times10^{-3}\u{mol/L} \;\Rightarrow\; \text{pH} = 2,19$$
+b) 80 mL de base : $n(\ce{OH-}) = (0,10)(0,080) = 0,0080$ mol. $\ce{HNO2 + OH- -> NO2- + H2O}$
+| | {{HNO2}} | {{OH-}} | {{NO2-}} |
+| I | 0,010 | 0,0080 | 0 |
+| R | −0,0080 | −0,0080 | +0,0080 |
+| F | 0,0020 | 0 | 0,0080 |
+Il reste un acide faible et sa base conjuguée : c'est un tampon. $\text{p}K_a = -\log(4,5\times10^{-4}) = 3,35$.
+$$\text{pH} = 3,35 + \log\frac{0,0080}{0,0020} = 3,35 + 0,60 = 3,95$$
+c) Point d'équivalence (100 mL de base) : tout le {{HNO2}} devient {{NO2-}}, dans 200 mL.
+$$[\ce{NO2-}] = \frac{0,010\u{mol}}{0,200\u{L}} = 0,050\u{mol/L} \qquad K_b = \frac{K_e}{K_a} = \frac{1,0\times10^{-14}}{4,5\times10^{-4}} = 2,2\times10^{-11}$$
+$\ce{NO2- + H2O <=> HNO2 + OH-}$ : I-R-E avec $x = [\ce{OH-}]$, et $\frac{C_i}{K_b}$ très grand, donc approximation permise.
+$$x = \sqrt{(2,2\times10^{-11})(0,050)} = 1,05\times10^{-6}\u{mol/L} \;\Rightarrow\; \text{pOH} = 5,98 \;\Rightarrow\; \text{pH} = 8,02$$
+Le pH est supérieur à 7 parce que la base conjuguée d'un acide faible réagit avec l'eau.
+d) 105 mL : $n(\ce{OH-}) = (0,10)(0,105) = 0,0105$ mol ; excès de $0,0105 - 0,010 = 5\times10^{-4}$ mol dans 205 mL.
+$$[\ce{OH-}] = \frac{5\times10^{-4}\u{mol}}{0,205\u{L}} = 2,44\times10^{-3}\u{mol/L} \;\Rightarrow\; \text{pOH} = 2,61 \;\Rightarrow\; \text{pH} = 11,39$$
+
+=== ch5-p22 | 5 | Titrage d'un ac. faible par une base forte | probleme | Problème 22 (p. 244)
+Q:
+On a dissous 0,1276 g d'un monoacide faible HA dans 25,0 mL d'eau et on l'a titré avec une solution de NaOH 0,0633 mol/L. Il a fallu 18,4 mL de cette base pour atteindre le point d'équivalence.
+a) Calculez la masse molaire de l'acide.
+b) Après avoir ajouté 10,0 mL de la base pendant le titrage, le pH était 5,87. Quelle est la valeur de $K_a$ pour l'acide inconnu?
+A:
+a) 110 g/mol b) $K_a$ = 1,6 × 10^{−6}
+H:
+a) Au point d'équivalence, $n(\ce{HA}) = n(\ce{NaOH})$, puis $M = \frac{m}{n}$. b) Avant l'équivalence, on a un tampon : I-R-F en moles, puis Henderson-Hasselbalch pour trouver p$K_a$.
+S:
+a) $$n(\ce{NaOH}) = (0,0633\u{mol/L})(0,0184\u{L}) = 1,165\times10^{-3}\u{mol} = n(\ce{HA})$$
+$$M = \frac{0,1276\u{g}}{1,165\times10^{-3}\u{mol}} = 110\u{g/mol}$$
+b) $n(\ce{OH-}) = (0,0633)(0,0100) = 6,33\times10^{-4}$ mol. $\ce{HA + OH- -> A- + H2O}$
+| | HA | {{OH-}} | {{A-}} |
+| I | 1,165 × 10^{−3} | 6,33 × 10^{−4} | 0 |
+| R | −6,33 × 10^{−4} | −6,33 × 10^{−4} | +6,33 × 10^{−4} |
+| F | 5,32 × 10^{−4} | 0 | 6,33 × 10^{−4} |
+Mélange tampon (même volume pour HA et {{A-}}) :
+$$5,87 = \text{p}K_a + \log\frac{6,33\times10^{-4}}{5,32\times10^{-4}} = \text{p}K_a + 0,076$$
+$$\text{p}K_a = 5,87 - 0,076 = 5,79 \;\Rightarrow\; K_a = 10^{-5,79} = 1,6\times10^{-6}$$
+
+=== ch5-p23 | 5 | Titrage d'un ac. faible par une base forte | probleme | Problème 23 (p. 244)
+Q:
+On prépare une solution en mélangeant 500 mL de NaOH 0,167 mol/L avec 500 mL de {{CH3COOH}} 0,100 mol/L à 25 °C. Calculez les concentrations à l'équilibre de {{H3O+}}, {{CH3COOH}}, {{CH3COO-}}, {{OH-}} et {{Na+}}.
+A:
+[{{H3O+}}] = 3,0 × 10^{−13} mol/L ; [{{CH3COOH}}] = 8,4 × 10^{−10} mol/L ; [{{CH3COO-}}] = 0,0500 mol/L ; [{{OH-}}] = 0,0335 mol/L ; [{{Na+}}] = 0,0835 mol/L
+H:
+Réaction complète d'abord (I-R-F en moles) : la base forte est en excès. Volume total 1,000 L. Puis $[\ce{H3O+}] = \frac{K_e}{[\ce{OH-}]}$ et, pour {{CH3COOH}}, l'équilibre de la base {{CH3COO-}} ($K_b$).
+S:
+Moles : $n(\ce{OH-}) = (0,167)(0,500) = 0,0835$ mol ; $n(\ce{CH3COOH}) = (0,100)(0,500) = 0,0500$ mol. $\ce{CH3COOH + OH- -> CH3COO- + H2O}$
+| | {{CH3COOH}} | {{OH-}} | {{CH3COO-}} |
+| I | 0,0500 | 0,0835 | 0 |
+| R | −0,0500 | −0,0500 | +0,0500 |
+| F | 0 | 0,0335 | 0,0500 |
+Volume total : 500 + 500 = 1 000 mL = 1,000 L.
+- $[\ce{OH-}] = 0,0335$ mol/L et $[\ce{CH3COO-}] = 0,0500$ mol/L
+- $[\ce{Na+}] = \frac{0,0835\u{mol}}{1,000\u{L}} = 0,0835$ mol/L ({{Na+}} est spectateur)
+$$[\ce{H3O+}] = \frac{K_e}{[\ce{OH-}]} = \frac{1,0\times10^{-14}}{0,0335} = 3,0\times10^{-13}\u{mol/L}$$
+Il reste un tout petit peu de {{CH3COOH}}, formé par la base {{CH3COO-}} : $\ce{CH3COO- + H2O <=> CH3COOH + OH-}$, avec $K_b = \frac{1,0\times10^{-14}}{1,8\times10^{-5}} = 5,6\times10^{-10}$. Le grand excès de {{OH-}} pousse cet équilibre vers la gauche :
+$$[\ce{CH3COOH}] = \frac{K_b[\ce{CH3COO-}]}{[\ce{OH-}]} = \frac{(5,6\times10^{-10})(0,0500)}{0,0335} = 8,4\times10^{-10}\u{mol/L}$$
+
+=== ch5-p24 | 5 | Titrage d'un ac. faible par une base forte | probleme | Problème 24 (p. 244)
+Q:
+Calculez le pH au point d'équivalence dans le cas du titrage suivant : HCOOH 0,10 mol/L avec NaOH 0,10 mol/L.
+A:
+pH = 8,23
+H:
+Au point d'équivalence, il ne reste que la base conjuguée {{HCOO-}}. Les deux solutions ont la même concentration : il faut un volume de base égal au volume d'acide, donc le volume double.
+S:
+Prenons 1,0 L d'acide : 0,10 mol de HCOOH, neutralisé par 1,0 L de NaOH (0,10 mol). Il se forme 0,10 mol de {{HCOO-}} dans 2,0 L :
+$$[\ce{HCOO-}] = \frac{0,10\u{mol}}{2,0\u{L}} = 0,050\u{mol/L} \qquad K_b = \frac{K_e}{K_a} = \frac{1,0\times10^{-14}}{1,7\times10^{-4}} = 5,9\times10^{-11}$$
+$\ce{HCOO- + H2O <=> HCOOH + OH-}$
+| | [{{HCOO-}}] | [HCOOH] | [{{OH-}}] |
+| I | 0,050 | 0 | 0 |
+| R | −x | +x | +x |
+| E | 0,050 − x | x | x |
+Test : $\frac{C_i}{K_b} = \frac{0,050}{5,9\times10^{-11}} \geq 100$, approximation permise.
+$$x = \sqrt{(5,9\times10^{-11})(0,050)} = 1,7\times10^{-6}\u{mol/L} \;\Rightarrow\; \text{pOH} = 5,77 \;\Rightarrow\; \text{pH} = 14,00 - 5,77 = 8,23$$
+
+=== ch5-p25 | 5 | Titrage d'un ac. faible par une base forte | probleme | Problème 25 (p. 244)
+Q:
+Un échantillon de 25,00 mL de {{CH3COOH}} 0,100 mol/L est titré avec une solution de KOH 0,200 mol/L. Calculez le pH obtenu à la suite des additions suivantes de la solution de KOH.
+a) 0,0 mL      b) 5,00 mL
+c) 10,0 mL      d) 12,5 mL
+e) 15,0 mL
+A:
+a) 2,87 b) 4,57 c) 5,35 (le manuel donne 5,34) d) 8,79 e) 12,10
+H:
+Point d'équivalence à $V = \frac{n(\text{acide})}{C(\text{KOH})}$. Avant : tampon (I-R-F, puis Henderson-Hasselbalch). À l'équivalence : base conjuguée seule. Après : excès de {{OH-}}.
+S:
+$n(\ce{CH3COOH}) = (0,100)(0,02500) = 2,50\times10^{-3}$ mol ; point d'équivalence : $V = \frac{2,50\times10^{-3}}{0,200} = 0,0125$ L = 12,5 mL. $K_a = 1,8\times10^{-5}$, p$K_a$ = −log(1,8 × 10^{−5}) = 4,745.
+a) Acide faible seul : $\frac{C_i}{K_a} = \frac{0,100}{1,8\times10^{-5}} = 5\,556 \geq 100$.
+$$x = [\ce{H3O+}] = \sqrt{(1,8\times10^{-5})(0,100)} = 1,34\times10^{-3}\u{mol/L} \;\Rightarrow\; \text{pH} = 2,87$$
+b) 5,00 mL : $n(\ce{OH-}) = (0,200)(0,00500) = 1,00\times10^{-3}$ mol.
+| | {{CH3COOH}} | {{OH-}} | {{CH3COO-}} |
+| I | 2,50 × 10^{−3} | 1,00 × 10^{−3} | 0 |
+| R | −1,00 × 10^{−3} | −1,00 × 10^{−3} | +1,00 × 10^{−3} |
+| F | 1,50 × 10^{−3} | 0 | 1,00 × 10^{−3} |
+$$\text{pH} = 4,745 + \log\frac{1,00\times10^{-3}}{1,50\times10^{-3}} = 4,745 - 0,176 = 4,57$$
+c) 10,0 mL : $n(\ce{OH-}) = 2,00\times10^{-3}$ mol, donc il reste $0,50\times10^{-3}$ mol de {{CH3COOH}} et il se forme $2,00\times10^{-3}$ mol de {{CH3COO-}}.
+$$\text{pH} = 4,745 + \log\frac{2,00\times10^{-3}}{0,50\times10^{-3}} = 4,745 + 0,602 = 5,35$$
+(Le manuel arrondit p$K_a$ à 4,74 et obtient 5,34.)
+d) 12,5 mL : point d'équivalence. $2,50\times10^{-3}$ mol de {{CH3COO-}} dans 25,00 + 12,5 = 37,5 mL.
+$$[\ce{CH3COO-}] = \frac{2,50\times10^{-3}}{0,0375} = 0,0667\u{mol/L} \qquad K_b = \frac{1,0\times10^{-14}}{1,8\times10^{-5}} = 5,6\times10^{-10}$$
+$$x = [\ce{OH-}] = \sqrt{(5,6\times10^{-10})(0,0667)} = 6,1\times10^{-6}\u{mol/L} \;\Rightarrow\; \text{pOH} = 5,21 \;\Rightarrow\; \text{pH} = 8,79$$
+e) 15,0 mL : $n(\ce{OH-}) = 3,00\times10^{-3}$ mol ; excès de $3,00\times10^{-3} - 2,50\times10^{-3} = 5,0\times10^{-4}$ mol dans 40,0 mL.
+$$[\ce{OH-}] = \frac{5,0\times10^{-4}}{0,0400} = 0,0125\u{mol/L} \;\Rightarrow\; \text{pOH} = 1,90 \;\Rightarrow\; \text{pH} = 12,10$$
+
+=== ch5-p26 | 5 | Titrage d'un ac. faible par une base forte | probleme | Problème 26 (p. 244)
+Q:
+La courbe suivante a été obtenue lors du titrage de 20,00 mL d'un acide HA de concentration inconnue par une solution de NaOH de concentration égale à 0,100 mol/L. Déterminez la concentration initiale de l'acide et son $K_a$ approximatif.
+[[fig:ch5-p26]]
+A:
+[HA] = 0,13 mol/L (0,125) ; $K_a \approx 1\times10^{-5}$
+H:
+Le point d'équivalence est au milieu du saut vertical : il donne $n(\ce{HA}) = n(\ce{NaOH})$. À la demi-équivalence, $n(\ce{HA}) = n(\ce{A-})$, donc pH = p$K_a$.
+S:
+1) Point d'équivalence : au milieu du saut vertical, à V = 25 mL (pH = 8,72, plus grand que 7 : normal pour un acide faible).
+$$n(\ce{NaOH}) = (0,100\u{mol/L})(0,025\u{L}) = 2,5\times10^{-3}\u{mol} = n(\ce{HA})$$
+$$[\ce{HA}]_{0} = \frac{2,5\times10^{-3}\u{mol}}{0,02000\u{L}} = 0,125\u{mol/L} \approx 0,13\u{mol/L}$$
+2) Demi-équivalence : à $\frac{25}{2} = 12,5$ mL, la moitié de HA est devenue {{A-}}. Avec Henderson-Hasselbalch, $\log\frac{n(\ce{A-})}{n(\ce{HA})} = \log 1 = 0$, donc pH = p$K_a$. Sur la courbe, à 12,5 mL, le pH vaut environ 5 :
+$$K_a \approx 10^{-5} = 1\times10^{-5}$$
+Vérification avec le pH de départ (2,88) : $[\ce{H3O+}] = 10^{-2,88} = 1,32\times10^{-3}$ mol/L.
+$$K_a = \frac{x^{2}}{C_i - x} = \frac{(1,32\times10^{-3})^{2}}{0,125 - 0,00132} = 1,4\times10^{-5} \approx 1\times10^{-5}$$
+
+=== ch5-ex5.7 | 5 | Titrage d'une base faible par un ac. fort | interne | Exercice 5.7 (p. 216)
+Q:
+Calculez le pH au point d'équivalence au cours du titrage de 50 mL de méthylamine 0,10 mol/L (voir le tableau 4.2, p. 166) avec une solution de HCl 0,20 mol/L.
+A:
+pH = 5,91 (le corrigé du manuel donne 5,92 : écart d'arrondi)
+H:
+Au point d'équivalence, il ne reste que l'acide conjugué {{CH3NH3+}}. Trouver le volume de HCl ajouté, puis la concentration de {{CH3NH3+}}, et $K_a = \frac{K_e}{K_b}$.
+S:
+$K_b(\ce{CH3NH2}) = 4,4\times10^{-4}$. $\ce{CH3NH2 + H3O+ -> CH3NH3+ + H2O}$ (rapport 1 : 1)
+$$n(\ce{CH3NH2}) = (0,10\u{mol/L})(0,050\u{L}) = 0,0050\u{mol} \qquad V(\ce{HCl}) = \frac{0,0050\u{mol}}{0,20\u{mol/L}} = 0,025\u{L} = 25\u{mL}$$
+Au point d'équivalence : 0,0050 mol de {{CH3NH3+}} dans 50 + 25 = 75 mL.
+$$[\ce{CH3NH3+}] = \frac{0,0050}{0,075} = 0,0667\u{mol/L} \qquad K_a = \frac{K_e}{K_b} = \frac{1,0\times10^{-14}}{4,4\times10^{-4}} = 2,27\times10^{-11}$$
+$\ce{CH3NH3+ + H2O <=> CH3NH2 + H3O+}$ : I-R-E, $\frac{C_i}{K_a}$ très grand, approximation permise.
+$$x = [\ce{H3O+}] = \sqrt{(2,27\times10^{-11})(0,0667)} = 1,23\times10^{-6}\u{mol/L} \;\Rightarrow\; \text{pH} = 5,91$$
+Le pH est inférieur à 7 parce que l'acide conjugué d'une base faible réagit avec l'eau.
+
+=== ch5-ndc2 | 5 | Titrage d'une base faible par un ac. fort | supp | Exercice 2 : courbe de titrage base faible par un acide fort
+Q:
+À 50 mL de diéthylamine, {{(CH3CH2)2NH}}, 0,0500 M, on ajoute à la burette des quantités croissantes de HCl 0,100 M.
+$K_b$ de {{(CH3CH2)2NH}} = 3,09 × 10^{−4}
+a) Calculer le pH de la solution initiale de diéthylamine.
+b) Calculer le pH après addition de 10,0 mL de HCl.
+c) Calculer le pH après addition de 12,5 mL de HCl.
+d) Calculer le pH après addition de 25,0 mL de HCl.
+e) Calculer le pH après addition de 40,0 mL de HCl.
+A:
+a) 11,59 b) 10,65 c) 10,48 d) 5,98 e) 1,78
+H:
+Mêmes 4 zones qu'un titrage d'acide faible, mais avec une base faible : base seule (I-R-E avec $K_b$) ; tampon ; point d'équivalence (acide conjugué seul, $K_a = \frac{K_e}{K_b}$) ; après (excès de {{H3O+}}). Si $\frac{C}{K_b} < 100$, pas d'approximation.
+S:
+Notons B la diéthylamine et {{BH+}} son acide conjugué. $n(\ce{B}) = (0,0500)(0,050) = 2,50\times10^{-3}$ mol ; point d'équivalence à $V = \frac{2,50\times10^{-3}}{0,100} = 25,0$ mL. $\ce{B + H3O+ -> BH+ + H2O}$
+a) Base seule : $\ce{B + H2O <=> BH+ + OH-}$, test $\frac{C_i}{K_b} = \frac{0,0500}{3,09\times10^{-4}} = 162 \geq 100$ : approximation permise.
+$$x = [\ce{OH-}] = \sqrt{(3,09\times10^{-4})(0,0500)} = 3,93\times10^{-3}\u{mol/L} \;\Rightarrow\; \text{pOH} = 2,41 \;\Rightarrow\; \text{pH} = 11,59$$
+b) 10,0 mL : $n(\ce{H3O+}) = (0,100)(0,0100) = 1,00\times10^{-3}$ mol.
+| | B | {{H3O+}} | {{BH+}} |
+| I | 2,50 × 10^{−3} | 1,00 × 10^{−3} | 0 |
+| R | −1,00 × 10^{−3} | −1,00 × 10^{−3} | +1,00 × 10^{−3} |
+| F | 1,50 × 10^{−3} | 0 | 1,00 × 10^{−3} |
+Dans 60,0 mL : [B] = 0,0250 mol/L et [{{BH+}}] = 0,01667 mol/L. Ici $\frac{0,0250}{3,09\times10^{-4}} = 81 < 100$ : la base réagit encore un peu avec l'eau, on fait donc l'équilibre au complet (Henderson-Hasselbalch donnerait 10,67).
+| | [B] | [{{BH+}}] | [{{OH-}}] |
+| I | 0,0250 | 0,01667 | 0 |
+| R | −x | +x | +x |
+| E | 0,0250 − x | 0,01667 + x | x |
+$$3,09\times10^{-4} = \frac{(0,01667 + x)\,x}{0,0250 - x} \;\Rightarrow\; x^{2} + 0,01698\,x - 7,725\times10^{-6} = 0$$
+$$x = \frac{-0,01698 + \sqrt{0,01698^{2} + 4(7,725\times10^{-6})}}{2} = 4,43\times10^{-4}\u{mol/L} \;\Rightarrow\; \text{pOH} = 3,35 \;\Rightarrow\; \text{pH} = 10,65$$
+c) 12,5 mL : demi-équivalence, $n(\ce{B}) = n(\ce{BH+}) = 1,25\times10^{-3}$ mol dans 62,5 mL, soit 0,0200 mol/L chacun. Henderson-Hasselbalch donnerait pH = p$K_a$ = 14,00 − 3,51 = 10,49 ; même raisonnement qu'en b) ($\frac{0,0200}{3,09\times10^{-4}} = 65 < 100$) :
+$$3,09\times10^{-4} = \frac{(0,0200 + x)\,x}{0,0200 - x} \;\Rightarrow\; x^{2} + 0,02031\,x - 6,18\times10^{-6} = 0$$
+$$x = 3,00\times10^{-4}\u{mol/L} \;\Rightarrow\; \text{pOH} = 3,52 \;\Rightarrow\; \text{pH} = 10,48$$
+d) 25,0 mL : point d'équivalence, $2,50\times10^{-3}$ mol de {{BH+}} dans 75,0 mL.
+$$[\ce{BH+}] = \frac{2,50\times10^{-3}}{0,0750} = 0,0333\u{mol/L} \qquad K_a = \frac{1,0\times10^{-14}}{3,09\times10^{-4}} = 3,24\times10^{-11}$$
+$$x = [\ce{H3O+}] = \sqrt{(3,24\times10^{-11})(0,0333)} = 1,04\times10^{-6}\u{mol/L} \;\Rightarrow\; \text{pH} = 5,98$$
+e) 40,0 mL : $n(\ce{H3O+}) = 4,00\times10^{-3}$ mol ; excès de $4,00\times10^{-3} - 2,50\times10^{-3} = 1,50\times10^{-3}$ mol dans 90,0 mL.
+$$[\ce{H3O+}] = \frac{1,50\times10^{-3}}{0,0900} = 0,0167\u{mol/L} \;\Rightarrow\; \text{pH} = 1,78$$
+
+=== ch5-p30 | 5 | Choix indicateur | probleme | Problème 30 (p. 245)
+Q:
+À l'aide du tableau 5.2 (voir p. 218), dites quel(s) indicateur(s) vous utiliseriez pour les titrages suivants.
+a) HCOOH par NaOH      b) HCl par KOH
+A:
+a) Rouge de crésol et phénolphtaléine b) Tous ceux du tableau 5.2, sauf le bleu de thymol, le bleu de bromophénol et l'orange de méthyle
+H:
+Choisir un indicateur dont la zone de virage contient le pH du point d'équivalence, c'est-à-dire qui change de couleur dans la partie verticale de la courbe.
+S:
+Zones de virage du tableau 5.2 :
+| Indicateur | Zone de virage (pH) |
+| Bleu de thymol | 1,2 à 2,8 |
+| Bleu de bromophénol | 3,0 à 4,6 |
+| Orange de méthyle | 3,1 à 4,4 |
+| Rouge de méthyle | 4,2 à 6,3 |
+| Bleu de chlorophénol | 4,8 à 6,4 |
+| Bleu de bromothymol | 6,0 à 7,6 |
+| Rouge de crésol | 7,2 à 8,8 |
+| Phénolphtaléine | 8,3 à 10,0 |
+a) Acide faible titré par une base forte : au point d'équivalence, il ne reste que {{HCOO-}}, une base faible, donc pH > 7 (8,23 au problème 24). Il faut un indicateur qui vire vers 8 à 9 : **rouge de crésol** et **phénolphtaléine**.
+b) Acide fort titré par une base forte : pH = 7,00 au point d'équivalence, et le saut vertical est très grand (environ de pH 4 à pH 10). Tous les indicateurs qui virent dans ce saut conviennent. Seuls le bleu de thymol, le bleu de bromophénol et l'orange de méthyle changent de couleur trop tôt (pH inférieur à 4,6), avant le saut.
+
+=== ch6-ex6.1 | 6 | Réactions d'oxydoréduction | interne | Exercice 6.1 (p. 257)
+Q:
+Déterminez les nombres d'oxydation de tous les éléments dans le composé et l'ion suivants.
+a) {{PF3}}      b) {{MnO4-}}
+A:
+a) P : +3 ; F : −1 b) Mn : +7 ; O : −2
+H:
+Règles : F vaut toujours −1 ; O vaut −2 (sauf peroxydes) ; la somme des nombres d'oxydation vaut 0 dans une molécule et la charge de l'ion dans un ion.
+S:
+a) F a toujours le nombre d'oxydation −1. Dans une molécule neutre, la somme vaut 0 :
+$$x + 3(-1) = 0 \;\Rightarrow\; x = +3$$
+P : +3 ; F : −1.
+b) O vaut −2. Dans un ion, la somme vaut la charge de l'ion (−1) :
+$$x + 4(-2) = -1 \;\Rightarrow\; x = +7$$
+Mn : +7 ; O : −2.
+
+=== ch6-p1 | 6 | Réactions d'oxydoréduction | probleme | Problème 1 (p. 295)
+Q:
+Classez les espèces suivantes par ordre croissant du nombre d'oxydation du soufre.
+{{H2S}}, {{S8}}, {{H2SO4}}, {{S^{2-}}}, {{HS-}}, {{SO2}}, {{SO3}}.
+A:
+{{H2S}} (−2), {{S^{2-}}} (−2), {{HS-}} (−2) < {{S8}} (0) < {{SO2}} (+4) < {{SO3}} (+6), {{H2SO4}} (+6)
+H:
+H vaut +1 et O vaut −2 ; un élément seul (comme {{S8}}) vaut 0 ; la somme vaut 0 (molécule) ou la charge (ion).
+S:
+On note x le nombre d'oxydation du soufre.
+- {{H2S}} : $2(+1) + x = 0 \Rightarrow x = -2$
+- {{S8}} : élément à l'état libre, $x = 0$
+- {{H2SO4}} : $2(+1) + x + 4(-2) = 0 \Rightarrow x = +6$
+- {{S^{2-}}} : ion monoatomique, $x = -2$ (sa charge)
+- {{HS-}} : $(+1) + x = -1 \Rightarrow x = -2$
+- {{SO2}} : $x + 2(-2) = 0 \Rightarrow x = +4$
+- {{SO3}} : $x + 3(-2) = 0 \Rightarrow x = +6$
+Ordre croissant : {{H2S}}, {{S^{2-}}}, {{HS-}} (−2) < {{S8}} (0) < {{SO2}} (+4) < {{SO3}}, {{H2SO4}} (+6).
+
+=== ch6-p3 | 6 | Réactions d'oxydoréduction | probleme | Problème 3 (sauf i) (p. 295)
+Q:
+Donnez, dans chaque cas, le nombre d'oxydation de l'atome souligné.
+a) $\underline{\ce{I}}\ce{F7}$      b) $\underline{\ce{C}}\ce{H4}$      c) $\underline{\ce{C}}_{2}\ce{H2}$
+d) $\ce{K2}\underline{\ce{Cr}}\ce{O4}$      e) $\ce{K2}\underline{\ce{Cr}}_{2}\ce{O7}$      f) $\ce{K}\underline{\ce{Mn}}\ce{O4}$
+g) $\ce{NaH}\underline{\ce{C}}\ce{O3}$      h) $\ce{Na}\underline{\ce{I}}\ce{O3}$
+j) $\ce{K}\underline{\ce{Au}}\ce{Cl4}$      k) $\ce{H3}\underline{\ce{As}}\ce{O3}$      l) $\underline{\ce{Mo}}\ce{O4^{2-}}$
+m) $\underline{\ce{Pt}}\ce{Cl4^{2-}}$      n) $\ce{Ca}\underline{\ce{C}}_{2}$      o) $\underline{\ce{C}}\ce{O3^{2-}}$
+p) $\ce{Na}\underline{\ce{B}}\ce{H4}$
+A:
+a) +7 b) −4 c) −1 d) +6 e) +6 f) +7 g) +4 h) +5 j) +3 k) +3 l) +6 m) +2 n) −1 o) +4 p) +3
+H:
+Valeurs fixes : F = −1, O = −2, H = +1 (−1 avec un métal, comme dans {{NaBH4}}), Cl = −1, métaux alcalins (Na, K) = +1, Ca = +2. Somme = 0 (composé) ou charge (ion).
+S:
+On note x le nombre d'oxydation de l'atome souligné.
+a) {{IF7}} : $x + 7(-1) = 0 \Rightarrow x = +7$
+b) {{CH4}} : $x + 4(+1) = 0 \Rightarrow x = -4$
+c) {{C2H2}} : $2x + 2(+1) = 0 \Rightarrow x = -1$
+d) {{K2CrO4}} : $2(+1) + x + 4(-2) = 0 \Rightarrow x = +6$
+e) {{K2Cr2O7}} : $2(+1) + 2x + 7(-2) = 0 \Rightarrow 2x = 12 \Rightarrow x = +6$
+f) {{KMnO4}} : $(+1) + x + 4(-2) = 0 \Rightarrow x = +7$
+g) {{NaHCO3}} : $(+1) + (+1) + x + 3(-2) = 0 \Rightarrow x = +4$
+h) {{NaIO3}} : $(+1) + x + 3(-2) = 0 \Rightarrow x = +5$ (I n'est pas −1 ici, car il est lié à O)
+j) {{KAuCl4}} : $(+1) + x + 4(-1) = 0 \Rightarrow x = +3$
+k) {{H3AsO3}} : $3(+1) + x + 3(-2) = 0 \Rightarrow x = +3$
+l) {{MoO4^{2-}}} : $x + 4(-2) = -2 \Rightarrow x = +6$
+m) {{PtCl4^{2-}}} : $x + 4(-1) = -2 \Rightarrow x = +2$
+n) {{CaC2}} : $(+2) + 2x = 0 \Rightarrow x = -1$
+o) {{CO3^{2-}}} : $x + 3(-2) = -2 \Rightarrow x = +4$
+p) {{NaBH4}} : H est lié à un métal (hydrure), donc H = −1 : $(+1) + x + 4(-1) = 0 \Rightarrow x = +3$
+
+=== ch6-p6 | 6 | Réactions d'oxydoréduction | probleme | Problème 6 (p. 295)
+Q:
+Décomposez chacune des réactions d'oxydoréduction complètes suivantes en demi-réactions, puis déterminez l'oxydant et le réducteur.
+a) $\ce{2Sr + O2 -> 2SrO}$
+b) $\ce{2Li + H2 -> 2LiH}$
+c) $\ce{2Cs + Br2 -> 2CsBr}$
+d) $\ce{3Mg + N2 -> Mg3N2}$
+A:
+a) Oxydant : {{O2}} ; réducteur : Sr b) Oxydant : {{H2}} ; réducteur : Li c) Oxydant : {{Br2}} ; réducteur : Cs d) Oxydant : {{N2}} ; réducteur : Mg
+H:
+Le réducteur perd des électrons (il s'oxyde) ; l'oxydant gagne des électrons (il se réduit). Les produits sont ioniques : trouver la charge de chaque ion.
+S:
+Dans chaque produit, le métal devient un cation et le non-métal un anion.
+a) {{SrO}} = {{Sr^{2+}}} et {{O^{2-}}}.
+$$\text{Oxydation : } \ce{Sr -> Sr^{2+} + 2e-} \qquad \text{Réduction : } \ce{O2 + 4e- -> 2O^{2-}}$$
+Oxydant : {{O2}} ; réducteur : Sr.
+b) {{LiH}} = {{Li+}} et {{H-}} (hydrure).
+$$\text{Oxydation : } \ce{Li -> Li+ + e-} \qquad \text{Réduction : } \ce{H2 + 2e- -> 2H-}$$
+Oxydant : {{H2}} ; réducteur : Li.
+c) {{CsBr}} = {{Cs+}} et {{Br-}}.
+$$\text{Oxydation : } \ce{Cs -> Cs+ + e-} \qquad \text{Réduction : } \ce{Br2 + 2e- -> 2Br-}$$
+Oxydant : {{Br2}} ; réducteur : Cs.
+d) {{Mg3N2}} = {{Mg^{2+}}} et {{N^{3-}}}.
+$$\text{Oxydation : } \ce{Mg -> Mg^{2+} + 2e-} \qquad \text{Réduction : } \ce{N2 + 6e- -> 2N^{3-}}$$
+Oxydant : {{N2}} ; réducteur : Mg.
+
+=== ch6-p7 | 6 | Réactions d'oxydoréduction | probleme | Problème 7 (p. 295)
+Q:
+Décomposez chacune des réactions d'oxydoréduction complètes suivantes en demi-réactions, puis déterminez l'oxydant et le réducteur.
+a) $\ce{4Fe + 3O2 -> 2Fe2O3}$
+b) $\ce{Cl2 + 2NaBr -> 2NaCl + Br2}$
+c) $\ce{Si + 2F2 -> SiF4}$
+d) $\ce{H2 + Cl2 -> 2HCl}$
+A:
+a) Oxydant : {{O2}} ; réducteur : Fe b) Oxydant : {{Cl2}} ; réducteur : NaBr ({{Br-}}) c) Oxydant : {{F2}} ; réducteur : Si d) Oxydant : {{Cl2}} ; réducteur : {{H2}}
+H:
+Le réducteur perd des électrons, l'oxydant en gagne. Un ion qui ne change pas (ion spectateur) n'apparaît pas dans les demi-réactions.
+S:
+a) {{Fe2O3}} est formé de {{Fe^{3+}}} et de {{O^{2-}}}.
+$$\ce{Fe -> Fe^{3+} + 3e-} \qquad \ce{O2 + 4e- -> 2O^{2-}}$$
+Oxydant : {{O2}} ; réducteur : Fe.
+b) {{Na+}} ne change pas (ion spectateur) : seul {{Br-}} est oxydé.
+$$\ce{2Br- -> Br2 + 2e-} \qquad \ce{Cl2 + 2e- -> 2Cl-}$$
+Oxydant : {{Cl2}} ; réducteur : NaBr (l'ion {{Br-}}).
+c) On considère {{SiF4}} comme formé de {{Si^{4+}}} et de {{F-}}.
+$$\ce{Si -> Si^{4+} + 4e-} \qquad \ce{F2 + 2e- -> 2F-}$$
+Oxydant : {{F2}} ; réducteur : Si.
+d) On considère HCl comme formé de {{H+}} et de {{Cl-}}.
+$$\ce{H2 -> 2H+ + 2e-} \qquad \ce{Cl2 + 2e- -> 2Cl-}$$
+Oxydant : {{Cl2}} ; réducteur : {{H2}}.
+
+=== ch6-ex6.5 | 6 | Cellules galvaniques : Potentiel standard d'électrode et fém | interne | Exercice 6.5 (p. 276)
+Q:
+Sn peut-il réduire $\ce{Zn^{2+}(aq)}$ dans les conditions standard? Prouvez votre réponse.
+A:
+Non : $\epsilon^{\circ}$ = −0,62 V < 0 (règle de la diagonale)
+H:
+Comparer les potentiels standard de réduction (tableau 6.2) : un oxydant (à gauche) réagit spontanément avec un réducteur (à droite) placé plus bas que lui dans le tableau. Ou calculer $\epsilon^{\circ}_{\text{cell}} = \epsilon^{\circ}_{\text{cathode}} - \epsilon^{\circ}_{\text{anode}}$ : spontané si positif.
+S:
+Potentiels standard de réduction (tableau 6.2) :
+$$\ce{Sn^{2+}(aq) + 2e- -> Sn(s)} \qquad \epsilon^{\circ} = -0,14\u{V}$$
+$$\ce{Zn^{2+}(aq) + 2e- -> Zn(s)} \qquad \epsilon^{\circ} = -0,76\u{V}$$
+Pour que Sn réduise {{Zn^{2+}}}, Sn devrait s'oxyder (anode) et {{Zn^{2+}}} se réduire (cathode) :
+$$\epsilon^{\circ}_{\text{cell}} = \epsilon^{\circ}_{\text{cathode}} - \epsilon^{\circ}_{\text{anode}} = -0,76\u{V} - (-0,14\u{V}) = -0,62\u{V}$$
+$\epsilon^{\circ}$ est négatif : la réaction n'est pas spontanée. **Non**, Sn ne peut pas réduire {{Zn^{2+}}}. Règle de la diagonale : Sn(s) (à droite, −0,14 V) est placé plus haut que {{Zn^{2+}}} (à gauche, −0,76 V), et non plus bas ; c'est plutôt Zn qui réduirait {{Sn^{2+}}}.
+
+=== ch6-ex6.6 | 6 | Cellules galvaniques : Potentiel standard d'électrode et fém | interne | Exercice 6.6 (p. 277)
+Q:
+Quelle est la fem standard d'une cellule galvanique constituée d'une électrode de Cd dans une solution de {{Cd(NO3)2}} 1,0 mol/L et d'une électrode de Cr dans une solution de {{Cr(NO3)3}} 1,0 mol/L à 25 °C?
+A:
+$\epsilon^{\circ}_{\text{cell}}$ = 0,34 V
+H:
+La demi-réaction au potentiel de réduction le plus élevé se fait à la cathode (réduction) ; l'autre, à l'anode (oxydation). $\epsilon^{\circ}_{\text{cell}} = \epsilon^{\circ}_{\text{cathode}} - \epsilon^{\circ}_{\text{anode}}$.
+S:
+Potentiels standard de réduction (tableau 6.2) :
+$$\ce{Cd^{2+}(aq) + 2e- -> Cd(s)} \qquad \epsilon^{\circ} = -0,40\u{V}$$
+$$\ce{Cr^{3+}(aq) + 3e- -> Cr(s)} \qquad \epsilon^{\circ} = -0,74\u{V}$$
+{{Cd^{2+}}} a le potentiel le plus élevé : il se réduit (cathode) ; Cr s'oxyde (anode). Règle de la diagonale : Cr(s) est plus bas que {{Cd^{2+}}} dans le tableau.
+$$\text{Anode : } \ce{2Cr(s) -> 2Cr^{3+}(aq) + 6e-} \qquad \text{Cathode : } \ce{3Cd^{2+}(aq) + 6e- -> 3Cd(s)}$$
+$$\text{Globale : } \ce{2Cr(s) + 3Cd^{2+}(aq) -> 2Cr^{3+}(aq) + 3Cd(s)}$$
+On multiplie les demi-réactions pour égaliser les électrons, mais $\epsilon^{\circ}$ ne change pas (propriété intensive) :
+$$\epsilon^{\circ}_{\text{cell}} = \epsilon^{\circ}_{\text{cathode}} - \epsilon^{\circ}_{\text{anode}} = -0,40\u{V} - (-0,74\u{V}) = 0,34\u{V}$$
+
+=== ch6-p17 | 6 | Cellules galvaniques : Potentiel standard d'électrode et fém | probleme | Problème 17 (p. 296)
+Q:
+Dites si les réactions suivantes se produiront spontanément en solution aqueuse, à 25 °C. Supposez que toutes les concentrations initiales des espèces dissoutes sont de 1 mol/L.
+a) $\ce{Ca(s) + Cd^{2+}(aq) -> Ca^{2+}(aq) + Cd(s)}$
+b) $\ce{2Br-(aq) + Sn^{2+}(aq) -> Br2(l) + Sn(s)}$
+c) $\ce{2Ag(s) + Ni^{2+}(aq) -> 2Ag+(aq) + Ni(s)}$
+d) $\ce{Cu+(aq) + Fe^{3+}(aq) -> Cu^{2+}(aq) + Fe^{2+}(aq)}$
+A:
+a) Spontanée ($\epsilon^{\circ}$ = 2,47 V) b) Non spontanée (−1,21 V) c) Non spontanée (−1,06 V) d) Spontanée (0,62 V)
+H:
+Dans la réaction écrite, l'espèce qui gagne des électrons est à la cathode, celle qui en perd est à l'anode. $\epsilon^{\circ}_{\text{cell}} = \epsilon^{\circ}_{\text{cathode}} - \epsilon^{\circ}_{\text{anode}}$ : spontanée si $\epsilon^{\circ} > 0$.
+S:
+Potentiels standard de réduction du tableau 6.2. Dans chaque cas, on lit la réaction telle qu'elle est écrite.
+a) Cathode : {{Cd^{2+}}}/Cd (−0,40 V) ; anode : Ca s'oxyde, {{Ca^{2+}}}/Ca (−2,87 V).
+$$\epsilon^{\circ} = -0,40\u{V} - (-2,87\u{V}) = 2,47\u{V} > 0 \quad \text{: spontanée}$$
+b) Cathode : {{Sn^{2+}}}/Sn (−0,14 V) ; anode : {{Br-}} s'oxyde, {{Br2}}/{{Br-}} (1,07 V).
+$$\epsilon^{\circ} = -0,14\u{V} - 1,07\u{V} = -1,21\u{V} < 0 \quad \text{: non spontanée}$$
+c) Cathode : {{Ni^{2+}}}/Ni (−0,26 V) ; anode : Ag s'oxyde, {{Ag+}}/Ag (0,80 V).
+$$\epsilon^{\circ} = -0,26\u{V} - 0,80\u{V} = -1,06\u{V} < 0 \quad \text{: non spontanée}$$
+d) Cathode : {{Fe^{3+}}}/{{Fe^{2+}}} (0,77 V) ; anode : {{Cu+}} s'oxyde en {{Cu^{2+}}}, {{Cu^{2+}}}/{{Cu+}} (0,15 V).
+$$\epsilon^{\circ} = 0,77\u{V} - 0,15\u{V} = 0,62\u{V} > 0 \quad \text{: spontanée}$$
+
+=== ch6-p18 | 6 | Cellules galvaniques : Potentiel standard d'électrode et fém | probleme | Problème 18 (p. 296)
+Q:
+Dans chacune des paires suivantes, quelle espèce est le meilleur oxydant dans les conditions standard?
+a) {{Br2}} et {{Au^{3+}}}      b) {{H2}} et {{Ag+}}      c) {{Cd^{2+}}} et {{Cr^{3+}}}
+d) {{O2}} en milieu acide et {{O2}} en milieu basique
+A:
+a) {{Au^{3+}}} b) {{Ag+}} c) {{Cd^{2+}}} d) {{O2}} en milieu acide
+H:
+Plus le potentiel standard de réduction est élevé, plus l'espèce se réduit facilement : c'est un meilleur oxydant.
+S:
+On compare les potentiels standard de réduction (tableau 6.2) :
+a) $\ce{Au^{3+} + 3e- -> Au}$ : 1,50 V ; $\ce{Br2 + 2e- -> 2Br-}$ : 1,07 V. Meilleur oxydant : {{Au^{3+}}}.
+b) $\ce{Ag+ + e- -> Ag}$ : 0,80 V. {{H2}} est la forme réduite du couple {{H+}}/{{H2}} (0,00 V) : c'est un réducteur, pas un oxydant. Meilleur oxydant : {{Ag+}}.
+c) $\ce{Cd^{2+} + 2e- -> Cd}$ : −0,40 V ; $\ce{Cr^{3+} + 3e- -> Cr}$ : −0,74 V. Meilleur oxydant : {{Cd^{2+}}} (−0,40 > −0,74).
+d) $\ce{O2 + 4H+ + 4e- -> 2H2O}$ : 1,23 V ; $\ce{O2 + 2H2O + 4e- -> 4OH-}$ : 0,40 V. Meilleur oxydant : {{O2}} en milieu acide.
+
+=== ch6-p29 | 6 | Cellules galvaniques : Potentiel standard d'électrode et fém | probleme | Problème 29 (p. 297)
+Q:
+Pour chacune des réactions d'oxydoréduction suivantes :
+a) $\ce{H2(g) + Ni^{2+}(aq) -> H+(aq) + Ni(s)}$
+b) $\ce{MnO4^-(aq) + Cl-(aq) -> Mn^{2+}(aq) + Cl2(g)}$ (en solution acide)
+c) $\ce{Cr(s) + Zn^{2+}(aq) -> Cr^{3+}(aq) + Zn(s)}$
+i) écrivez les demi-réactions;
+ii) écrivez l'équation équilibrée de la réaction globale;
+iii) dites dans quel sens la réaction sera spontanée dans des conditions standard;
+iv) illustrez le diagramme de cellule des réactions (sans tenir compte des concentrations).
+A:
+a) $\ce{Ni^{2+} + H2 -> Ni + 2H+}$ ; spontanée dans le sens inverse ; $\ce{H2(g)}|\ce{H+(aq)}||\ce{Ni^{2+}(aq)}|\ce{Ni(s)}$
+b) $\ce{2MnO4- + 16H+ + 10Cl- -> 2Mn^{2+} + 8H2O + 5Cl2}$ ; spontanée dans le sens indiqué ; $\ce{Cl2(g)}|\ce{Cl-(aq)}||\ce{MnO4-(aq)}, \ce{Mn^{2+}(aq)}|\ce{Pt(s)}$
+c) $\ce{2Cr + 3Zn^{2+} -> 2Cr^{3+} + 3Zn}$ ; spontanée dans le sens inverse ; $\ce{Cr(s)}|\ce{Cr^{3+}(aq)}||\ce{Zn^{2+}(aq)}|\ce{Zn(s)}$
+H:
+Égaliser les électrons des deux demi-réactions avant de les additionner ; en milieu acide, équilibrer O avec {{H2O}} et H avec {{H+}}. Sens spontané : $\epsilon^{\circ}_{\text{cell}} > 0$ (ou règle de la diagonale). Diagramme : anode | sa solution || solution de la cathode | cathode.
+S:
+a) i) $$\ce{H2(g) -> 2H+(aq) + 2e-} \qquad \ce{Ni^{2+}(aq) + 2e- -> Ni(s)}$$
+ii) $$\ce{Ni^{2+}(aq) + H2(g) -> Ni(s) + 2H+(aq)}$$
+iii) Telle qu'écrite : $\epsilon^{\circ} = \epsilon^{\circ}_{\ce{Ni^{2+}/Ni}} - \epsilon^{\circ}_{\ce{H+/H2}} = -0,26\u{V} - 0,00\u{V} = -0,26\u{V} < 0$. Ni(s) est sous {{H+}} et à droite dans le tableau 6.2 : la réaction spontanée est l'inverse, $\ce{Ni(s) + 2H+(aq) -> Ni^{2+}(aq) + H2(g)}$ ($\epsilon^{\circ}$ = +0,26 V).
+iv) Pour la réaction telle qu'écrite (anode : {{H2}} ; cathode : Ni) :
+$$\ce{H2(g)}\,|\,\ce{H+(aq)}\,||\,\ce{Ni^{2+}(aq)}\,|\,\ce{Ni(s)}$$
+b) i) $$\ce{MnO4^-(aq) + 8H+(aq) + 5e- -> Mn^{2+}(aq) + 4H2O(l)} \qquad \ce{2Cl-(aq) -> Cl2(g) + 2e-}$$
+ii) On multiplie la 1re par 2 et la 2e par 5 (10 électrons de chaque côté), puis on additionne :
+$$\ce{2MnO4^-(aq) + 16H+(aq) + 10Cl-(aq) -> 2Mn^{2+}(aq) + 8H2O(l) + 5Cl2(g)}$$
+iii) $\epsilon^{\circ} = \epsilon^{\circ}_{\ce{MnO4-/Mn^{2+}}} - \epsilon^{\circ}_{\ce{Cl2/Cl-}} = 1,51\u{V} - 1,36\u{V} = 0,15\u{V} > 0$ : {{Cl-}} est plus bas et à droite de {{MnO4-}} dans le tableau, la réaction est spontanée dans le sens indiqué.
+iv) {{MnO4-}} et {{Mn^{2+}}} sont tous deux en solution : il faut une électrode inerte de platine.
+$$\ce{Cl2(g)}\,|\,\ce{Cl-(aq)}\,||\,\ce{MnO4^-(aq)}, \ce{Mn^{2+}(aq)}\,|\,\ce{Pt(s)}$$
+c) i) $$\ce{Cr(s) -> Cr^{3+}(aq) + 3e-} \qquad \ce{Zn^{2+}(aq) + 2e- -> Zn(s)}$$
+ii) On multiplie la 1re par 2 et la 2e par 3 (6 électrons) :
+$$\ce{2Cr(s) + 3Zn^{2+}(aq) -> 2Cr^{3+}(aq) + 3Zn(s)}$$
+iii) $\epsilon^{\circ} = \epsilon^{\circ}_{\ce{Zn^{2+}/Zn}} - \epsilon^{\circ}_{\ce{Cr^{3+}/Cr}} = -0,76\u{V} - (-0,74\u{V}) = -0,02\u{V} < 0$ : Zn(s) est sous {{Cr^{3+}}} et à droite dans le tableau, la réaction spontanée est l'inverse, $\ce{2Cr^{3+}(aq) + 3Zn(s) -> 2Cr(s) + 3Zn^{2+}(aq)}$.
+iv) Pour la réaction telle qu'écrite :
+$$\ce{Cr(s)}\,|\,\ce{Cr^{3+}(aq)}\,||\,\ce{Zn^{2+}(aq)}\,|\,\ce{Zn(s)}$$
+(Le corrigé du manuel donne les diagrammes des réactions telles qu'elles sont écrites.)
+
+=== ch6-p34 | 6 | Cellules galvaniques : Potentiel standard d'électrode et fém | probleme | Problème 34 (p. 297)
+Q:
+Dites pourquoi on peut préparer du chlore gazeux grâce à l'électrolyse d'une solution aqueuse de NaCl alors qu'on ne peut préparer du fluor gazeux par électrolyse d'une solution aqueuse de NaF.
+A:
+Dans NaF(aq), l'eau s'oxyde avant l'ion {{F-}} ($\epsilon^{\circ}$ = 2,87 V pour {{F2}}/{{F-}}, contre 1,23 V pour {{O2}}/{{H2O}}). Avec {{Cl-}} (1,36 V, proche de 1,23 V), la surtension de l'oxygène permet d'obtenir {{Cl2}}.
+H:
+À l'anode, c'est l'espèce la plus facile à oxyder qui réagit : comparer les potentiels de {{F2}}/{{F-}}, {{Cl2}}/{{Cl-}} et {{O2}}/{{H2O}}.
+S:
+À l'anode, deux oxydations sont possibles : celle de l'ion halogénure ou celle de l'eau.
+$$\ce{F2(g) + 2e- -> 2F-(aq)} \qquad \epsilon^{\circ} = 2,87\u{V}$$
+$$\ce{Cl2(g) + 2e- -> 2Cl-(aq)} \qquad \epsilon^{\circ} = 1,36\u{V}$$
+$$\ce{O2(g) + 4H+(aq) + 4e- -> 2H2O(l)} \qquad \epsilon^{\circ} = 1,23\u{V}$$
+Plus $\epsilon^{\circ}$ de réduction est élevé, plus l'espèce réduite ({{F-}}, {{Cl-}}, {{H2O}}) est difficile à oxyder.
+- {{F-}} (2,87 V) est beaucoup plus difficile à oxyder que l'eau (1,23 V) : dans NaF(aq), c'est l'eau qui s'oxyde en {{O2}}, jamais {{F-}}. Règle de la diagonale : {{H2O}} est sous {{F2}} et à droite.
+- {{Cl-}} (1,36 V) est presque aussi facile à oxyder que l'eau. La surtension de l'oxygène (il faut une tension plus grande que prévu pour former {{O2}}) suffit pour que {{Cl-}} s'oxyde le premier : on obtient {{Cl2}} dans NaCl(aq).
+
+=== ch6-ex6.7 | 6 | Effet de la conc. sur la fém d'une cellule | interne | Exercice 6.7 (p. 279)
+Q:
+La réaction suivante se produira-t-elle spontanément à 25 °C si [{{Fe^{2+}}}] = 0,60 mol/L et [{{Cd^{2+}}}] = 0,010 mol/L?
+$$\ce{Cd(s) + Fe^{2+}(aq) -> Cd^{2+}(aq) + Fe(s)}$$
+A:
+Oui : $\epsilon$ = 0,003 V > 0 (de justesse)
+H:
+Équation de Nernst à 25 °C : $\epsilon = \epsilon^{\circ} - \frac{0,0592}{n}\log Q$ (ou $\epsilon^{\circ} - \frac{0,0257}{n}\ln Q$). Les solides n'apparaissent pas dans Q. Spontanée si $\epsilon > 0$.
+S:
+Demi-réactions : anode $\ce{Cd(s) -> Cd^{2+}(aq) + 2e-}$ ; cathode $\ce{Fe^{2+}(aq) + 2e- -> Fe(s)}$ ; donc $n = 2$. Tableau 6.2 : $\epsilon^{\circ}_{\ce{Fe^{2+}/Fe}} = -0,45$ V et $\epsilon^{\circ}_{\ce{Cd^{2+}/Cd}} = -0,40$ V.
+$$\epsilon^{\circ} = \epsilon^{\circ}_{\text{cathode}} - \epsilon^{\circ}_{\text{anode}} = -0,45\u{V} - (-0,40\u{V}) = -0,05\u{V}$$
+Dans les conditions standard, elle ne serait pas spontanée. Avec les concentrations données :
+$$Q = \frac{[\ce{Cd^{2+}}]}{[\ce{Fe^{2+}}]} = \frac{0,010}{0,60} = 0,0167$$
+$$\epsilon = -0,05\u{V} - \frac{0,0592}{2}\log(0,0167) = -0,05\u{V} - (0,0296)(-1,78) = -0,05\u{V} + 0,053\u{V} = 0,003\u{V}$$
+$\epsilon > 0$ : **oui**, la réaction est spontanée (de justesse), parce que [{{Cd^{2+}}}] est petite et [{{Fe^{2+}}}] est grande.
+
+=== ch6-p20 | 6 | Effet de la conc. sur la fém d'une cellule | probleme | Problème 20 (p. 296)
+Q:
+Quelle est la fem d'une cellule constituée des demi-cellules Zn/{{Zn^{2+}}} et Cu/{{Cu^{2+}}}, à 25 °C, si [{{Zn^{2+}}}] = 0,25 mol/L et [{{Cu^{2+}}}] = 0,15 mol/L?
+A:
+$\epsilon$ = 1,09 V
+H:
+D'abord $\epsilon^{\circ}$ avec le tableau 6.2 (le potentiel le plus élevé est la cathode), puis Nernst : $\epsilon = \epsilon^{\circ} - \frac{0,0592}{n}\log Q$.
+S:
+{{Cu^{2+}}}/Cu (0,34 V) a le potentiel le plus élevé : cathode. Zn (−0,76 V) : anode.
+$$\ce{Zn(s) + Cu^{2+}(aq) -> Zn^{2+}(aq) + Cu(s)} \qquad n = 2$$
+$$\epsilon^{\circ} = 0,34\u{V} - (-0,76\u{V}) = 1,10\u{V}$$
+$$\epsilon = 1,10\u{V} - \frac{0,0592}{2}\log\frac{[\ce{Zn^{2+}}]}{[\ce{Cu^{2+}}]} = 1,10\u{V} - 0,0296\log\frac{0,25}{0,15} = 1,10\u{V} - 0,0296(0,222) = 1,09\u{V}$$
+
+=== ch6-p22 | 6 | Effet de la conc. sur la fém d'une cellule | probleme | Problème 22 (p. 296)
+Q:
+Quelle est la fem d'une cellule constituée des demi-cellules Pb/{{Pb^{2+}}} et Pt/{{H2}}/{{H+}} si [{{Pb^{2+}}}] = 0,10 mol/L, [{{H+}}] = 0,050 mol/L et $P_{\ce{H2}}$ = 101,325 kPa?
+A:
+$\epsilon$ = 0,083 V
+H:
+{{H+}}/{{H2}} : 0,00 V ; {{Pb^{2+}}}/Pb : −0,13 V. Dans Q, un gaz entre par sa pression en atmosphères (101,325 kPa = 1,00 atm).
+S:
+{{H+}}/{{H2}} (0,00 V) est plus élevé que {{Pb^{2+}}}/Pb (−0,13 V) : {{H+}} se réduit (cathode), Pb s'oxyde (anode).
+$$\ce{Pb(s) + 2H+(aq) -> Pb^{2+}(aq) + H2(g)} \qquad n = 2$$
+$$\epsilon^{\circ} = 0,00\u{V} - (-0,13\u{V}) = 0,13\u{V}$$
+$$Q = \frac{[\ce{Pb^{2+}}]\,P_{\ce{H2}}}{[\ce{H+}]^{2}} = \frac{(0,10)(1,00)}{(0,050)^{2}} = 40$$
+$$\epsilon = 0,13\u{V} - \frac{0,0592}{2}\log 40 = 0,13\u{V} - 0,0296(1,60) = 0,13\u{V} - 0,047\u{V} = 0,083\u{V}$$
+
+=== ch6-p23 | 6 | Effet de la conc. sur la fém d'une cellule | probleme | Problème 23 (p. 296)
+Q:
+En vous référant à la figure 6.9 (voir p. 265), calculez pour quel rapport [{{Cu^{2+}}}]/[{{Zn^{2+}}}] la réaction suivante devient spontanée, à 25 °C :
+$$\ce{Cu(s) + Zn^{2+}(aq) -> Cu^{2+}(aq) + Zn(s)}$$
+A:
+[{{Cu^{2+}}}]/[{{Zn^{2+}}}] < 7 × 10^{−38}
+H:
+La réaction devient spontanée quand $\epsilon > 0$. Le point de bascule est $\epsilon = 0$ : résoudre l'équation de Nernst pour Q.
+S:
+Telle qu'écrite : cathode {{Zn^{2+}}}/Zn (−0,76 V), anode Cu (0,34 V), $n = 2$.
+$$\epsilon^{\circ} = -0,76\u{V} - 0,34\u{V} = -1,10\u{V}$$
+Non spontanée dans les conditions standard. Elle le devient quand $\epsilon > 0$ ; à la limite, $\epsilon = 0$ :
+$$0 = -1,10\u{V} - \frac{0,0592}{2}\log\frac{[\ce{Cu^{2+}}]}{[\ce{Zn^{2+}}]} \;\Rightarrow\; \log\frac{[\ce{Cu^{2+}}]}{[\ce{Zn^{2+}}]} = \frac{-1,10}{0,0296} = -37,2$$
+$$\frac{[\ce{Cu^{2+}}]}{[\ce{Zn^{2+}}]} = 10^{-37,2} = 7\times10^{-38}$$
+Il faudrait un rapport plus petit que $7\times10^{-38}$ : en pratique, c'est impossible.
+
+=== ch6-p24 | 6 | Effet de la conc. sur la fém d'une cellule | probleme | Problème 24 (p. 296)
+Q:
+Calculez la fem de la cellule suivante, appelée « pile à concentration » (voir p. 280) :
+$$\ce{Mg(s)}\,|\,\ce{Mg^{2+}}(0,24\u{mol/L})\,||\,\ce{Mg^{2+}}(0,53\u{mol/L})\,|\,\ce{Mg(s)}$$
+A:
+$\epsilon$ = 0,010 V
+H:
+Pile à concentration : même électrode des deux côtés, donc $\epsilon^{\circ} = 0$. Nernst avec $Q = \frac{[\ce{Mg^{2+}}]_{\text{anode}}}{[\ce{Mg^{2+}}]_{\text{cathode}}}$.
+S:
+Anode (à gauche, solution diluée) : $\ce{Mg(s) -> Mg^{2+}(0,24\,mol/L) + 2e-}$. Cathode (à droite, solution concentrée) : $\ce{Mg^{2+}(0,53\,mol/L) + 2e- -> Mg(s)}$. $n = 2$ et $\epsilon^{\circ} = 0$ V (même couple des deux côtés).
+$$\epsilon = 0\u{V} - \frac{0,0592}{2}\log\frac{0,24}{0,53} = -0,0296(-0,344) = 0,010\u{V}$$
+La pile fonctionne tant que les deux concentrations sont différentes : la solution diluée se concentre et la concentrée se dilue.
 
 === ch4-ex4.3 | 4 | Pas dans la liste | interne | Exercice 4.3 (ancienne liste)
 Q:
@@ -7576,6 +8244,307 @@ $$\pi \in [0,8 - 0,029 ; 0,8 + 0,029] = [0,771 ; 0,829]$$
 $$n = \frac{z_{0,025}^{2}\cdot N\cdot p(1 - p)}{(N - 1)(ME)^{2} + z_{0,025}^{2}\cdot p(1 - p)} = \frac{1,96^{2}(2\,000)(0,8)(0,2)}{1\,999(0,02)^{2} + 1,96^{2}(0,8)(0,2)}$$
 $$n = \frac{1\,229,3}{0,7996 + 0,6147} = \frac{1\,229,3}{1,4143} \approx 869,2 \;\Rightarrow\; n = 870$$
 **c)** **Non.** L'inférence statistique ne permet de généraliser qu'à la population d'où l'échantillon a été prélevé : les personnes qui ont assisté à cette représentation précise à la salle BONBILLET, pas l'ensemble des spectateurs de toutes ses représentations.
+=== proba-ch6-e1 | 7 | 5.2 Introduction aux tests d'hypothèses | exercice | Exercice 1 (p. 312)
+Q:
+En vous basant sur l'affirmation, formulez les hypothèses nulle et alternative.
+**a)** La fréquence des éruptions solaires est constante.
+**b)** La proportion des personnes travaillant à domicile au moins trois jours par semaine qui sont satisfaites de leur travail est supérieure à 55 %.
+**c)** Le revenu moyen d'une personne nouvellement diplômée en chimie est supérieur à 65 000 \$.
+**d)** La proportion des Québécoises et des Québécois âgés de 18 ans et plus qui ont consommé de l'alcool au cours de la dernière année est de 85 %.
+**e)** L'écoute de musique death metal lors d'un test de mémoire diminue le nombre de mots retenus. Ainsi, le nombre moyen de mots retenus est inférieur à 18.
+**f)** La mémoire n'est pas infaillible : on peut persuader plus de 25 % des gens d'avoir vécu dans leur enfance un événement précis qui n'a jamais eu lieu.
+**g)** L'utilisation de la réalité virtuelle diminue la fréquence des symptômes d'anxiété avant une opération chez les garçons de 9 à 13 ans. Dans ce contexte, moins de 15 % de ceux-ci présentent des symptômes d'anxiété.
+**h)** Vous croyez que les prétentions d'une compagnie pharmaceutique sont exagérées lorsqu'elle affirme que l'antihistaminique qu'elle produit a une efficacité moyenne de 12 h.
+A:
+a) $H_{0}$ : les éruptions solaires suivent la loi uniforme ; $H_{1}$ : elles ne suivent pas la loi uniforme b) $H_{0} : \pi = 0,55$ ; $H_{1} : \pi > 0,55$ c) $H_{0} : \mu = 65\,000$ \$ ; $H_{1} : \mu > 65\,000$ \$ d) $H_{0} : \pi = 0,85$ ; $H_{1} : \pi \neq 0,85$ e) $H_{0} : \mu = 18$ mots ; $H_{1} : \mu < 18$ mots f) $H_{0} : \pi = 0,25$ ; $H_{1} : \pi > 0,25$ g) $H_{0} : \pi = 0,15$ ; $H_{1} : \pi < 0,15$ h) $H_{0} : \mu = 12$ h ; $H_{1} : \mu < 12$ h
+H:
+$H_{0}$ contient toujours l'égalité (la valeur affirmée ou habituelle). $H_{1}$ est ce qu'on cherche à montrer : « supérieur » → $>$, « inférieur » → $<$, « différent » → $\neq$. Pourcentage → proportion $\pi$ ; moyenne → $\mu$.
+S:
+Dans chaque cas : quel paramètre ($\mu$ pour une moyenne, $\pi$ pour une proportion), puis $H_{0}$ avec le signe =, et $H_{1}$ selon le sens de l'affirmation.
+**a)** Une fréquence constante veut dire que les éruptions se répartissent également : $H_{0}$ : les éruptions suivent la loi uniforme ; $H_{1}$ : elles ne la suivent pas. (C'est un test d'ajustement, sans paramètre $\mu$ ou $\pi$.)
+**b)** « Supérieure à 55 % » est ce qu'on veut montrer : $H_{0} : \pi = 0,55$ ; $H_{1} : \pi > 0,55$.
+**c)** Revenu moyen « supérieur » : $H_{0} : \mu = 65\,000$ \$ ; $H_{1} : \mu > 65\,000$ \$.
+**d)** « Est de 85 % » est une égalité : c'est $H_{0}$. On la met en doute dans les deux sens : $H_{0} : \pi = 0,85$ ; $H_{1} : \pi \neq 0,85$ (bilatéral).
+**e)** Nombre moyen « inférieur à 18 » : $H_{0} : \mu = 18$ mots ; $H_{1} : \mu < 18$ mots.
+**f)** « Plus de 25 % » : $H_{0} : \pi = 0,25$ ; $H_{1} : \pi > 0,25$.
+**g)** « Moins de 15 % » : $H_{0} : \pi = 0,15$ ; $H_{1} : \pi < 0,15$.
+**h)** La compagnie affirme 12 h ($H_{0}$) ; vous pensez que c'est exagéré, donc que la vraie moyenne est plus petite : $H_{0} : \mu = 12$ h ; $H_{1} : \mu < 12$ h.
+=== proba-ch6-e4 | 7 | 5.2 Introduction aux tests d'hypothèses | exercice | Exercice 4 (p. 312)
+Q:
+Déterminez quel énoncé correspond à une erreur de première espèce et lequel correspond à une erreur de deuxième espèce.
+**A.** Dans le cadre d'une étude scientifique sur l'efficacité d'un médicament, une chercheuse déclare que l'analyse des données provenant d'échantillons aléatoires lui permet de conclure qu'un nouveau médicament est plus efficace dans le traitement d'une infection que le médicament actuellement en usage, et que c'est effectivement le cas.
+**B.** Dans le cadre d'une étude scientifique sur l'efficacité d'un médicament, une chercheuse déclare que l'analyse des données provenant d'échantillons aléatoires lui permet de conclure qu'un nouveau médicament est plus efficace dans le traitement d'une infection que le médicament actuellement en usage, alors que ce n'est pas le cas en réalité.
+**C.** Dans le cadre d'une étude scientifique sur l'efficacité d'un médicament, une chercheuse déclare que l'analyse des données provenant d'échantillons aléatoires ne lui permet pas de conclure qu'un nouveau médicament est plus efficace dans le traitement d'une infection que le médicament actuellement en usage, alors qu'en réalité le nouveau médicament est effectivement plus efficace que le médicament actuellement en usage.
+**D.** Dans le cadre d'une étude scientifique sur l'efficacité d'un médicament, une chercheuse déclare que l'analyse des données provenant d'échantillons aléatoires ne lui permet pas de conclure qu'un nouveau médicament est plus efficace dans le traitement d'une infection que le médicament actuellement en usage, et que c'est effectivement le cas.
+**E.** Aucune de ces réponses.
+A:
+Erreur de première espèce : **B** ; erreur de deuxième espèce : **C**
+H:
+Erreur de 1re espèce : rejeter $H_{0}$ alors qu'elle est vraie. Erreur de 2e espèce : ne pas rejeter $H_{0}$ alors qu'elle est fausse. Ici, $H_{0}$ : le nouveau médicament n'est pas plus efficace.
+S:
+Hypothèses : $H_{0}$ : le nouveau médicament n'est pas plus efficace que l'actuel ; $H_{1}$ : il est plus efficace. « Conclure qu'il est plus efficace » = rejeter $H_{0}$.
+| | $H_{0}$ vraie (pas plus efficace) | $H_{0}$ fausse (plus efficace) |
+| On rejette $H_{0}$ | Erreur de 1re espèce (B) | Bonne décision (A) |
+| On ne rejette pas $H_{0}$ | Bonne décision (D) | Erreur de 2e espèce (C) |
+- **B** : on rejette $H_{0}$ (« lui permet de conclure ») alors que $H_{0}$ est vraie (« ce n'est pas le cas ») : **première espèce**.
+- **C** : on ne rejette pas $H_{0}$ alors qu'elle est fausse (le médicament est réellement plus efficace) : **deuxième espèce**.
+- A et D sont de bonnes décisions.
+=== proba-ch6-e5 | 7 | 5.2 Introduction aux tests d'hypothèses | exercice | Exercice 5 (p. 312)
+Q:
+(À faire : a, b, c ; sous-questions d à g incluses à titre de complément)
+Répondez aux questions portant sur un test d'hypothèse à partir des informations suivantes :
+$H_{0} : \mu = 40$, $H_{1} : \mu \neq 40$, $\alpha = 0,01$, $n = 81$, $\bar{x} = 43,8$, $s = 4,3$
+**a)** Quelle est l'hypothèse alternative?
+**b)** Le test est-il unilatéral à gauche, unilatéral à droite ou bilatéral?
+**c)** Quel est le seuil de signification de ce test?
+**d)** [Complément] Quelles sont les valeurs critiques de ce test?
+**e)** [Complément] Formulez la règle de décision de ce test.
+**f)** [Complément] Quelle est la valeur de la statistique appropriée à ce test?
+**g)** [Complément] Sur la base de l'échantillon, doit-on rejeter l'hypothèse nulle?
+A:
+a) $H_{1} : \mu \neq 40$ b) Bilatéral c) $\alpha$ = 1 % d) $\pm 2,575$ e) On rejette $H_{0}$ si $z \leq -2,575$ ou si $z \geq 2,575$ f) $z = 7,95$ g) Oui, on rejette $H_{0}$
+H:
+Le signe de $H_{1}$ donne le type de test : $\neq$ → bilatéral. Bilatéral : on partage $\alpha$ en deux, valeurs critiques $\pm z_{\alpha/2}$. $n \geq 30$ : $z = \frac{\bar{x} - \mu_{0}}{s/\sqrt{n}}$.
+S:
+**a)** $H_{1} : \mu \neq 40$.
+**b)** Le signe $\neq$ : la moyenne peut s'écarter de 40 des deux côtés, le test est **bilatéral**.
+**c)** $\alpha = 0,01$, soit **1 %**.
+**d)** Bilatéral : $\frac{\alpha}{2} = 0,005$ de chaque côté. Dans la table Z, une aire de 0,4950 donne $z_{0,005} = 2,575$ : valeurs critiques $\pm 2,575$.
+**e)** On rejette $H_{0}$ si $z \leq -2,575$ ou si $z \geq 2,575$.
+**f)** $n = 81 \geq 30$ : on utilise la loi normale avec $s$.
+$$z = \frac{\bar{x} - \mu_{0}}{s/\sqrt{n}} = \frac{43,8 - 40}{4,3/\sqrt{81}} = \frac{3,8}{0,478} = 7,95$$
+**g)** $7,95 \geq 2,575$ : **oui**, on rejette $H_{0}$.
+=== proba-ch6-e6 | 7 | 5.2 Introduction aux tests d'hypothèses | exercice | Exercice 6 (p. 312)
+Q:
+Répondez aux questions portant sur un test d'hypothèse à partir des informations suivantes :
+$H_{0} : \mu = 82$, $H_{1} : \mu < 82$, $\alpha = 0,05$, $n = 100$, $\bar{x} = 81,2$, $s = 6,4$
+**a)** Quelle est l'hypothèse nulle?
+**b)** Le test est-il unilatéral à gauche, unilatéral à droite ou bilatéral?
+**c)** Quel est le seuil de signification de ce test?
+**d)** Quelle est la valeur critique de ce test?
+**e)** Formulez la règle de décision de ce test.
+**f)** Quelle est la valeur de la statistique appropriée à ce test?
+**g)** Sur la base de l'échantillon, doit-on rejeter l'hypothèse nulle?
+A:
+a) $H_{0} : \mu = 82$ b) Unilatéral à gauche c) $\alpha$ = 5 % d) $-1,645$ e) On rejette $H_{0}$ si $z \leq -1,645$ f) $z = -1,25$ g) Non, on ne rejette pas $H_{0}$
+H:
+$<$ dans $H_{1}$ → unilatéral à gauche, valeur critique $-z_{\alpha}$. $n \geq 30$ : $z = \frac{\bar{x} - \mu_{0}}{s/\sqrt{n}}$.
+S:
+**a)** $H_{0} : \mu = 82$.
+**b)** Le signe $<$ dans $H_{1}$ : le test est **unilatéral à gauche**.
+**c)** $\alpha = 0,05$, soit **5 %**.
+**d)** Toute l'aire $\alpha = 0,05$ est à gauche. Dans la table Z, une aire de 0,4500 donne $z_{0,05} = 1,645$ : valeur critique $-1,645$.
+**e)** On rejette $H_{0}$ si $z \leq -1,645$.
+**f)** $n = 100 \geq 30$ :
+$$z = \frac{81,2 - 82}{6,4/\sqrt{100}} = \frac{-0,8}{0,64} = -1,25$$
+**g)** $-1,25 > -1,645$ : $z$ n'est pas dans la région de rejet. **Non**, on ne rejette pas $H_{0}$.
+=== proba-ch6-e7 | 7 | 5.2 Test d'hypothèse sur une moyenne | exercice | Exercice 7 (p. 313)
+Q:
+Les personnes qui entreprennent un programme de perte de poids à l'aide des conseils d'un ou d'une nutritionniste perdent en moyenne une livre par semaine durant le premier mois. L'auteur d'un nouveau régime devenu viral sur les réseaux sociaux affirme que ce dernier est beaucoup plus efficace. Une étude est réalisée afin de vérifier son affirmation. Ainsi, un échantillon de 324 adultes suivent ce régime pendant un mois. On obtient une perte de poids moyenne de 2 livres par semaine, avec un écart type de 2 livres. En supposant l'échantillon aléatoire, utilisez un seuil de 2 % et vérifiez si ce nouveau régime est plus efficace.
+A:
+$z = 9 \geq 2,05$ : on rejette $H_{0}$. Il y a lieu de penser que le nouveau régime est plus efficace (perte moyenne supérieure à 1 livre par semaine).
+H:
+« Plus efficace » = perte moyenne plus grande que 1 livre : $H_{1} : \mu > 1$ (unilatéral à droite). $n \geq 30$ : loi normale, $z_{0,02}$.
+S:
+**1) Hypothèses :** $H_{0} : \mu = 1$ livre par semaine ; $H_{1} : \mu > 1$ livre par semaine (unilatéral à droite).
+**2) Seuil :** $\alpha = 0,02$.
+**3) Conditions :** $n = 324 \geq 30$ : $Z = \frac{\bar{X} - \mu_{0}}{s/\sqrt{n}}$ suit la loi normale centrée réduite.
+**4) Valeur critique :** aire de 0,4800 dans la table Z : $z_{0,02} = 2,05$.
+**5) Règle de décision :** on rejette $H_{0}$ si $z \geq 2,05$.
+**6) Statistique :**
+$$z = \frac{\bar{x} - \mu_{0}}{s/\sqrt{n}} = \frac{2 - 1}{2/\sqrt{324}} = \frac{1}{2/18} = 9$$
+**7) Décision :** $9 \geq 2,05$. Sur la base de l'échantillon, au seuil de 2 % et en vertu de la règle de décision, on rejette l'hypothèse nulle. Il y a lieu de penser que le nouveau régime est plus efficace.
+=== proba-ch6-e8 | 7 | 5.2 Test d'hypothèse sur une moyenne | exercice | Exercice 8 (p. 313)
+Q:
+La durée moyenne d'un premier accouchement est de 500 minutes. Une docteure croit qu'un ajout de sucre au soluté salin habituellement administré permettra de réduire la durée moyenne de ces accouchements. Elle procède à une étude auprès de 100 femmes, à qui on administre un soluté sucré. Elle obtient une durée moyenne d'accouchement de 423 minutes, avec un écart type de 127 minutes. En supposant l'échantillon aléatoire, peut-on conclure que l'ajout de sucre au soluté a permis de réduire la durée des accouchements? Employez un seuil de 5 %.
+A:
+$z = -6,06 \leq -1,645$ : on rejette $H_{0}$. Oui, il y a lieu de penser que l'ajout de sucre réduit la durée moyenne des accouchements.
+H:
+« Réduire » : $H_{1} : \mu < 500$ (unilatéral à gauche). $n = 100 \geq 30$ : loi normale.
+S:
+**1) Hypothèses :** $H_{0} : \mu = 500$ min ; $H_{1} : \mu < 500$ min (unilatéral à gauche).
+**2) Seuil :** $\alpha = 0,05$.
+**3) Conditions :** $n = 100 \geq 30$ : $Z = \frac{\bar{X} - \mu_{0}}{s/\sqrt{n}}$ suit la loi normale centrée réduite.
+**4) Valeur critique :** $-z_{0,05} = -1,645$.
+**5) Règle de décision :** on rejette $H_{0}$ si $z \leq -1,645$.
+**6) Statistique :**
+$$z = \frac{423 - 500}{127/\sqrt{100}} = \frac{-77}{12,7} = -6,06$$
+**7) Décision :** $-6,06 \leq -1,645$. Sur la base de l'échantillon, au seuil de 5 % et en vertu de la règle de décision, on rejette l'hypothèse nulle. Il y a lieu de penser que l'ajout de sucre au soluté réduit la durée moyenne des accouchements.
+=== proba-ch6-e11 | 7 | 5.2 Test d'hypothèse sur une moyenne | exercice | Exercice 11 (p. 313)
+Q:
+Une association de consommateurs et de consommatrices a mené une étude sur des jouets destinés aux enfants âgés de 3 à 6 ans. Cette étude portait notamment sur la capacité des jouets de retenir l'intérêt des enfants. On a invité un groupe de 64 enfants âgés de 3 à 6 ans auxquels on a présenté le même jouet, et l'on a mesuré combien de temps les enfants se sont amusés avec le jouet avant de manifester des signes d'ennui. Le temps moyen observé a été de 24 min, et l'écart type, de 8 min. Sur la base de cette expérience, peut-on penser que le temps moyen pendant lequel des enfants âgés de 3 à 6 ans s'amusent avec ce jouet avant de manifester des signes d'ennui diffère significativement ($\alpha$ = 5 %) de 25 min? On suppose que les enfants invités forment un échantillon aléatoire.
+A:
+$z = -1$, entre $-1,96$ et $1,96$ : on ne rejette pas $H_{0}$. Non, le temps moyen ne diffère pas significativement de 25 min.
+H:
+« Diffère » : $H_{1} : \mu \neq 25$ (bilatéral), valeurs critiques $\pm z_{0,025}$. $n = 64 \geq 30$.
+S:
+**1) Hypothèses :** $H_{0} : \mu = 25$ min ; $H_{1} : \mu \neq 25$ min (bilatéral).
+**2) Seuil :** $\alpha = 0,05$.
+**3) Conditions :** $n = 64 \geq 30$ : $Z = \frac{\bar{X} - \mu_{0}}{s/\sqrt{n}}$ suit la loi normale centrée réduite.
+**4) Valeurs critiques :** $\frac{\alpha}{2} = 0,025$ de chaque côté : $\pm z_{0,025} = \pm 1,96$.
+**5) Règle de décision :** on rejette $H_{0}$ si $z \leq -1,96$ ou si $z \geq 1,96$.
+**6) Statistique :**
+$$z = \frac{24 - 25}{8/\sqrt{64}} = \frac{-1}{1} = -1$$
+**7) Décision :** $-1,96 < -1 < 1,96$. Sur la base de l'échantillon, au seuil de 5 % et en vertu de la règle de décision, on ne rejette pas l'hypothèse nulle. Il n'y a pas lieu de penser que le temps moyen diffère de 25 min.
+=== proba-ch6-e18 | 7 | 5.2 Test d'hypothèse sur une moyenne | exercice | Exercice 18 (p. 314)
+Q:
+Une machine est conçue pour remplir des boîtes devant contenir, en moyenne, 800 g de céréales. On contrôle régulièrement le contenu des boîtes afin de vérifier que la machine est bien réglée : on doit s'assurer qu'elle ne met pas une quantité plus grande ou plus faible de céréales dans les boîtes. On vient de prélever un échantillon aléatoire de 25 boîtes. La quantité moyenne observée dans ces boîtes est de 810 g et l'écart type est de 5 g. En supposant que la quantité de céréales dans une boîte obéit à la loi normale, doit-on régler la machine? Employez un seuil de signification de 5 %.
+A:
+$t = 10 \geq 2,064$ : on rejette $H_{0}$. Oui, il faut régler la machine.
+H:
+« Plus grande ou plus faible » : bilatéral. $n = 25 < 30$ et population normale : loi de Student, $t_{0,025 ;\, 24}$.
+S:
+**1) Hypothèses :** $H_{0} : \mu = 800$ g ; $H_{1} : \mu \neq 800$ g (bilatéral : trop ou pas assez).
+**2) Seuil :** $\alpha = 0,05$.
+**3) Conditions :** $n = 25 < 30$, mais la quantité obéit à la loi normale : $T = \frac{\bar{X} - \mu_{0}}{s/\sqrt{n}}$ suit la loi de Student avec $\nu = 25 - 1 = 24$.
+**4) Valeurs critiques :** $\pm t_{0,025 ;\, 24} = \pm 2,064$.
+**5) Règle de décision :** on rejette $H_{0}$ si $t \leq -2,064$ ou si $t \geq 2,064$.
+**6) Statistique :**
+$$t = \frac{810 - 800}{5/\sqrt{25}} = \frac{10}{1} = 10$$
+**7) Décision :** $10 \geq 2,064$. Sur la base de l'échantillon, au seuil de 5 % et en vertu de la règle de décision, on rejette l'hypothèse nulle. Il y a lieu de penser que la machine est mal réglée : il faut la régler.
+=== proba-ch6-e22 | 7 | 5.2 Test d'hypothèse sur une moyenne | exercice | Exercice 22 (p. 314)
+Q:
+Un fabricant de claviers d'ordinateurs prétend que son nouveau modèle permet une plus grande rapidité lors de la saisie de texte. Habituellement, les secrétaires d'expérience réussissent en moyenne à taper 65 mots par minute. Pour vérifier l'efficacité du nouveau modèle, on sélectionne un échantillon de 18 secrétaires et on mesure leur nombre moyen de mots tapés par minute à l'aide de ce clavier. Les résultats des 18 secrétaires ayant fait le test sont consignés au TABLEAU 6.34.
+**TABLEAU 6.34** Nombre de mots par minute des 18 secrétaires
+| 70 | 60 | 58 | 79 | 68 | 74 |
+| 80 | 55 | 70 | 69 | 85 | 77 |
+| 85 | 60 | 74 | 79 | 58 | 62 |
+On suppose que les résultats des secrétaires obéissent à la loi normale. Peut-on conclure, au seuil de 2 %, que le nouveau modèle de clavier permet d'améliorer le nombre de mots tapés par minute?
+A:
+$\bar{x} = 70,17$ ; $s = 9,62$ ; $t = 2,28 \geq 2,224$ : on rejette $H_{0}$. Oui, il y a lieu de penser que le nouveau clavier améliore le nombre de mots tapés par minute.
+H:
+Calcule d'abord $\bar{x}$ et $s$ (avec $n - 1$). « Améliorer » : $H_{1} : \mu > 65$ (unilatéral à droite). $n = 18 < 30$, population normale : $t_{0,02 ;\, 17}$.
+S:
+Calcul de $\bar{x}$ et de $s$ : $\sum x = 1\,263$ et $\sum x^{2} = 90\,195$.
+$$\bar{x} = \frac{1\,263}{18} = 70,17 \qquad s = \sqrt{\frac{\sum x^{2} - \frac{(\sum x)^{2}}{n}}{n - 1}} = \sqrt{\frac{90\,195 - \frac{1\,263^{2}}{18}}{17}} = \sqrt{\frac{1\,574,5}{17}} = 9,62$$
+**1) Hypothèses :** $H_{0} : \mu = 65$ mots/min ; $H_{1} : \mu > 65$ mots/min (unilatéral à droite).
+**2) Seuil :** $\alpha = 0,02$.
+**3) Conditions :** $n = 18 < 30$, mais les résultats obéissent à la loi normale : $T$ suit la loi de Student avec $\nu = 18 - 1 = 17$.
+**4) Valeur critique :** $t_{0,02 ;\, 17} = 2,224$.
+**5) Règle de décision :** on rejette $H_{0}$ si $t \geq 2,224$.
+**6) Statistique :**
+$$t = \frac{\bar{x} - \mu_{0}}{s/\sqrt{n}} = \frac{70,17 - 65}{9,62/\sqrt{18}} = \frac{5,17}{2,268} = 2,28$$
+**7) Décision :** $2,28 \geq 2,224$. Sur la base de l'échantillon, au seuil de 2 % et en vertu de la règle de décision, on rejette l'hypothèse nulle. Il y a lieu de penser que le nouveau modèle de clavier améliore le nombre moyen de mots tapés par minute.
+=== proba-ch6-e24 | 7 | 5.2 Test d'hypothèse sur une proportion | exercice | Exercice 24 (p. 314)
+Q:
+Le taux d'efficacité d'un certain antianxiolytique est de 70 %, c'est-à-dire que 70 % des personnes ayant pris ce médicament ont vu leurs symptômes d'anxiété diminuer de manière satisfaisante. Une compagnie pharmaceutique a mis au point un nouveau médicament pour traiter des personnes souffrant d'anxiété. Dans une étude clinique menée auprès d'un échantillon aléatoire de 225 personnes ayant pris le nouveau médicament, on a dénombré 162 personnes qui ont déclaré avoir vu leurs symptômes d'anxiété diminuer de manière satisfaisante. Comme ce nouveau médicament est plus dispendieux que le traitement habituel, le ministère de la Santé veut déterminer si le nouveau médicament est plus efficace que l'ancien avant d'autoriser les médecins à le prescrire. Quelle serait votre recommandation au ministère de la Santé? Utilisez un seuil de 1 %.
+A:
+$z = 0,65 < 2,33$ : on ne rejette pas $H_{0}$. Rien ne montre que le nouveau médicament est plus efficace : recommander de ne pas l'autoriser (il coûte plus cher).
+H:
+Proportion : $H_{1} : \pi > 0,70$ (unilatéral à droite). Vérifier $n \geq 30$, $n\pi_{0} \geq 5$, $n(1 - \pi_{0}) \geq 5$. $z = \frac{p - \pi_{0}}{\sqrt{\pi_{0}(1 - \pi_{0})/n}}$.
+S:
+**1) Hypothèses :** $H_{0} : \pi = 0,70$ ; $H_{1} : \pi > 0,70$ (unilatéral à droite).
+**2) Seuil :** $\alpha = 0,01$.
+**3) Conditions :** $n = 225 \geq 30$ ; $n\pi_{0} = 225(0,70) = 157,5 \geq 5$ ; $n(1 - \pi_{0}) = 225(0,30) = 67,5 \geq 5$. Donc $Z$ suit la loi normale centrée réduite.
+**4) Valeur critique :** aire de 0,4900 dans la table Z : $z_{0,01} = 2,33$.
+**5) Règle de décision :** on rejette $H_{0}$ si $z \geq 2,33$.
+**6) Statistique :** $p = \frac{162}{225} = 0,72$.
+$$z = \frac{p - \pi_{0}}{\sqrt{\frac{\pi_{0}(1 - \pi_{0})}{n}}} = \frac{0,72 - 0,70}{\sqrt{\frac{0,70 \times 0,30}{225}}} = \frac{0,02}{0,0306} = 0,65$$
+**7) Décision :** $0,65 < 2,33$. Sur la base de l'échantillon, au seuil de 1 % et en vertu de la règle de décision, on ne rejette pas l'hypothèse nulle. Il n'y a pas lieu de penser que le nouveau médicament est plus efficace que l'ancien. Recommandation : ne pas autoriser ce médicament plus dispendieux, puisque rien ne montre qu'il est plus efficace.
+=== proba-ch6-e31 | 7 | 5.2 Test d'hypothèse sur une proportion | exercice | Exercice 31 (p. 315)
+Q:
+On pense que 40 % des parents accepteraient une réduction de salaire en échange de meilleures mesures de conciliation famille-travail. Un sondage mené auprès de 1 503 parents montre que 556 d'entre eux accepteraient une telle diminution.
+**a)** Ce résultat permet-il de conclure que la proportion des parents qui accepteraient une réduction de salaire en échange de meilleures mesures de conciliation famille-travail est différente de 40 %? Employez un seuil de 5 %.
+**b)** Votre conclusion aurait-elle été la même si vous aviez employé un seuil de 1 %?
+A:
+a) $z = -2,38 \leq -1,96$ : on rejette $H_{0}$, la proportion est différente de 40 %. b) Non : à 1 %, $-2,575 < -2,38$, on ne rejette pas $H_{0}$.
+H:
+« Différente » : bilatéral, $\pm z_{\alpha/2}$. $p = \frac{556}{1\,503}$. En b), seule la valeur critique change.
+S:
+**a)**
+**1) Hypothèses :** $H_{0} : \pi = 0,40$ ; $H_{1} : \pi \neq 0,40$ (bilatéral).
+**2) Seuil :** $\alpha = 0,05$.
+**3) Conditions :** $n = 1\,503 \geq 30$ ; $n\pi_{0} = 601,2 \geq 5$ ; $n(1 - \pi_{0}) = 901,8 \geq 5$ : $Z$ suit la loi normale centrée réduite.
+**4) Valeurs critiques :** $\pm z_{0,025} = \pm 1,96$.
+**5) Règle de décision :** on rejette $H_{0}$ si $z \leq -1,96$ ou si $z \geq 1,96$.
+**6) Statistique :** $p = \frac{556}{1\,503} = 0,3699$.
+$$z = \frac{0,3699 - 0,40}{\sqrt{\frac{0,40 \times 0,60}{1\,503}}} = \frac{-0,0301}{0,01264} = -2,38$$
+**7) Décision :** $-2,38 \leq -1,96$. Sur la base de l'échantillon, au seuil de 5 % et en vertu de la règle de décision, on rejette l'hypothèse nulle. Il y a lieu de penser que la proportion est différente de 40 %.
+**b)** À 1 %, bilatéral : $\pm z_{0,005} = \pm 2,575$. Comme $-2,575 < -2,38 < 2,575$, on ne rejette pas $H_{0}$. **Non**, la conclusion change : au seuil de 1 %, il n'y a pas lieu de penser que la proportion diffère de 40 %. (Un seuil plus petit exige une preuve plus forte.)
+=== proba-ch6-e32 | 7 | 5.3 Test d'indépendance du khi carré | exercice | Exercice 32 (p. 315–316)
+Q:
+Une étude sur la santé mettait en relation l'activité physique et la santé psychologique. Lors de cette étude, on a défini quatre catégories décrivant le niveau et la fréquence de l'activité physique : intense (dépense énergétique forte durant une activité physique régulière), modérée (dépense énergétique moyenne durant une activité physique régulière), légère (dépense énergétique faible durant une activité physique régulière) et sédentaire (activité physique irrégulière). On a également classé les personnes interrogées selon qu'elles avaient connu un épisode dépressif majeur (EDM) au cours des deux années précédant l'étude. Les résultats obtenus apparaissent dans le TABLEAU 6.35.
+**TABLEAU 6.35** Répartition de 7 591 Canadiens et Canadiennes de 12 ans et plus, selon la catégorie d'activité physique et la présence ou l'absence d'EDM
+| EDM ╲ Activité physique | Sédentaire | Légère | Modérée | Intense | Total |
+| Oui | 144 | 40 | 68 | 58 | 310 |
+| Non | 2 858 | 1 149 | 1 710 | 1 564 | 7 281 |
+| Total | 3 002 | 1 189 | 1 778 | 1 622 | 7 591 |
+Les données présentées dans ce tableau permettent-elles d'affirmer l'existence d'un lien entre la fréquence de l'activité physique et la santé psychologique? Utilisez un seuil de signification de 2 %.
+A:
+$\chi^{2} = 6,84 < 9,837$ : on ne rejette pas $H_{0}$. Non, ces données ne permettent pas d'affirmer qu'il y a un lien.
+H:
+$f_{t} = \frac{(\text{total ligne})(\text{total colonne})}{\text{total}}$ ; $\nu = (2 - 1)(4 - 1) = 3$ ; on rejette si $\chi^{2} \geq \chi^{2}_{0,02 ;\, 3}$.
+S:
+**1) Hypothèses :** $H_{0}$ : l'activité physique et la présence d'EDM sont indépendantes ; $H_{1}$ : elles sont liées.
+**2) Seuil :** $\alpha = 0,02$.
+**3) Conditions :** fréquences théoriques $f_{t} = \frac{(\text{total ligne})(\text{total colonne})}{7\,591}$, par exemple $f_{t} = \frac{310 \times 3\,002}{7\,591} = 122,60$. Tableau $f_{o}$ / $f_{t}$ :
+| EDM | Sédentaire | Légère | Modérée | Intense |
+| Oui | 144 / 122,60 | 40 / 48,56 | 68 / 72,61 | 58 / 66,24 |
+| Non | 2 858 / 2 879,40 | 1 149 / 1 140,44 | 1 710 / 1 705,39 | 1 564 / 1 555,76 |
+Toutes les $f_{t} \geq 5$ : la condition est respectée.
+**4) Valeur critique :** $\nu = (2 - 1)(4 - 1) = 3$ ; $\chi^{2}_{0,02 ;\, 3} = 9,837$.
+**5) Règle de décision :** on rejette $H_{0}$ si $\chi^{2} \geq 9,837$.
+**6) Statistique :** $\chi^{2} = \sum\frac{(f_{o} - f_{t})^{2}}{f_{t}}$
+$$\chi^{2} = \frac{(144 - 122,60)^{2}}{122,60} + \frac{(40 - 48,56)^{2}}{48,56} + \frac{(68 - 72,61)^{2}}{72,61} + \frac{(58 - 66,24)^{2}}{66,24} + \cdots$$
+$$\chi^{2} = 3,737 + 1,508 + 0,293 + 1,025 + 0,159 + 0,064 + 0,012 + 0,044 = 6,84$$
+**7) Décision :** $6,84 < 9,837$. Sur la base de l'échantillon, au seuil de 2 % et en vertu de la règle de décision, on ne rejette pas l'hypothèse nulle. Nous ne pouvons pas affirmer qu'il y a un lien entre la fréquence de l'activité physique et la santé psychologique.
+=== proba-ch6-e35 | 7 | 5.3 Test d'indépendance du khi carré | exercice | Exercice 35 (p. 316)
+Q:
+Le TABLEAU 6.38 met en relation le niveau de scolarité maximal atteint par les femmes britanniques de 18 ans et plus et celui atteint par leur mère. Au niveau 1, on trouve les personnes qui avaient au plus terminé le début des études secondaires; au niveau 2, celles qui avaient au plus terminé des études de niveau secondaire; et au niveau 3, celles qui avaient fait des études universitaires.
+**TABLEAU 6.38** Répartition de 780 femmes britanniques de 18 ans et plus, selon leur niveau de scolarité et celui de leur mère, Grande-Bretagne, 2022
+| Scolarité de la fille ╲ Scolarité de la mère | Niveau 1 | Niveau 2 | Niveau 3 | Total |
+| Niveau 1 | 238 | 15 | 21 | 274 |
+| Niveau 2 | 117 | 29 | 23 | 169 |
+| Niveau 3 | 168 | 51 | 118 | 337 |
+| Total | 523 | 95 | 162 | 780 |
+Source : WORLD VALUES SURVEY, 7^{e} vague, < www.worldvaluessurvey.org >, variables Q260, Q277R et Q275R.
+Les données présentées dans ce tableau permettent-elles d'affirmer l'existence d'un lien entre le niveau de scolarité d'une femme britannique et celui de sa mère? Utilisez un seuil de 5 %.
+A:
+$\chi^{2} = 106,75 \geq 9,488$ : on rejette $H_{0}$. Oui, il y a un lien entre le niveau de scolarité d'une femme britannique et celui de sa mère.
+H:
+$\nu = (3 - 1)(3 - 1) = 4$ ; $\chi^{2}_{0,05 ;\, 4}$. Calculer les 9 $f_{t}$ et vérifier qu'elles sont toutes $\geq 5$.
+S:
+**1) Hypothèses :** $H_{0}$ : le niveau de scolarité de la fille est indépendant de celui de la mère ; $H_{1}$ : ils sont liés.
+**2) Seuil :** $\alpha = 0,05$.
+**3) Conditions :** $f_{t} = \frac{(\text{total ligne})(\text{total colonne})}{780}$, par exemple $f_{t} = \frac{274 \times 523}{780} = 183,72$. Tableau $f_{o}$ / $f_{t}$ :
+| Fille ╲ Mère | Niveau 1 | Niveau 2 | Niveau 3 |
+| Niveau 1 | 238 / 183,72 | 15 / 33,37 | 21 / 56,91 |
+| Niveau 2 | 117 / 113,32 | 29 / 20,58 | 23 / 35,10 |
+| Niveau 3 | 168 / 225,96 | 51 / 41,04 | 118 / 69,99 |
+Toutes les $f_{t} \geq 5$ : la condition est respectée.
+**4) Valeur critique :** $\nu = (3 - 1)(3 - 1) = 4$ ; $\chi^{2}_{0,05 ;\, 4} = 9,488$.
+**5) Règle de décision :** on rejette $H_{0}$ si $\chi^{2} \geq 9,488$.
+**6) Statistique :**
+$$\chi^{2} = \frac{(238 - 183,72)^{2}}{183,72} + \frac{(15 - 33,37)^{2}}{33,37} + \frac{(21 - 56,91)^{2}}{56,91} + \cdots$$
+$$\chi^{2} = 16,037 + 10,114 + 22,657 + 0,120 + 3,442 + 4,171 + 14,868 + 2,415 + 32,929 = 106,75$$
+**7) Décision :** $106,75 \geq 9,488$. Sur la base de l'échantillon, au seuil de 5 % et en vertu de la règle de décision, on rejette l'hypothèse nulle. Il y a lieu de penser qu'il existe un lien entre le niveau de scolarité d'une femme britannique et celui de sa mère.
+=== proba-ch6-e37 | 7 | 5.3 Test d'indépendance du khi carré | exercice | Exercice 37 (p. 317)
+Q:
+On a soumis la diète méditerranéenne à de nombreuses études cliniques depuis plus de 50 ans, afin de valider ses effets sur la santé. Une étude classique, publiée en 1998, comparait les effets d'une diète méditerranéenne à ceux d'une diète faible en gras recommandée par l'American Heart Association (AHA). Un échantillon de 605 personnes ayant survécu à une attaque cardiaque ont été assignées au hasard à l'une des deux diètes. Ces personnes ont été suivies pendant quatre ans. Le TABLEAU 6.40 présente les résultats de cette étude.
+**TABLEAU 6.40** Répartition de 605 personnes selon leur problème médical et la diète suivie
+| Diète suivie ╲ Problème médical | Cancers non fatals | Décès | Infarctus non fatals | En santé | Total |
+| Faible en gras de l'AHA | 11 | 24 | 25 | 243 | 303 |
+| Méditerranéenne | 4 | 14 | 8 | 276 | 302 |
+| Total | 15 | 38 | 33 | 519 | 605 |
+Les données présentées dans ce tableau permettent-elles d'affirmer l'existence d'un lien entre le type de diète suivie et le problème médical? Utilisez un seuil de 5 %.
+A:
+$\chi^{2} = 16,75 \geq 7,815$ : on rejette $H_{0}$. Oui, il y a un lien entre le type de diète suivie et le problème médical.
+H:
+$\nu = (2 - 1)(4 - 1) = 3$ ; $\chi^{2}_{0,05 ;\, 3}$. Vérifier que toutes les $f_{t}$ sont $\geq 5$ (attention à la colonne « Cancers non fatals »).
+S:
+**1) Hypothèses :** $H_{0}$ : le type de diète et le problème médical sont indépendants ; $H_{1}$ : ils sont liés.
+**2) Seuil :** $\alpha = 0,05$.
+**3) Conditions :** $f_{t} = \frac{(\text{total ligne})(\text{total colonne})}{605}$, par exemple $f_{t} = \frac{303 \times 15}{605} = 7,51$. Tableau $f_{o}$ / $f_{t}$ :
+| Diète | Cancers non fatals | Décès | Infarctus non fatals | En santé |
+| AHA | 11 / 7,51 | 24 / 19,03 | 25 / 16,53 | 243 / 259,93 |
+| Méditerranéenne | 4 / 7,49 | 14 / 18,97 | 8 / 16,47 | 276 / 259,07 |
+La plus petite $f_{t}$ vaut 7,49 $\geq 5$ : la condition est respectée.
+**4) Valeur critique :** $\nu = (2 - 1)(4 - 1) = 3$ ; $\chi^{2}_{0,05 ;\, 3} = 7,815$.
+**5) Règle de décision :** on rejette $H_{0}$ si $\chi^{2} \geq 7,815$.
+**6) Statistique :**
+$$\chi^{2} = \frac{(11 - 7,51)^{2}}{7,51} + \frac{(24 - 19,03)^{2}}{19,03} + \frac{(25 - 16,53)^{2}}{16,53} + \frac{(243 - 259,93)^{2}}{259,93} + \cdots$$
+$$\chi^{2} = 1,619 + 1,297 + 4,344 + 1,103 + 1,625 + 1,302 + 4,358 + 1,106 = 16,75$$
+**7) Décision :** $16,75 \geq 7,815$. Sur la base de l'échantillon, au seuil de 5 % et en vertu de la règle de décision, on rejette l'hypothèse nulle. Il y a lieu de penser qu'il existe un lien entre le type de diète suivie et le problème médical.
 === proba-rev3-e1 | 6 | Exercices supplémentaires examen #3 | exercice | Exercice 1 (révision)
 Q:
 Au casino, vous tombez sur une nouvelle machine à sous. Pour participer, vous devez payer 5 \$.
@@ -7979,6 +8948,7 @@ $$P(-z_{\alpha/2} < Z < z_{\alpha}) = 1 - \frac{\alpha}{2} - \alpha = \frac{2 - 
             const g = readGroupRaw();
             if (name === "overline" || name === "bar") return [`<mover><mrow>${sub(g)}</mrow><mo>‾</mo></mover>`];
             if (name === "vec") return [`<mover><mrow>${sub(g)}</mrow><mo stretchy="false">→</mo></mover>`];
+            if (name === "underline") return [`<mrow style="border-bottom:1.5px solid currentColor;padding-bottom:1px">${sub(g)}</mrow>`];
             return [`<mrow>${sub(g)}</mrow>`];
           }
           if (name === "u") return [`<mrow>${unitML(readGroupRaw())}</mrow>`];
@@ -8274,6 +9244,31 @@ $$P(-z_{\alpha/2} < Z < z_{\alpha}) = 1 - \frac{\alpha}{2} - \alpha = \frac{2 - 
           <text x="70" y="122" text-anchor="end" font-size="13" fill="#1e293b">potentielle</text>
           <text x="190" y="236" text-anchor="middle" font-size="13" fill="#1e293b">Déroulement de la réaction</text>
         </g>`).join("")}
+      </svg>`,
+      // Problème 26 (p. 244) : courbe de titrage de 20,00 mL de HA par NaOH 0,100 mol/L (recalculée : Ka = 1,4e-5, C = 0,125 mol/L)
+      "ch5-p26": `<svg viewBox="0 0 520 320" role="img" aria-label="Courbe de titrage : pH en fonction du volume de NaOH ajouté (0 à 40 mL). Départ à pH = 2,88 ; montée lente de pH 4 à 5 entre 5 et 22 mL ; saut vertical à 25 mL, point d'équivalence pH = 8,72 ; plateau vers pH 12,3 jusqu'à 40 mL.">
+        <path d="M70 26 V280 H496" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+        ${[0, 2, 4, 6, 8, 10, 12, 14].map(p => `<line x1="64" y1="${280 - p * 18}" x2="70" y2="${280 - p * 18}" stroke="#0f172a"/><text x="58" y="${285 - p * 18}" text-anchor="end" font-size="14" fill="#1e293b">${p}</text>`).join("")}
+        ${[0, 5, 10, 15, 20, 25, 30, 35, 40].map(v => `<line x1="${70 + v * 10.5}" y1="280" x2="${70 + v * 10.5}" y2="286" stroke="#0f172a"/><text x="${70 + v * 10.5}" y="302" text-anchor="middle" font-size="14" fill="#1e293b">${v}</text>`).join("")}
+        <path d="${(() => {
+          const Ka = 1.4e-5, Kw = 1e-14, pts = [];
+          for (let v = 0; v <= 40.0001; v += 0.05) {
+            const V = 0.020 + v / 1000, Ca = 0.0025 / V, Na = 0.1 * (v / 1000) / V;
+            let lo = -14, hi = 0;
+            for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2, h = 10 ** m; if (h + Na - Ca * Ka / (Ka + h) - Kw / h > 0) hi = m; else lo = m; }
+            pts.push(`${(70 + v * 10.5).toFixed(1)} ${(280 + (lo + hi) / 2 * 18).toFixed(1)}`);
+          }
+          return "M" + pts.join(" L");
+        })()}" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+        <circle cx="70" cy="228.2" r="3.5" fill="#0f172a"/>
+        <line x1="73" y1="231" x2="82" y2="241" stroke="#0f172a"/>
+        <text x="85" y="250" font-size="15" fill="#1e293b">pH = 2,88</text>
+        <circle cx="332.5" cy="123" r="3.5" fill="#0f172a"/>
+        <line x1="318" y1="106" x2="329" y2="119" stroke="#0f172a"/>
+        <text x="315" y="82" text-anchor="end" font-size="15" fill="#1e293b">Point d'équivalence</text>
+        <text x="315" y="101" text-anchor="end" font-size="15" fill="#1e293b">pH = 8,72</text>
+        <text x="22" y="153" font-size="15" font-style="italic" fill="#1e293b" transform="rotate(-90 22 153)" text-anchor="middle">pH</text>
+        <text x="283" y="318" text-anchor="middle" font-size="15" fill="#1e293b">Volume (mL)</text>
       </svg>`
     };
 
@@ -10684,8 +11679,8 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
     const COURSES = [
       { id: "anat", name: "Anatomie et physiologie humaines", icon: "🫀", color: "#be123c", chapters: [] },
       { id: "em", name: "Électricité et magnétisme", icon: "⚡", color: "#b45309", chapters: [[5, "Condensateurs"], [6, "Courant"], [7, "Circuits"], [8, "Champ magnétique"], [9, "Force magnétique"], [10, "Induction"]], search: "Rechercher (E13, P7, RC…)" },
-      { id: "chimie", name: "Chimie des solutions", icon: "🧪", color: "#0f766e", chapters: [[2, "Cinétique"], [3, "Équilibre"], [4, "Acides/bases"], [5, "Solutions tampon"]], search: "Rechercher (2.4, pH, Kp…)" },
-      { id: "proba", name: "Probabilité et statistique", icon: "📊", color: "#4338ca", chapters: [[3, "Lois discrètes"], [4, "Lois continues"], [5, "Estimation"], [6, "Exercices supp. examen 3", "Révision"]], search: "Rechercher (E28, binomiale…)" }
+      { id: "chimie", name: "Chimie des solutions", icon: "🧪", color: "#0f766e", chapters: [[2, "Cinétique"], [3, "Équilibre"], [4, "Acides/bases"], [5, "Tampons et titrages"], [6, "Oxydoréduction"]], search: "Rechercher (2.4, pH, Kp…)" },
+      { id: "proba", name: "Probabilité et statistique", icon: "📊", color: "#4338ca", chapters: [[3, "Lois discrètes"], [4, "Lois continues"], [5, "Estimation"], [7, "Tests d'hypothèses", "Chap. 6"], [6, "Exercices supp. examen 3", "Révision"]], search: "Rechercher (E28, binomiale…)" }
     ];
     const courseById = id => COURSES.find(c => c.id === id);
     // Nom d'un chapitre : « Chapitre 4 » (ou « Chap. 4 »), sauf si le cours lui donne un nom à part (3e élément, ex. « Révision »)
@@ -10695,7 +11690,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
     // Examens : un cours peut découper ses exercices par examen. La liste, la progression et les marques
     // affichées sont alors celles de l'examen choisi (prefs.examByCourse). Les statuts eux-mêmes ne changent pas.
     const CHEM_FINAL = new Set(["Calcul du pH des bases faibles", "Sels acides et basiques"]);
-    const chemFinal = e => e.chapter === 5 || CHEM_FINAL.has(e.section);
+    const chemFinal = e => e.chapter >= 5 || CHEM_FINAL.has(e.section);
     // Mini-test de chimie : exercices surlignés en rose dans les listes (pas une section à part)
     const CHEM_MINI = new Set(["Calcul pH A/B forts", "Calcul du pH des acides faibles", "Calcul du pH des bases faibles", "Sels acides et basiques", "Solutions tampon"]);
     const isMini = e => e.course === "chimie" && CHEM_MINI.has(e.section);
