@@ -11680,7 +11680,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       { id: "anat", name: "Anatomie et physiologie humaines", icon: "🫀", color: "#be123c", chapters: [] },
       { id: "em", name: "Électricité et magnétisme", icon: "⚡", color: "#b45309", chapters: [[5, "Condensateurs"], [6, "Courant"], [7, "Circuits"], [8, "Champ magnétique"], [9, "Force magnétique"], [10, "Induction"]], search: "Rechercher (E13, P7, RC…)" },
       { id: "chimie", name: "Chimie des solutions", icon: "🧪", color: "#0f766e", chapters: [[2, "Cinétique"], [3, "Équilibre"], [4, "Acides/bases"], [5, "Tampons et titrages"], [6, "Oxydoréduction"]], search: "Rechercher (2.4, pH, Kp…)" },
-      { id: "proba", name: "Probabilité et statistique", icon: "📊", color: "#4338ca", chapters: [[3, "Lois discrètes"], [4, "Lois continues"], [5, "Estimation"], [7, "Tests d'hypothèses", "Chap. 6"], [6, "Exercices supp. examen 3", "Révision"]], search: "Rechercher (E28, binomiale…)" }
+      { id: "proba", name: "Probabilité et statistique", icon: "📊", color: "#4338ca", chapters: [[3, "Lois discrètes"], [4, "Lois continues"], [5, "Estimation"], [6, "Exercices supp. examen 3", "Révision"], [7, "Tests d'hypothèses", "Chap. 6"]], search: "Rechercher (E28, binomiale…)" }
     ];
     const courseById = id => COURSES.find(c => c.id === id);
     // Nom d'un chapitre : « Chapitre 4 » (ou « Chap. 4 »), sauf si le cours lui donne un nom à part (3e élément, ex. « Révision »)
@@ -11702,6 +11702,11 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
     courseById("em").exams = [
       { id: "ex2", name: "Examen 2", has: e => e.chapter <= 7 },
       { id: "final", name: "Examen final", has: e => e.chapter >= 8 }
+    ];
+    // Probabilités : Examen 3 = chap. 3 à 5 + Révision (chapitre interne 6) ; Examen final = tests d'hypothèses (chapitre interne 7) (version 44)
+    courseById("proba").exams = [
+      { id: "ex3", name: "Examen 3", has: e => e.chapter <= 6 },
+      { id: "final", name: "Examen final", has: e => e.chapter >= 7 }
     ];
     function currentExam(c) {
       if (!c || !c.exams) return null;
