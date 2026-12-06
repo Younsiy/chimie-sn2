@@ -351,57 +351,88 @@
     .cb-actions button:active { filter: brightness(.93); }
 
     #calcPanel {
-      position: fixed; z-index: 35; left: 0; top: 0; width: 344px; max-width: calc(100vw - 8px); max-height: calc(100% - 8px);
+      position: fixed; z-index: 35; left: 0; top: 0; width: 372px; height: 640px; max-width: calc(100vw - 8px); max-height: calc(100% - 8px);
       display: none; flex-direction: column; background: #f1f5f9; border: 1px solid #94a3b8; border-radius: 18px; overflow: hidden;
-      box-shadow: 0 18px 44px rgba(15,23,42,.38); touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+      box-shadow: 0 18px 44px rgba(15,23,42,.38); touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; --ks: 1;
     }
     #calcPanel.open { display: flex; }
+    #calcPanel.mini { height: auto !important; }
     #calcHead { display: flex; align-items: center; gap: 4px; padding: 5px 6px 5px 10px; background: #0f172a; color: #e2e8f0; cursor: grab; flex-shrink: 0; }
     #calcHead .grip { font-size: 12px; font-weight: 700; color: #94a3b8; margin-right: 2px; }
     #calcHead button { height: 34px; min-width: 34px; padding: 0 7px; border-radius: 9px; font-size: 13px; font-weight: 700; color: #e2e8f0; }
     #calcHead button.set { font-size: 17px; padding: 0 5px; opacity: .45; }
     #calcHead button.set.on { opacity: 1; background: rgba(255,255,255,.16); }
     #calcHead button.opt { background: rgba(255,255,255,.1); }
-    #calcHist { height: 64px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; background: #e2e8f0; flex-shrink: 0; }
+    #calcHist { height: calc(60px * var(--ks)); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; background: #e2e8f0; flex-shrink: 0; }
     .ch-row { display: flex; align-items: center; gap: 8px; padding: 3px 8px; border-bottom: 1px solid #cbd5e1; font-size: 13px; }
     .ch-ex { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; color: #475569; padding: 5px 0; }
     .ch-val { flex-shrink: 0; padding: 5px 8px; border-radius: 8px; background: #fff; color: #0f172a; font-weight: 700; font-size: 14px; }
-    #calcScreen { background: #fff; padding: 6px 10px 6px; flex-shrink: 0; border-bottom: 1px solid #cbd5e1; }
-    #calcPrev { height: 34px; display: flex; align-items: center; font-size: 13px; color: #64748b; overflow: hidden; white-space: nowrap; }
-    #calcLine { height: 48px; display: flex; align-items: center; font-size: 24px; white-space: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding: 4px 0; cursor: text; }
+    #calcScreen { background: #fff; padding: 4px 10px 4px; flex-shrink: 0; border-bottom: 1px solid #cbd5e1; }
+    /* écran naturel (version 47) : hauteur fixe, les touches ne bougent jamais pendant la frappe */
+    #calcLine { height: calc(96px * var(--ks)); display: flex; align-items: center; font-size: calc(25px * var(--ks)); white-space: nowrap; overflow-x: auto; overflow-y: auto; scrollbar-width: none; cursor: text; font-family: "STIX Two Math", "Cambria Math", "Times New Roman", serif; color: #0f172a; }
     #calcLine::-webkit-scrollbar, .cp-scroll::-webkit-scrollbar { display: none; }
+    #calcLine .cl { display: inline-block; white-space: nowrap; line-height: 1.25; padding: 2px 2px; margin: auto 0; }
     #calcLine .ct { display: inline-block; padding: 0 1px; }
-    #calcLine .cc-sup { font-size: .66em; vertical-align: .62em; line-height: 1; }
-    #calcLine .cc-ph { color: #94a3b8; }
-    #calcLine .cc-lit, .ch-ex .cc-lit { background: #e0e7ff; border-radius: 6px; padding: 0 4px; }
-    #calcLine .cc-caret { display: inline-block; width: 2px; height: 1.15em; margin: 0 -1px; background: #2563eb; vertical-align: -.2em; animation: ccBlink 1.1s steps(1) infinite; }
-    #calcLine .cc-sup .cc-caret { vertical-align: -.15em; }
-    #calcLine .cc-empty { color: #94a3b8; font-size: 15px; }
+    #calcLine .ct i { font-style: italic; }
+    #calcLine .cfr { display: inline-flex; flex-direction: column; align-items: stretch; vertical-align: middle; margin: 0 .12em; }
+    #calcLine .cfr-a, #calcLine .cfr-b { display: block; text-align: center; padding: 0 .15em; line-height: 1.2; }
+    #calcLine .cfr-a { border-bottom: 2px solid #0f172a; padding-bottom: .06em; }
+    #calcLine .cfr-b { padding-top: .08em; }
+    #calcLine .cfr .cfr { font-size: .86em; }
+    #calcLine .csup { display: inline-block; font-size: .64em; vertical-align: .8em; line-height: 1; padding-left: 1px; }
+    #calcLine .csup .csup { vertical-align: .6em; }
+    #calcLine .csci { display: inline-block; white-space: nowrap; }
+    #calcLine .csci-x { padding: 0 1px 0 2px; }
+    #calcLine .csq { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 .08em; }
+    #calcLine .csq-r { display: block; width: .62em; flex-shrink: 0; }
+    #calcLine .csq-r svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    #calcLine .csq-r path { fill: none; stroke: #0f172a; stroke-width: 2px; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    #calcLine .csq-in { display: inline-block; border-top: 2px solid #0f172a; padding: .1em .15em 0 .1em; line-height: 1.2; margin-left: -1px; }
+    #calcLine .cbox { display: inline-block; position: relative; min-width: .62em; height: .95em; border: 1.5px dashed #94a3b8; border-radius: 3px; vertical-align: -.12em; margin: 0 1px; }
+    #calcLine .cbox.on { border-color: #2563eb; background: #eff6ff; }
+    #calcLine .cbox .cc-caret { position: absolute; left: 2px; top: 8%; height: 84%; margin: 0; }
+    #calcLine .cc-lit, .ch-ex .cc-lit { background: #e0e7ff; border-radius: 6px; padding: 0 4px; font-family: system-ui, sans-serif; font-size: .8em; }
+    #calcLine .cc-caret { display: inline-block; width: 2px; height: 1.1em; margin: 0 -1px; background: #2563eb; vertical-align: -.18em; animation: ccBlink 1.1s steps(1) infinite; }
+    #calcLine .cc-empty { color: #94a3b8; font-size: 15px; font-family: system-ui, sans-serif; }
     @keyframes ccBlink { 50% { opacity: 0; } }
-    #calcRes { height: 36px; display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-size: 23px; font-weight: 700; color: #1e1b4b; white-space: nowrap; overflow: hidden; }
-    #calcRes.small { font-size: 17px; }
+    #calcRes { height: calc(40px * var(--ks)); display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-size: calc(23px * var(--ks)); font-weight: 700; color: #1e1b4b; white-space: nowrap; overflow: hidden; }
+    #calcRes math { font-size: 1em; }
+    #calcRes.small { font-size: calc(17px * var(--ks)); }
     #calcRes .dim { font-size: 14px; font-weight: 600; color: #94a3b8; }
     #calcHint { font-size: 12px; color: #64748b; height: 15px; line-height: 15px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-    #calcBody { display: flex; flex-direction: column; gap: 5px; padding: 6px; overflow-y: auto; }
-    #calcPanel.mini #calcBody, #calcPanel.mini #calcHist { display: none; }
+    #calcBody { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 5px; padding: 6px 6px 8px; overflow: hidden; }
+    #calcPanel.mini #calcBody, #calcPanel.mini #calcHist, #calcPanel.mini #calcSize { display: none; }
+    #calcFns { display: flex; flex-direction: column; gap: 5px; flex: 0 1 auto; min-height: 0; }
     .cp-scroll { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; flex-shrink: 0; }
-    .cc-chip { flex-shrink: 0; height: 42px; min-width: 52px; padding: 0 9px; border-radius: 10px; background: #fff; box-shadow: 0 1px 0 #cbd5e1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
-    .cc-chip b { font-size: 16px; font-weight: 700; color: #0f172a; }
+    .cc-chip { flex-shrink: 0; height: calc(40px * var(--ks)); min-width: 52px; padding: 0 9px; border-radius: 10px; background: #fff; box-shadow: 0 1px 0 #cbd5e1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+    .cc-chip b { font-size: calc(16px * var(--ks)); font-weight: 700; color: #0f172a; }
     .cc-chip small { font-size: 10px; color: #64748b; white-space: nowrap; }
-    .cc-row { display: flex; gap: 5px; flex-shrink: 0; }
-    .cc-pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; flex-shrink: 0; }
-    .ck { height: 42px; border-radius: 11px; background: #fff; box-shadow: 0 1px 0 #cbd5e1; font-size: 21px; font-weight: 600; color: #0f172a; display: flex; align-items: center; justify-content: center; flex: 1; min-width: 0; }
+    .cc-row { display: flex; gap: 5px; height: calc(36px * var(--ks)); flex-shrink: 0; }
+    .cc-pad { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: minmax(0, 1fr); gap: 5px; }
+    .ck { border-radius: 11px; background: #fff; box-shadow: 0 1px 0 #cbd5e1; font-size: calc(21px * var(--ks)); font-weight: 600; color: #0f172a; display: flex; align-items: center; justify-content: center; flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
     .ck sup { font-size: .62em; vertical-align: .55em; line-height: 0; }
-    .ck.kf { background: #e2e8f0; font-size: 16px; height: 40px; }
+    .ck.kf { background: #e2e8f0; font-size: calc(16px * var(--ks)); }
+    .ck.kt { background: #e0e7ff; color: #3730a3; font-size: calc(21px * var(--ks)); }
     .ck.ko { background: #dbeafe; color: #1d4ed8; }
     .ck.kx { background: #fee2e2; color: #b91c1c; }
-    .ck.ke { background: #16a34a; color: #fff; grid-row: span 2; height: auto; font-size: 26px; }
+    .ck.ke { background: #16a34a; color: #fff; font-size: calc(26px * var(--ks)); }
+    .ck .kl { display: inline-block; white-space: nowrap; line-height: 1; pointer-events: none; }
+    .ck .kb { display: inline-block; width: .6em; height: .78em; border: 1.6px solid currentColor; border-radius: 2px; vertical-align: -.05em; opacity: .85; }
+    .ck sup .kb { width: .6em; height: .75em; border-width: 1.3px; }
+    .ck .ksq { display: inline-flex; align-items: flex-end; line-height: 1; }
+    .ck .ksq span { border-top: 1.6px solid currentColor; padding: .12em .08em 0; margin-left: -.04em; }
+    .ck .ksq .kb { vertical-align: 0; }
+    .ck .kfr { display: inline-flex; flex-direction: column; align-items: center; line-height: .95; font-size: .78em; }
+    .ck .kfr span:first-child { border-bottom: 2px solid currentColor; padding: 0 2px; }
+    .ck .kfr span { line-height: 0; padding: .1em 2px; }
+    .ck.kt sup { font-size: .7em; }
     .ck.hit, .cc-chip.hit, .ch-val.hit, #calcHead button.hit { filter: brightness(.86); transform: scale(.96); }
-    .cc-pad .ck.kf { height: 42px; font-size: 18px; }
     .ck .ph { font-size: .72em; color: #64748b; }
+    .ck.kt .ph { color: #6366f1; }
     .ch-ex math { font-size: .95em; }
     .ch-empty { padding: 8px 10px; font-size: 12px; line-height: 1.35; color: #64748b; }
-    @media (max-height: 700px) { .ck, .cc-pad .ck.kf { height: 38px; } .ck.kf { height: 34px; } #calcHist { height: 34px; } }
+    #calcSize { position: absolute; right: 0; bottom: 0; width: 30px; height: 30px; cursor: nwse-resize; z-index: 2;
+      background: linear-gradient(135deg, transparent 0 52%, #64748b 52% 58%, transparent 58% 68%, #64748b 68% 74%, transparent 74% 84%, #64748b 84% 90%, transparent 90%); border-bottom-right-radius: 18px; }
 
     #toast {
       position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom)); transform: translateX(-50%);
@@ -1269,7 +1300,6 @@ $$n = \frac{z_{\alpha/2}^{2}\,N p(1 - p)}{(N - 1)(ME)^{2} + z_{\alpha/2}^{2}\,p(
     </div>
     <div id="calcHist"></div>
     <div id="calcScreen">
-      <div id="calcPrev"></div>
       <div id="calcLine"></div>
       <div id="calcRes"></div>
       <div id="calcHint"></div>
@@ -1279,6 +1309,7 @@ $$n = \frac{z_{\alpha/2}^{2}\,N p(1 - p)}{(N - 1)(ME)^{2} + z_{\alpha/2}^{2}\,p(
       <div id="calcFns" style="display:flex;flex-direction:column;gap:5px"></div>
       <div id="calcPad" class="cc-pad"></div>
     </div>
+    <div id="calcSize" title="Tirer pour changer la taille" aria-label="Changer la taille"></div>
   </div>
 
   <div id="toast"></div>
@@ -14473,7 +14504,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
     Object.assign(CK, {
       ",": { c: ",", d: ",", k: "dig" },
       "+": { c: "+", d: "+", k: "op" }, "-": { c: "-", d: "−", k: "op" }, "*": { c: "*", d: "×", k: "op" }, "/": { c: "/", d: "÷", k: "op" },
-      "=": { c: "=", d: " = ", k: "op" }, ";": { c: ";", d: " ; ", k: "op" }, par: { c: "∥", d: "∥", k: "op" },
+      "=": { c: "=", d: " = ", k: "op" }, ";": { c: ";", d: " ; ", k: "op" }, par: { c: "∥", d: "‖", k: "op" },
       "(": { c: "(", d: "(", k: "open" }, ")": { c: ")", d: ")", k: "close" },
       "^": { c: "^", d: "", k: "pow" }, sci: { c: "ᴇ", d: "×10", k: "sci" },
       x: { c: "x", d: "<i>x</i>", k: "val" }, "!": { c: "!", d: "!", k: "post" },
@@ -14487,15 +14518,22 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       pm: { c: "ᴇ-3", d: "m", k: "pre" }, pk: { c: "ᴇ3", d: "k", k: "pre" }, pM: { c: "ᴇ6", d: "M", k: "pre" }
     });
     Object.keys(CX_CONST).forEach(n => { CK["c:" + n] = { c: "{" + n + "}", d: CX_CONST[n].d, k: "val" }; });
-    // touches qui écrivent plusieurs jetons d'un coup
-    const CK_MACRO = { sq: ["^", "2"], pw: ["^"], p10: ["1", "0", "^"], exp: ["c:E", "^", "("], mlog: ["-", "log"], inv: ["^", "-", "1"] };
+    // touches qui écrivent plusieurs choses d'un coup (version 47 : les cases 2D sont des objets, voir calcTpl)
+    const CK_MACRO = { p10: ["1", "0", "@pow"], exp: ["c:E", "@pow"], mlog: ["-", "log"] };
     const CK_LABEL = {
-      left: "←", right: "→", bk: "⌫", clr: "C", ans: "Rép", ent: "↵", sq: "<span class=\"ph\">□</span><sup>2</sup>", pw: "<span class=\"ph\">□</span><sup>□</sup>", sqrt: "√", sci: "×10<sup>□</sup>",
-      "/": "÷", "*": "×", "-": "−", x: "<i>x</i>", "=": "=", p10: "10<sup>□</sup>", exp: "e<sup>□</sup>", mlog: "−log", inv: "<span class=\"ph\">□</span><sup>−1</sup>", par: "∥",
-      comb: "C(n;k)", "!": "n!", ";": ";", bin: "Bin =", binc: "Bin ≤", airez: "aire Z",
+      left: "←", right: "→", bk: "⌫", clr: "C", ans: "Rép", ent: "↵",
+      frac: '<span class="kfr"><span><i class="kb"></i></span><span><i class="kb"></i></span></span>',
+      sq: '<i class="kb"></i><sup>2</sup>', pw: '<i class="kb"></i><sup><i class="kb"></i></sup>', sqrt: '<span class="ksq">√<span><i class="kb"></i></span></span>',
+      sci: '×10<sup><i class="kb"></i></sup>', "/": "÷", "*": "×", "-": "−", x: "<i>x</i>", "=": "=", p10: '10<sup><i class="kb"></i></sup>', exp: 'e<sup><i class="kb"></i></sup>', mlog: "−log",
+      inv: '<i class="kb"></i><sup>−1</sup>', par: "‖", comb: "C(n;k)", "!": "n!", ";": ";", bin: "Bin =", binc: "Bin ≤", airez: "aire Z",
       pmu: "µ", pn: "n", pp: "p", pm: "m", pk: "k", pM: "M"
     };
-    const CK_PAD = ["x", "=", "left", "right", "bk", "(", ")", "sq", "pw", "sqrt", "7", "8", "9", "/", "clr", "4", "5", "6", "*", "ans", "1", "2", "3", "-", "ent", "0", ",", "sci", "+"];
+    // 6 colonnes, comme une Casio à écran naturel : cases 2D en haut, chiffres en bas
+    const CK_PAD = ["x", "=", "(", ")", "left", "right",
+                    "frac", "sqrt", "sq", "pw", "sci", "bk",
+                    "7", "8", "9", "/", "*", "clr",
+                    "4", "5", "6", "+", "-", "ans",
+                    "1", "2", "3", "0", ",", "ent"];
     // Ce qui change d'un cours à l'autre : constantes (ou valeurs utiles) et fonctions
     const CALC_SETS = {
       chimie: { icon: "🧪", name: "Chimie", consts: ["c:R", "d:0,08206|R en L·atm", "c:Ke", "c:NA", "d:273,15|0 °C en K", "d:101,325|1 atm en kPa", "c:pi"],
@@ -14507,9 +14545,57 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       gen: { icon: "∑", name: "Général", consts: ["c:pi", "c:g", "c:c", "c:NA", "c:R"],
         rows: [["sin", "cos", "tan", "log", "ln", "exp"]] }
     };
-    const calc = { toks: [], cur: 0, hist: [], ans: null, set: "gen", setFor: "", open: false, sci: false, last: null };
+
+    // ---------- Le calcul en cours est un arbre, comme sur une Casio à écran naturel ----------
+    //  Une ligne = un tableau d'éléments. Élément simple : { id } (touche de CK) ou { v } (ancien résultat).
+    //  Case 2D : { t: "frac", a: numérateur, b: dénominateur }, { t: "pow", a: exposant },
+    //            { t: "sqrt", a: contenu }, { t: "sci", a: puissance de 10 }.
+    //  Le curseur : { row: la ligne où il est, i: sa position dans cette ligne }.
+    const calc = { root: [], cur: null, hist: [], ans: null, set: "gen", setFor: "", open: false, sci: false, last: null, ids: [] };
+    calc.cur = { row: calc.root, i: 0 };
     const calcDef = t => t.id ? CK[t.id] : { c: "⟦" + t.v + "⟧", d: `<span class="cc-lit">${cxFmtHtml(t.v, 6)}</span>`, k: "val" };
-    const calcCanon = toks => toks.map(t => { const d = calcDef(t); return d.k === "dig" || d.k === "sci" || d.k === "pre" ? d.c : " " + d.c + " "; }).join("");
+    const isTpl = it => !!(it && it.t);
+    const tplRows = it => it.t === "frac" ? [it.a, it.b] : [it.a];
+    const calcClone = row => JSON.parse(JSON.stringify(row));
+    function calcValidRow(row) {
+      return Array.isArray(row) && row.every(it => it && (isTpl(it)
+        ? /^(frac|pow|sqrt|sci)$/.test(it.t) && tplRows(it).every(calcValidRow)
+        : (it.id ? !!CK[it.id] : typeof it.v === "number")));
+    }
+    // la case qui contient cette ligne : { row: ligne qui contient la case, idx, it: la case, k: numéro de la ligne dans la case }
+    function calcParent(target, row) {
+      row = row || calc.root;
+      for (let idx = 0; idx < row.length; idx++) {
+        const it = row[idx];
+        if (!isTpl(it)) continue;
+        const rs = tplRows(it);
+        for (let k = 0; k < rs.length; k++) {
+          if (rs[k] === target) return { row, idx, it, k };
+          const f = calcParent(target, rs[k]);
+          if (f) return f;
+        }
+      }
+      return null;
+    }
+    // Texte lu par le moteur de calcul (cxAnalyse)
+    function calcStr(row) {
+      let s = "", numStart = -1;
+      row.forEach(it => {
+        if (it.t === "sci") {          // 1,8 ×10⁻⁵ reste UN nombre : 6 ÷ 1,8×10⁻⁵ divise bien par tout le nombre
+          const p = "10^(" + calcStr(it.a) + ")";
+          if (numStart >= 0) s = s.slice(0, numStart) + "(" + s.slice(numStart) + "*" + p + ")"; else s += "(" + p + ")";
+          numStart = -1; return;
+        }
+        if (it.t === "frac") { s += "((" + calcStr(it.a) + ")/(" + calcStr(it.b) + "))"; numStart = -1; return; }
+        if (it.t === "pow") { s += "^(" + calcStr(it.a) + ")"; numStart = -1; return; }
+        if (it.t === "sqrt") { s += " sqrt(" + calcStr(it.a) + ")"; numStart = -1; return; }
+        const d = calcDef(it);
+        if (d.k === "dig") { if (numStart < 0) numStart = s.length; s += d.c; }
+        else if (d.k === "pre" || d.k === "sci") s += d.c;                       // µ, n, p… collés au nombre ; ancien ×10 (historique)
+        else { s += " " + d.c + " "; numStart = -1; }
+      });
+      return s;
+    }
 
     function calcSave() {
       const cfg = calcCfg();
@@ -14528,6 +14614,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       if (!calc.open) return;
       calcSyncCourse();
       calcBuild();
+      calcApplySize();
       calcRender();
       const pos = calcCfg().pos;
       if (pos) calcMoveTo(pos.x, pos.y); else calcMoveTo(1e6, 1e6);          // 1re fois : en bas à droite
@@ -14540,9 +14627,20 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       p.style.left = x + "px"; p.style.top = y + "px";
       return { x, y };
     }
+    // Taille : le coin en bas à droite se tire ; les touches et l'écran grandissent avec la fenêtre
+    function calcApplySize(w, h) {
+      const p = $("calcPanel"), cfg = calcCfg(), sz = cfg.size || {};
+      w = w || sz.w || 372; h = h || sz.h || 640;
+      w = Math.round(Math.max(270, Math.min(w, Math.min(820, window.innerWidth - 8))));
+      h = Math.round(Math.max(380, Math.min(h, window.innerHeight - 8)));
+      p.style.width = w + "px";
+      p.style.height = h + "px";
+      p.style.setProperty("--ks", Math.max(0.8, Math.min(1.7, Math.min(w / 372, h / 640))).toFixed(3));
+      return { w, h };
+    }
     function calcBuild() {
       const set = CALC_SETS[calc.set] || CALC_SETS.gen, cfg = calcCfg();
-      const key = (k, cls) => `<button type="button" class="ck ${cls}" data-k="${k}">${CK_LABEL[k] || (CK[k] && CK[k].d) || k}</button>`;
+      const key = (k, cls) => `<button type="button" class="ck ${cls}" data-k="${k}"><span class="kl">${CK_LABEL[k] || (CK[k] && CK[k].d) || k}</span></button>`;
       $("calcSets").innerHTML = Object.keys(CALC_SETS).map(k =>
         `<button type="button" class="set${k === calc.set ? " on" : ""}" data-k="set:${k}" title="${CALC_SETS[k].name}" aria-label="Touches : ${CALC_SETS[k].name}">${CALC_SETS[k].icon}</button>`).join("");
       $("calcConsts").innerHTML = set.consts.map(k => {
@@ -14552,7 +14650,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       }).join("");
       $("calcFns").innerHTML = set.rows.map(r => `<div class="cc-row">${r.map(k => key(k, "kf")).join("")}</div>`).join("");
       $("calcPad").innerHTML = CK_PAD.map(k => key(k, k === "ent" ? "ke" : k === "bk" || k === "clr" ? "kx"
-        : /^\d$|^,$/.test(k) ? "" : /^[-+*/]$/.test(k) ? "ko" : "kf")).join("");
+        : /^\d$|^,$/.test(k) ? "" : /^[-+*/]$/.test(k) ? "ko" : /^(frac|sqrt|sq|pw|sci)$/.test(k) ? "kt" : "kf")).join("");
       $("calcCs").textContent = cfg.cs ? cfg.cs + " c.s." : "tout";
       $("calcDeg").textContent = cfg.deg === false ? "RAD" : "DEG";
       $("calcDeg").style.display = set.rows.some(r => r.includes("sin")) ? "" : "none";
@@ -14560,54 +14658,49 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
     }
     // Résultat de la ligne en cours, même pas finie : on ignore ce qui traîne à la fin (« 3 × » → 3)
     function calcLive() {
-      const cfg = calcCfg(), t = calc.toks.slice();
+      const cfg = calcCfg(), t = calc.root.slice();
       let r = null;
       for (let n = 0; n < 14 && t.length; n++) {
-        r = cxAnalyse(calcCanon(t), { deg: cfg.deg !== false, cs: cfg.cs || 0, sci: calc.sci });
+        r = cxAnalyse(calcStr(t), { deg: cfg.deg !== false, cs: cfg.cs || 0, sci: calc.sci });
         if (r.ok) { r.partial = n > 0; return r; }
-        const k = calcDef(t[t.length - 1]).k;
-        if (k === "op" || k === "open" || k === "pow") t.pop(); else break;
+        const last = t[t.length - 1], k = isTpl(last) ? "tpl" : calcDef(last).k;
+        if (k === "op" || k === "open" || k === "pow" || k === "sci") t.pop(); else break;
       }
       return r;
     }
+    // Dessin du calcul en 2D : fractions empilées, exposants en haut, racine qui couvre son contenu
+    function calcRowHtml(row) {
+      const rid = calc.ids.push(row) - 1, here = calc.cur.row === row;
+      const caret = k => here && calc.cur.i === k ? '<i class="cc-caret"></i>' : "";
+      if (!row.length) return `<span class="cbox${here ? " on" : ""}" data-r="${rid}" data-i="0">${caret(0)}</span>`;
+      let h = "";
+      row.forEach((it, k) => {
+        h += caret(k);
+        const at = `data-r="${rid}" data-i="${k}"`;
+        if (it.t === "frac") h += `<span class="cfr" ${at}><span class="cfr-a">${calcRowHtml(it.a)}</span><span class="cfr-b">${calcRowHtml(it.b)}</span></span>`;
+        else if (it.t === "pow") h += `<span class="csup" ${at}>${calcRowHtml(it.a)}</span>`;
+        else if (it.t === "sci") h += `<span class="csci" ${at}><span class="csci-x">×10</span><span class="csup">${calcRowHtml(it.a)}</span></span>`;
+        else if (it.t === "sqrt") h += `<span class="csq" ${at}><span class="csq-r"><svg viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 14 L3 12.5 L6.2 23 L9.6 1" /></svg></span><span class="csq-in">${calcRowHtml(it.a)}</span></span>`;
+        else h += `<span class="ct" ${at}>${calcDef(it).d}</span>`;
+      });
+      return h + caret(row.length);
+    }
     function calcLineHtml() {
-      const T = calc.toks, n = T.length, defs = T.map(calcDef);
-      if (!n) return '<i class="cc-caret"></i><span class="cc-empty">&nbsp;Tape ton calcul</span>';
-      let caretDone = false;
-      const caret = at => { if (calc.cur !== at || caretDone) return ""; caretDone = true; return '<i class="cc-caret"></i>'; };
-      const seg = (a, b, endCaret) => {
-        let h = "", i = a;
-        while (i < b) {
-          const d = defs[i];
-          h += caret(i) + `<span class="ct" data-i="${i}">${d.d}</span>`;
-          if (d.k === "pow" || d.k === "sci") {            // ce qui suit monte en exposant
-            let j = i + 1, closed = false;
-            if (j < b && (T[j].id === "-" || T[j].id === "+")) j++;
-            if (d.k === "pow" && j < b && defs[j].k === "open") {
-              let depth = 0;
-              for (; j < b; j++) { const k = defs[j].k; if (k === "open") depth++; else if (k === "close" && --depth === 0) { j++; closed = true; break; } }
-            } else if (j < b && defs[j].k === "dig") { while (j < b && defs[j].k === "dig") j++; }
-            else if (d.k === "pow" && j < b && defs[j].k === "val") { j++; closed = true; }
-            const inner = seg(i + 1, j, !closed);
-            h += `<span class="cc-sup">${inner || '<span class="cc-ph">▫</span>'}</span>`;
-            i = j;
-          } else i++;
-        }
-        return h + (endCaret ? caret(b) : "");
-      };
-      return seg(0, n, true);
+      calc.ids = [];
+      if (!calc.root.length && calc.cur.row === calc.root) return '<span class="cl"><i class="cc-caret"></i><span class="cc-empty">&nbsp;Tape ton calcul</span></span>';
+      return `<span class="cl">${calcRowHtml(calc.root)}</span>`;
     }
     function calcResHtml(r) {
-      const cfg = calcCfg(), F = v => cxFmtHtml(v, cfg.cs || 0, calc.sci);
+      const cfg = calcCfg(), F = v => texToMathML(cxFmtTex(v, cfg.cs || 0, calc.sci), false);
       if (!r) return { h: "", hint: "" };
       if (!r.ok) return { h: "", hint: /attend/.test(r.msg || "") ? r.msg : "" };
       if (r.kind === "val") {
         if (!isFinite(r.value)) return { h: '<span class="dim">calcul impossible</span>', hint: "Division par zéro, racine ou log d'un nombre négatif…" };
-        return { h: '<span class="dim">=</span>' + F(r.value), hint: r.other !== undefined && isFinite(r.other) ? (r.same ? "✓ Les deux côtés du « = » sont égaux." : "Côté droit du « = » : " + F(r.other).replace(/<[^>]+>/g, "^")) : "" };
+        return { h: '<span class="dim">=</span>' + F(r.value), hint: r.other !== undefined && isFinite(r.other) ? (r.same ? "✓ Les deux côtés du « = » sont égaux." : "Côté droit du « = » : " + cxFmtHtml(r.other, cfg.cs || 6, false).replace(/<[^>]+>/g, "^")) : "" };
       }
       if (r.kind === "solve") {
         if (!r.roots.length) return { h: '<span class="dim">pas de solution réelle</span>', hint: "" };
-        return { h: r.roots.map(v => "<i>x</i> = " + F(v)).join('<span class="dim">ou</span>'), small: r.roots.length > 1, hint: r.roots.length > 1 ? "Plusieurs solutions : garde celle qui a du sens (une concentration est positive)." : "" };
+        return { h: r.roots.map(v => "<i>x</i>&nbsp;=&nbsp;" + F(v)).join('<span class="dim">ou</span>'), small: r.roots.length > 1, hint: r.roots.length > 1 ? "Plusieurs solutions : garde celle qui a du sens (une concentration est positive)." : "" };
       }
       if (r.kind === "vars") return { h: "", hint: "Ajoute « = » et l'autre côté : je trouve x." };
       return { h: '<span class="dim">calcul impossible</span>', hint: "" };
@@ -14626,13 +14719,12 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       const o = calcResHtml(r);
       $("calcRes").innerHTML = o.h;
       $("calcRes").classList.toggle("small", !!o.small);
-      // aperçu en 2D seulement quand il aide à vérifier (fraction, racine, exposant)
-      const show2d = r && r.ok && /\\frac|\\sqrt|\^\{|parallel/.test(r.tex);
-      $("calcPrev").innerHTML = show2d ? texToMathML(r.tex, false) : "";
       // aide : fonction en cours (ordre des valeurs), sinon message du résultat
       let hint = o.hint || "";
-      for (let i = calc.cur - 1, depth = 0; i >= 0; i--) {
-        const d = calcDef(calc.toks[i]);
+      const row = calc.cur.row;
+      for (let i = calc.cur.i - 1, depth = 0; i >= 0; i--) {
+        if (isTpl(row[i])) continue;
+        const d = calcDef(row[i]);
         if (d.k === "close") depth++;
         else if (d.k === "open") { if (depth === 0) { if (d.hint) hint = d.hint; break; } depth--; }
       }
@@ -14643,19 +14735,106 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
         || '<div class="ch-empty">Tes calculs validés avec ↵ restent ici. Touche un résultat pour le réutiliser.</div>';
       hEl.scrollTop = hEl.scrollHeight;
     }
-    function calcInsert(ids) {
-      ids.forEach(id => { calc.toks.splice(calc.cur, 0, typeof id === "string" ? { id } : id); calc.cur++; });
+    // ---------- Écrire et se déplacer dans les cases ----------
+    function calcInsert(items) {
+      items.forEach(id => {
+        if (id === "@pow") { calcTpl("pow"); return; }
+        const { row, i } = calc.cur;
+        row.splice(i, 0, typeof id === "string" ? { id } : id);
+        calc.cur = { row, i: i + 1 };
+      });
     }
+    // Une case 2D. La fraction prend ce qui est juste avant le curseur (2 → 2 sur □) et le curseur descend au dénominateur.
+    function calcTpl(t, init) {
+      const { row, i } = calc.cur;
+      if (t === "frac") {
+        let j = i;
+        while (j > 0) {
+          const it = row[j - 1];
+          if (isTpl(it)) { j--; continue; }
+          const k = calcDef(it).k;
+          if (k === "dig" || k === "val" || k === "pre" || k === "post" || k === "sci") { j--; continue; }
+          if (k === "close") {      // une parenthèse fermée : on prend tout le groupe, avec son « log( » ou « ( »
+            let depth = 0, m = j - 1;
+            for (; m >= 0; m--) {
+              if (isTpl(row[m])) continue;
+              const km = calcDef(row[m]).k;
+              if (km === "close") depth++;
+              else if (km === "open" && --depth === 0) break;
+            }
+            if (m < 0) break;
+            j = m;
+            continue;
+          }
+          break;
+        }
+        const it = { t: "frac", a: row.splice(j, i - j), b: [] };
+        row.splice(j, 0, it);
+        calc.cur = it.a.length ? { row: it.b, i: 0 } : { row: it.a, i: 0 };
+        return;
+      }
+      const it = { t, a: init || [] };
+      row.splice(i, 0, it);
+      calc.cur = init ? { row, i: i + 1 } : { row: it.a, i: 0 };
+    }
+    function calcMove(dir) {
+      const { row, i } = calc.cur;
+      if (dir > 0) {
+        if (i < row.length) { const it = row[i]; calc.cur = isTpl(it) ? { row: tplRows(it)[0], i: 0 } : { row, i: i + 1 }; return; }
+        const p = calcParent(row);
+        if (!p) return;
+        const rs = tplRows(p.it);
+        calc.cur = p.k < rs.length - 1 ? { row: rs[p.k + 1], i: 0 } : { row: p.row, i: p.idx + 1 };
+      } else {
+        if (i > 0) {
+          const it = row[i - 1];
+          if (isTpl(it)) { const rs = tplRows(it), r = rs[rs.length - 1]; calc.cur = { row: r, i: r.length }; } else calc.cur = { row, i: i - 1 };
+          return;
+        }
+        const p = calcParent(row);
+        if (!p) return;
+        const rs = tplRows(p.it);
+        calc.cur = p.k > 0 ? { row: rs[p.k - 1], i: rs[p.k - 1].length } : { row: p.row, i: p.idx };
+      }
+    }
+    function calcVert(dir) {   // ↑ ↓ : passer du numérateur au dénominateur
+      for (let p = calcParent(calc.cur.row); p; p = calcParent(p.row)) {
+        if (p.it.t === "frac" && p.k === (dir > 0 ? 0 : 1)) {
+          const r = dir > 0 ? p.it.b : p.it.a;
+          calc.cur = { row: r, i: Math.min(calc.cur.i, r.length) };
+          return;
+        }
+      }
+    }
+    function calcBack() {
+      const { row, i } = calc.cur;
+      if (i > 0) {
+        const it = row[i - 1];
+        if (isTpl(it) && tplRows(it).some(r => r.length)) { const rs = tplRows(it), r = rs[rs.length - 1]; calc.cur = { row: r, i: r.length }; return; }   // on entre dans la case pour effacer son contenu
+        row.splice(i - 1, 1);
+        calc.cur = { row, i: i - 1 };
+        return;
+      }
+      const p = calcParent(row);
+      if (!p) return;
+      const rs = tplRows(p.it);
+      if (p.k > 0) { calc.cur = { row: rs[p.k - 1], i: rs[p.k - 1].length }; return; }          // début du dénominateur : on remonte au numérateur
+      // au début d'une case : on enlève la case et on garde ce qu'elle contient
+      const keep = p.it.t === "frac" ? [...p.it.a, ...(p.it.b.length ? [{ id: "/" }, ...p.it.b] : [])] : p.it.a.slice();
+      p.row.splice(p.idx, 1, ...keep);
+      calc.cur = { row: p.row, i: p.idx };
+    }
+    function calcClear() { calc.root = []; calc.cur = { row: calc.root, i: 0 }; calc.sci = false; }
     function calcEnter() {
       const r = calc.last;
-      if (!calc.toks.length) return;
+      if (!calc.root.length) return;
       const vals = r && r.ok ? (r.kind === "val" && isFinite(r.value) ? [r.value] : r.kind === "solve" ? r.roots : []) : [];
-      if (!vals.length || r.partial) { showToast(r && r.partial ? "Calcul pas fini : il manque quelque chose à la fin." : "Rien à calculer pour l'instant."); return; }
-      calc.hist.push({ toks: calc.toks.slice(), tex: r.tex, x: r.kind === "solve" ? 1 : 0, vals: vals.slice(0, 4) });
+      if (!vals.length || r.partial) { showToast(r && r.partial ? "Calcul pas fini : il manque quelque chose à la fin." : "Rien à calculer pour l'instant : une case est peut-être vide."); return; }
+      calc.hist.push({ tree: calcClone(calc.root), tex: r.tex, x: r.kind === "solve" ? 1 : 0, vals: vals.slice(0, 4) });
       if (calc.hist.length > 12) calc.hist.shift();
       const pos = vals.filter(v => v > 0);
       calc.ans = vals.length === 1 ? vals[0] : pos.length === 1 ? pos[0] : vals[0];
-      calc.toks = []; calc.cur = 0; calc.sci = false;
+      calcClear();
       calcSave();
     }
     function calcKey(k) {
@@ -14666,30 +14845,46 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       if (k === "deg") { cfg.deg = cfg.deg === false; savePrefs(); calcBuild(); calcRender(); return; }
       if (k === "res") { calc.sci = !calc.sci; calcRender(); return; }
       if (k.startsWith("set:")) { calc.set = k.slice(4); calcBuild(); calcRender(); calcMoveTo(parseFloat($("calcPanel").style.left) || 0, parseFloat($("calcPanel").style.top) || 0); return; }
-      if (k.startsWith("h:")) { const h = calc.hist[Number(k.slice(2))]; if (h) { calc.toks = h.toks.slice(); calc.cur = calc.toks.length; } calcRender(); return; }
+      if (k.startsWith("h:")) {
+        const h = calc.hist[Number(k.slice(2))];
+        if (h) { calc.root = calcClone(h.tree || h.toks.map(t => t.id ? { id: t.id } : { v: t.v })); calc.cur = { row: calc.root, i: calc.root.length }; }
+        calcRender(); return;
+      }
       if (k.startsWith("hv:")) { const q = k.split(":"), h = calc.hist[Number(q[1])]; if (h) calcInsert([{ v: h.vals[Number(q[2])] }]); calcRender(); return; }
-      if (k === "left") calc.cur = Math.max(0, calc.cur - 1);
-      else if (k === "right") calc.cur = Math.min(calc.toks.length, calc.cur + 1);
-      else if (k === "bk") { if (calc.cur > 0) { calc.toks.splice(calc.cur - 1, 1); calc.cur--; } }
+      if (k === "left") calcMove(-1);
+      else if (k === "right") calcMove(1);
+      else if (k === "up") calcVert(-1);
+      else if (k === "down") calcVert(1);
+      else if (k === "bk") calcBack();
       else if (k === "clr") {
-        if (calc.toks.length) { calc.toks = []; calc.cur = 0; calc.sci = false; }
+        if (calc.root.length) calcClear();
         else if (calc.hist.length) { calc.hist = []; calc.ans = null; calcSave(); showToast("Historique de la calculatrice effacé."); }
       }
       else if (k === "ent") calcEnter();
       else if (k === "ans") { if (calc.ans === null || calc.ans === undefined) showToast("Pas encore de résultat à reprendre."); else calcInsert([{ v: calc.ans }]); }
       else if (k.startsWith("dg:")) calcInsert(k.slice(3).split(""));
       else {
-        const ids = CK_MACRO[k] || (CK[k] ? [k] : null);
-        if (!ids) return;
         // la ligne est vide et on commence par une opération : elle s'applique au dernier résultat
-        if (!calc.toks.length && calc.ans !== null && calc.ans !== undefined && /^(\+|\*|\/|sq|pw|inv|!|par)$/.test(k)) calcInsert([{ v: calc.ans }]);
-        calcInsert(ids);
+        if (!calc.root.length && calc.ans !== null && calc.ans !== undefined && /^(\+|\*|\/|sq|pw|inv|!|par)$/.test(k)) calcInsert([{ v: calc.ans }]);   // pas la fraction : on commence souvent une nouvelle fraction
+        if (k === "frac") calcTpl("frac");
+        else if (k === "sqrt") calcTpl("sqrt");
+        else if (k === "sci") calcTpl("sci");
+        else if (k === "pw" || k === "^") calcTpl("pow");
+        else if (k === "sq") calcTpl("pow", [{ id: "2" }]);
+        else if (k === "inv") calcTpl("pow", [{ id: "-" }, { id: "1" }]);
+        else {
+          const ids = CK_MACRO[k] || (CK[k] ? [k] : null);
+          if (!ids) return;
+          calcInsert(ids);
+        }
       }
       calcRender();
     }
     function calcInit() {
       const cfg = calcCfg(), p = $("calcPanel");
-      calc.hist = Array.isArray(cfg.hist) ? cfg.hist.filter(h => h && Array.isArray(h.toks) && Array.isArray(h.vals) && h.toks.every(t => t && (t.id ? CK[t.id] : typeof t.v === "number"))) : [];
+      // historique : calculs en cases 2D (version 47, « tree ») ou anciens calculs à plat (« toks »)
+      calc.hist = Array.isArray(cfg.hist) ? cfg.hist.filter(h => h && Array.isArray(h.vals)
+        && (h.tree ? calcValidRow(h.tree) : Array.isArray(h.toks) && h.toks.every(t => t && (t.id ? CK[t.id] : typeof t.v === "number")))) : [];
       calc.ans = typeof cfg.ans === "number" ? cfg.ans : null;
       $("calcRes").dataset.k = "res";
 
@@ -14709,10 +14904,10 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       bub.addEventListener("pointerup", bubRun);
       bub.addEventListener("touchend", bubRun, { passive: false });
       bub.addEventListener("click", bubRun);
-      window.addEventListener("resize", () => { if (cb) requestAnimationFrame(cbPlace); if (calc.open) calcMoveTo(parseFloat(p.style.left) || 0, parseFloat(p.style.top) || 0); });
+      window.addEventListener("resize", () => { if (cb) requestAnimationFrame(cbPlace); if (calc.open) { calcApplySize(); calcMoveTo(parseFloat(p.style.left) || 0, parseFloat(p.style.top) || 0); } });
 
       // --- calculatrice : une touche réagit dès que le crayon (ou le doigt) se pose, sans attendre un « click » ---
-      let drag = null, pend = null, rep = null;
+      let drag = null, pend = null, rep = null, resize = null;
       const stopRep = () => { if (rep) { clearTimeout(rep.t); clearInterval(rep.i); rep = null; } };
       const fire = b => {
         b.classList.add("hit");
@@ -14730,11 +14925,23 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
           if (/^(bk|left|right)$/.test(b.dataset.k)) { stopRep(); rep = { t: setTimeout(() => { rep.i = setInterval(() => calcKey(b.dataset.k), 70); }, 420) }; }
           return;
         }
-        if (e.target.closest("#calcLine")) {                                   // toucher la ligne : le curseur va là
-          let cur = calc.toks.length;
-          const spans = [...$("calcLine").querySelectorAll(".ct")].filter(s => s.offsetWidth > 0);
-          for (const s of spans) { const r = s.getBoundingClientRect(); if (e.clientX < r.left + r.width / 2) { cur = Number(s.dataset.i); break; } cur = Number(s.dataset.i) + 1; }
-          calc.cur = cur; calcRender();
+        if (e.target.closest("#calcLine")) {                                   // toucher le calcul : le curseur va là, même dans une case
+          const el = e.target.closest("[data-r]"), row = el && calc.ids[Number(el.dataset.r)];
+          if (row) {
+            let i = Number(el.dataset.i);
+            if (!el.classList.contains("cbox")) { const r = el.getBoundingClientRect(); if (e.clientX > r.left + r.width / 2) i++; }
+            calc.cur = { row, i: Math.min(i, row.length) };
+          } else {
+            const r = $("calcLine").getBoundingClientRect();
+            calc.cur = { row: calc.root, i: e.clientX < r.left + r.width / 3 ? 0 : calc.root.length };
+          }
+          calcRender();
+          return;
+        }
+        if (e.target.closest("#calcSize")) {                                   // le coin en bas à droite change la taille
+          const r = p.getBoundingClientRect();
+          resize = { id: e.pointerId, x: e.clientX, y: e.clientY, w: r.width, h: r.height };
+          try { p.setPointerCapture(e.pointerId); } catch (err) {}
           return;
         }
         if (e.target.closest("#calcHead")) {                                   // l'en-tête sert à déplacer la calculatrice
@@ -14743,12 +14950,22 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
           try { p.setPointerCapture(e.pointerId); } catch (err) {}
         }
       });
-      p.addEventListener("pointermove", e => { if (drag && e.pointerId === drag.id) calcMoveTo(e.clientX - drag.dx, e.clientY - drag.dy); });
+      p.addEventListener("pointermove", e => {
+        if (drag && e.pointerId === drag.id) calcMoveTo(e.clientX - drag.dx, e.clientY - drag.dy);
+        if (resize && e.pointerId === resize.id) { calcApplySize(resize.w + e.clientX - resize.x, resize.h + e.clientY - resize.y); calcRender(); }
+      });
       const up = e => {
         stopRep();
         if (pend && e.pointerId === pend.id) {
           if (e.type === "pointerup" && Math.hypot(e.clientX - pend.x, e.clientY - pend.y) < 10) fire(pend.b);
           pend = null;
+        }
+        if (resize && e.pointerId === resize.id) {
+          const r = p.getBoundingClientRect();
+          resize = null;
+          calcCfg().size = { w: Math.round(r.width), h: Math.round(r.height) };
+          savePrefs();
+          calcMoveTo(r.left, r.top);
         }
         if (drag && e.pointerId === drag.id) {
           drag = null;
@@ -14766,9 +14983,9 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
         if (!calc.open || e.metaKey || e.ctrlKey || e.altKey) return;
         if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
         if (document.querySelector(".modal.open")) return;
-        const map = { Enter: "ent", Backspace: "bk", ArrowLeft: "left", ArrowRight: "right", Delete: "clr", ".": ",", "×": "*", "÷": "/", ":": "/", "e": "sci", "E": "sci", "X": "x" };
+        const map = { Enter: "ent", Backspace: "bk", ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down", Delete: "clr", ".": ",", "×": "*", "÷": "/", ":": "/", "/": "frac", "^": "pw", "e": "sci", "E": "sci", "X": "x" };
         const k = map[e.key] || e.key;
-        if (k.length > 1 ? /^(ent|bk|left|right|clr|sci)$/.test(k) : CK[k]) { e.preventDefault(); calcKey(k); }
+        if (k.length > 1 ? /^(ent|bk|left|right|up|down|clr|sci|frac|pw)$/.test(k) : CK[k]) { e.preventDefault(); calcKey(k); }
       });
     }
 
