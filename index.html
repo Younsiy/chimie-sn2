@@ -138,6 +138,15 @@
     .pill { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #e0e7ff; color: #3730a3; }
     .pill.prob { background: #dbeafe; color: #1e40af; }
     .pill.sec { background: #f1f5f9; color: #475569; font-weight: 600; }
+    /* Résumés de la matière par section (version 48) */
+    .sum-btn { flex-shrink: 0; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid #c7d2fe; background: #eef2ff; color: #3730a3; text-transform: none; letter-spacing: 0; line-height: 1.3; }
+    .ex-sec.has-sum { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    #exSumBtn { display: none; }
+    #exSumBtn.on { display: inline-block; }
+    .sum-src { font-size: 13px; color: #64748b; margin: 0 0 10px; }
+    #sumBody .box p { margin: 4px 0; }
+    #sumBody .box ul, #sumBody .box ol { margin: 4px 0; padding-left: 22px; }
+    #sumBody .box-title { font-size: 14px; }
     .ghost { height: 40px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #475569; flex-shrink: 0; }
     .ghost:active { background: #e2e8f0; }
     .card.collapsed .card-head { border-bottom: 0; }
@@ -662,7 +671,7 @@
       <div id="page">
         <section id="statementCard" class="card">
           <div class="card-head" onclick="toggleStatement()">
-            <div class="h"><span id="exTypePill" class="pill">Ex. interne</span><span id="exTitle">—</span><span id="exSectionPill" class="pill sec"></span></div>
+            <div class="h"><span id="exTypePill" class="pill">Ex. interne</span><span id="exTitle">—</span><span id="exSectionPill" class="pill sec"></span><button id="exSumBtn" type="button" class="sum-btn" onclick="event.stopPropagation(); openSummaryFor(currentExId)">📘 Résumé</button></div>
             <button id="statementToggle" class="ghost">Masquer</button>
           </div>
           <div id="exStatement" class="selectable"></div>
@@ -839,6 +848,14 @@ $$x = \frac{-b + \sqrt{b^2 - 4ac}}{2a}$$
     </div>
   </div>
 
+  <!-- ===================== MODALE : RÉSUMÉ DE LA MATIÈRE D'UNE SECTION (version 48) ===================== -->
+  <div id="sumModal" class="modal" onclick="if(event.target===this) closeModal('sumModal')">
+    <div class="modal-card wide">
+      <div class="modal-head"><h3 id="sumTitle">Résumé</h3><button class="tb-btn" style="width:auto;padding:0 .6rem;font-weight:600" onclick="closeModal('sumModal'); openRef()">Formules</button><button class="tb-btn" onclick="closeModal('sumModal')" aria-label="Fermer"><span data-ic="x"></span></button></div>
+      <div id="sumBody" class="modal-body selectable"></div>
+    </div>
+  </div>
+
   <!-- ===================== MODALE : EFFACER ===================== -->
   <div id="clearModal" class="modal" onclick="if(event.target===this) closeModal('clearModal')">
     <div class="modal-card" style="max-width:380px">
@@ -985,29 +1002,30 @@ $$x = \frac{-b + \sqrt{b^2 - 4ac}}{2a}$$
     <div class="modal-card wide">
       <div class="modal-head"><h3>Formules : Électricité et magnétisme (203-SN2-RE)</h3><button class="tb-btn" onclick="closeModal('refModalEm')" aria-label="Fermer"><span data-ic="x"></span></button></div>
       <div class="modal-body selectable">
-        <!-- Formules PROVISOIRES chap. 8 à 10 (version 40) : à remplacer par la feuille officielle de l'examen final dès que l'étudiant la donne -->
-        <div class="box-title">Examen final : formules provisoires (en attendant la feuille officielle)</div>
+        <!-- Version 48 : chap. 8 et 9 refaits avec les diapos du prof (Chapitre8.pdf, Chapter9.pdf, D. Plouffe), dans sa notation (I, ρ, φ, u_θ).
+             Formules du manuel encore utiles aux exercices mais absentes des diapos : marquées « manuel ». Chap. 10 : toujours provisoire (pas de diapos sur le PC).
+             À remplacer par la feuille officielle de l'examen final dès que l'étudiant la donne. -->
+        <div class="box-title">Examen final : formules des diapos du prof (chap. 8 et 9) ; chap. 10 provisoire</div>
         <div class="box green" data-render>
-<div class="box-title">Chapitre 8 : Le champ magnétique (provisoire)</div>
-$\vec{B} = \frac{\mu_{0}i}{2\pi r}\vec{u}_{\ell}\times\vec{u}_{r}$ (fil infini ; $\vec{u}_{\ell}$ : sens du courant, $\vec{u}_{r}$ : du fil vers le point)
-$B = \frac{\mu_{0}i}{2R}$ (centre d'une boucle) $\qquad B = \frac{\mu_{0}i\theta}{4\pi R}$ (centre d'un arc, $\theta$ en radians)
-$B = \frac{\mu_{0}iR^{2}}{2(R^{2} + x^{2})^{3/2}}$ (sur l'axe d'une boucle ; $\times N$ pour $N$ spires)
-$\vec{\mu} = Ni\vec{A}$ $\qquad B = \frac{\mu_{0}\mu}{2\pi x^{3}}$ (dipôle, loin sur son axe)
-$∮\vec{B}\cdot d\vec{s} = \mu_{0}i_{\text{int}}$ (théorème d'Ampère)
-$B = \mu_{0}ni$, $n = \frac{N}{L}$ (solénoïde idéal) $\qquad B = \frac{\mu_{0}Ni}{2\pi r}$ (tore)
+<div class="box-title">Chapitre 8 : Le champ magnétique (diapos du prof)</div>
+$B = \frac{\mu_{0}I}{2\pi\rho}$ $\qquad \vec{B} = \frac{\mu_{0}I}{2\pi\rho}\vec{u}_{\theta}$, $\vec{u}_{\theta} = \vec{k}\times\vec{u}_{\rho}$ (fil infini ; $\vec{k}$ : sens du courant, $\rho$ : distance au fil) ; manuel : $\vec{u}_{\ell}\times\vec{u}_{\perp}$
+$\vec{B} = \sum\vec{B}_{n}$ (plusieurs sources) $\qquad 1\u{G} = 10^{-4}\u{T}$
+$B = \frac{\mu_{0}I}{2R}$ (centre d'une boucle ; $\times N$ pour $N$ spires) $\qquad B = \frac{\mu_{0}IR^{2}}{2(R^{2} + z^{2})^{3/2}}$ (sur l'axe ; « pas à l'examen » selon le prof)
+$B = \mu_{0}nI = \mu_{0}\frac{N}{L}I$ (solénoïde idéal, $n = \frac{N}{L}$)
+Manuel (pas dans les diapos) : $\mu = NIA$ $\qquad B = \frac{\mu_{0}\mu}{2\pi z^{3}}$ (dipôle, loin sur son axe)
         </div>
         <div class="box green" data-render>
-<div class="box-title">Chapitre 9 : La force magnétique (provisoire)</div>
-$\vec{F} = q\vec{v}\times\vec{B}$ $\qquad F = |q|vB\sin\theta$ $\qquad \vec{F} = q(\vec{E} + \vec{v}\times\vec{B})$
-$r = \frac{mv}{|q|B}$ $\qquad T = \frac{2\pi m}{|q|B}$ $\qquad \omega = \frac{|q|B}{m}$ (mouvement circulaire)
-Hélice : $r = \frac{mv\sin\theta}{|q|B}$ $\qquad p = (v\cos\theta)T$
-$v = \frac{E}{B}$ (sélecteur de vitesse) $\qquad q\Delta V = \frac{1}{2}mv^{2}$ $\qquad 1\u{eV} = 1,602\times10^{-19}\u{J}$ $\qquad 1\u{u} = 1,661\times10^{-27}\u{kg}$
-$\Delta V_{H} = \frac{iB}{net}$ $\qquad E_{H} = v_{d}B$ (effet Hall ; $t$ = épaisseur dans le sens de $\vec{B}$)
-$\vec{F} = i\vec{L}\times\vec{B}$ $\qquad d\vec{F} = i\,d\vec{\ell}\times\vec{B}$ $\qquad \frac{F}{L} = \frac{\mu_{0}i_{1}i_{2}}{2\pi d}$ (deux fils parallèles)
-$\vec{\tau} = \vec{\mu}\times\vec{B}$ $\qquad U = -\vec{\mu}\cdot\vec{B}$
+<div class="box-title">Chapitre 9 : La force magnétique (diapos du prof)</div>
+$\vec{F}_{m} = q\vec{v}\times\vec{B}$ $\qquad F_{m} = |q|vB\sin\phi$ ($\phi$ entre $\vec{v}$ et $\vec{B}$) $\qquad \vec{F} = q\vec{E} + q\vec{v}\times\vec{B}$ (Lorentz)
+$r = \frac{mv}{|q|B} = \frac{p}{|q|B}$ $\qquad T = \frac{2\pi r}{v} = \frac{2\pi m}{|q|B}$ $\qquad f = \frac{1}{T} = \frac{|q|B}{2\pi m}$ (à savoir retrouver)
+Hélice : $\vec{v} = \vec{v}_{\perp} + \vec{v}_{\parallel}$, seule $v_{\perp}$ fait le cercle ; $v_{\parallel}$ constante
+$v = \frac{E}{B}$ (sélecteur de vitesse) $\qquad m = \frac{|q|B_{0}r}{v} = \frac{|q|B_{0}rB_{sv}}{E_{sv}}$ (spectromètre) $\qquad v = \frac{|q|BR}{m}$ (cyclotron)
+$\vec{F}_{m} = I\vec{\ell}\times\vec{B}$ (fil droit) $\qquad F = \frac{\mu_{0}I_{1}I_{2}\ell}{2\pi d}$ (deux fils parallèles : même sens = attraction)
+Manuel (9.4 pas encore dans les diapos) : $\Delta V_{H} = \frac{IB}{net}$ $\qquad E_{H} = v_{d}B$ ($t$ = épaisseur dans le sens de $\vec{B}$)
+$q\Delta V = \frac{1}{2}mv^{2}$ $\qquad 1\u{eV} = 1,602\times10^{-19}\u{J}$ $\qquad 1\u{u} = 1,661\times10^{-27}\u{kg}$
         </div>
         <div class="box green" data-render>
-<div class="box-title">Chapitre 10 : L'induction magnétique (provisoire)</div>
+<div class="box-title">Chapitre 10 : L'induction magnétique (provisoire, manuel)</div>
 $\Phi_{B} = \int\vec{B}\cdot d\vec{A}$ $\qquad \Phi_{B} = BA\cos\theta$ ($\theta$ entre $\vec{B}$ et la perpendiculaire à la surface)
 $ℰ = -N\frac{d\Phi_{B}}{dt}$ (loi de Faraday ; le signe moins traduit la loi de Lenz) $\qquad i = \frac{ℰ}{R}$
 $ℰ = vB\ell$ (conducteur en mouvement) $\qquad ℰ = \int(\vec{v}\times\vec{B})\cdot d\vec{\ell}$
@@ -1047,6 +1065,8 @@ $W = \int\vec{F}\cdot d\vec{s}$ $\qquad W = \vec{F}\cdot\Delta\vec{s}$ $\qquad P
 $\vec{A}\cdot\vec{B} = A_{x}B_{x} + A_{y}B_{y} + A_{z}B_{z} = |\vec{A}||\vec{B}|\cos\theta$
 $|\vec{A}\times\vec{B}| = |\vec{A}||\vec{B}|\sin\theta$
 $\vec{A}\times\vec{B} = (A_{y}B_{z} - A_{z}B_{y})\vec{i} + (A_{z}B_{x} - A_{x}B_{z})\vec{j} + (A_{x}B_{y} - A_{y}B_{x})\vec{k}$
+$\vec{i}\times\vec{j} = \vec{k}$ $\qquad \vec{j}\times\vec{k} = \vec{i}$ $\qquad \vec{k}\times\vec{i} = \vec{j}$ (ordre inverse : signe moins ; $\vec{i}\times\vec{i} = 0$) (diapos chap. 8)
+$\vec{u}_{\rho}\times\vec{u}_{\theta} = \vec{k}$ $\qquad \vec{u}_{\theta}\times\vec{k} = \vec{u}_{\rho}$ $\qquad \vec{k}\times\vec{u}_{\rho} = \vec{u}_{\theta}$ (coordonnées cylindriques)
         </div>
         <div class="box slate" data-render>
 <div class="box-title">Intégrales</div>
@@ -1072,9 +1092,22 @@ $\vec{E} = -\left(\frac{\partial V}{\partial x}\vec{i} + \frac{\partial V}{\part
   <!-- ===================== MODALE : FORMULES DE PROBABILITÉS ===================== -->
   <div id="refModalProba" class="modal" onclick="if(event.target===this) closeModal('refModalProba')">
     <div class="modal-card wide">
-      <div class="modal-head"><h3>Formules fournies à l'examen 3</h3><button class="tb-btn" style="width:auto;padding:0 .6rem;font-weight:600" onclick="document.getElementById('probaTableZ').scrollIntoView({behavior:'smooth'})">Table Z</button><button class="tb-btn" style="width:auto;padding:0 .6rem;font-weight:600" onclick="document.getElementById('probaTableT').scrollIntoView({behavior:'smooth'})">Table t</button><button class="tb-btn" style="width:auto;padding:0 .6rem;font-weight:600" onclick="document.getElementById('probaTableKhi2').scrollIntoView({behavior:'smooth'})">Table &chi;<sup>2</sup></button><button class="tb-btn" onclick="closeModal('refModalProba')" aria-label="Fermer"><span data-ic="x"></span></button></div>
+      <div class="modal-head"><h3>Formules : probabilités et statistique</h3><button class="tb-btn" style="width:auto;padding:0 .6rem;font-weight:600" onclick="document.getElementById('probaTableZ').scrollIntoView({behavior:'smooth'})">Table Z</button><button class="tb-btn" style="width:auto;padding:0 .6rem;font-weight:600" onclick="document.getElementById('probaTableT').scrollIntoView({behavior:'smooth'})">Table t</button><button class="tb-btn" style="width:auto;padding:0 .6rem;font-weight:600" onclick="document.getElementById('probaTableKhi2').scrollIntoView({behavior:'smooth'})">Table &chi;<sup>2</sup></button><button class="tb-btn" onclick="closeModal('refModalProba')" aria-label="Fermer"><span data-ic="x"></span></button></div>
       <div class="modal-body selectable">
-        <p style="margin:0 0 .6rem;font-size:.95em">Voici seulement les formules fournies durant l'examen #3 (guide d'étude), plus les deux tables. Les autres formules sont à connaître par cœur.</p>
+        <!-- Version 48 : encadré de l'examen final refait avec les récapitulatifs du prof (C5.2A, C5.2B p. 19-20 et 23-24, C5.3 p. 13-14), placé en premier -->
+        <div class="box-title">Examen final : tests d'hypothèses (notes du prof C5.2 et C5.3)</div>
+        <div class="box green" data-render>
+**Les 7 étapes :** 1) formulation des hypothèses ; 2) choix du seuil de signification $\alpha$ ; 3) vérification des conditions d'application ; 4) détermination de la valeur critique ; 5) formulation de la règle de décision ; 6) calcul de la statistique appropriée ; 7) la décision.
+**Hypothèses :** $H_{0} : \mu = \mu_{0}$ (ou $\pi = \pi_{0}$) ; $H_{1}$ : $&lt;$ (unilatéral à gauche), $\neq$ (bilatéral), $>$ (unilatéral à droite). $\alpha$ = aire de la zone de rejet ; erreur de 1re espèce ($\alpha$) : rejeter $H_{0}$ vraie ; 2e espèce ($\beta$) : ne pas rejeter $H_{0}$ fausse.
+**Moyenne** ($\sigma$ inconnu, avec remise ou $\frac{n}{N} \leq 5\,\%$) : $n \geq 30$ : $\frac{\bar{X} - \mu}{s/\sqrt{n}} = Z \sim N(0, 1)$ ; $n &lt; 30$ : $\frac{\bar{X} - \mu}{s/\sqrt{n}} = T \sim T_{n-1}$. Si $\sigma$ est connu : $\frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim N(0, 1)$.
+$z = \frac{\bar{x} - \mu_{0}}{s/\sqrt{n}}$ ou $t = \frac{\bar{x} - \mu_{0}}{s/\sqrt{n}}$
+**Proportion** ($n \geq 30$, avec remise ou $\frac{n}{N} \leq 5\,\%$, $n\pi_{0} \geq 5$ et $n(1 - \pi_{0}) \geq 5$) : $z = \frac{p - \pi_{0}}{\sqrt{\frac{\pi_{0}(1 - \pi_{0})}{n}}}$, $p = \frac{\text{nb d'unités avec la caractéristique}}{n}$.
+**Valeurs critiques et règle (on rejette $H_{0}$ si…) :** gauche : $z \leq -z_{\alpha}$ (ou $t \leq -t_{\alpha ;\, n-1}$) ; bilatéral : $z \leq -z_{\alpha/2}$ ou $z \geq z_{\alpha/2}$ (ou avec $t_{\alpha/2 ;\, n-1}$) ; droite : $z \geq z_{\alpha}$ (ou $t \geq t_{\alpha ;\, n-1}$). Ex. : 1,645 (5 %, un côté) ; 1,96 (5 %, deux côtés) ; 2,05 (2 %, un côté) ; 2,33 (1 %, un côté) ; 2,575 (1 %, deux côtés).
+**Khi carré (indépendance) :** $H_{0}$ : les variables sont indépendantes ; $H_{1}$ : elles sont liées. $f_{t} = \frac{\text{total de la ligne}\times\text{total de la colonne}}{\text{nombre total de données}}$, condition : toutes les $f_{t} \geq 5$. $\chi^{2} = \sum\frac{(f_{o} - f_{t})^{2}}{f_{t}}$ ; $\nu = (\text{nb de modalités de la 1re variable} - 1)(\text{nb de modalités de la 2e variable} - 1)$ ; toujours unilatéral à droite : on rejette $H_{0}$ si $\chi^{2} \geq \chi^{2}_{\alpha ;\, \nu}$.
+**Décision :** « Sur la base de l'échantillon, au seuil de … et en vertu de la règle de décision, on (rejette / ne rejette pas) l'hypothèse nulle. Il (y a lieu / n'y a pas lieu) de penser que … »
+        </div>
+        <div class="box-title" style="margin-top:10px">Examen 3 : formules fournies (guide d'étude)</div>
+        <p style="margin:0 0 .6rem;font-size:.95em">Voici seulement les formules fournies durant l'examen #3 (guide d'étude), plus les tables. Les autres formules sont à connaître par cœur.</p>
         <div class="ref-grid">
           <div class="box blue" data-render>
 <div class="box-title">Estimation de moyenne</div>
@@ -1098,15 +1131,6 @@ $$n = \frac{z_{\alpha/2}^{2}\,N p(1 - p)}{(N - 1)(ME)^{2} + z_{\alpha/2}^{2}\,p(
         <div class="box slate" data-render>
 **Note 1 :** Assumez que vous devez connaître toutes les formules nécessaires pour faire les exercices et qui sont absentes de cette page.
 **Note 2 :** Avec ces formules, vous aurez aussi une feuille avec une table de loi normale centrée réduite au recto et une table de loi de Student au verso.
-        </div>
-        <div class="box green" data-render>
-<div class="box-title">Tests d'hypothèses (notes de cours C5.2 et C5.3)</div>
-**Les 7 étapes :** 1) formulation des hypothèses $H_{0}$ et $H_{1}$ ; 2) choix du seuil $\alpha$ ; 3) vérification des conditions ; 4) valeur critique ; 5) règle de décision ; 6) calcul de la statistique ; 7) décision et conclusion.
-**Moyenne :** $n \geq 30$ : $z = \frac{\bar{x} - \mu_{0}}{s/\sqrt{n}}$ (loi normale) ; $n &lt; 30$, population normale : $t = \frac{\bar{x} - \mu_{0}}{s/\sqrt{n}}$, loi de Student à $\nu = n - 1$.
-**Proportion :** conditions $n \geq 30$, $n\pi_{0} \geq 5$, $n(1 - \pi_{0}) \geq 5$ ; $z = \frac{p - \pi_{0}}{\sqrt{\pi_{0}(1 - \pi_{0})/n}}$.
-**Valeur critique :** unilatéral à gauche $-z_{\alpha}$ ; à droite $z_{\alpha}$ ; bilatéral $\pm z_{\alpha/2}$ (même chose avec $t_{\alpha ;\, n-1}$). Ex. : 1,645 (5 %, un côté) ; 1,96 (5 %, deux côtés) ; 2,05 (2 %, un côté) ; 2,33 (1 %, un côté) ; 2,575 (1 %, deux côtés).
-**Khi carré (indépendance) :** $H_{0}$ : les variables sont indépendantes ; $H_{1}$ : elles sont liées. $f_{t} = \frac{(\text{total de la ligne})(\text{total de la colonne})}{\text{grand total}}$, condition $f_{t} \geq 5$ partout. $\chi^{2} = \sum\frac{(f_{o} - f_{t})^{2}}{f_{t}}$, $\nu = (\text{nb de lignes} - 1)(\text{nb de colonnes} - 1)$ ; on rejette $H_{0}$ si $\chi^{2} \geq \chi^{2}_{\alpha ;\, \nu}$.
-**Conclusion :** « Sur la base de l'échantillon, au seuil de … et en vertu de la règle de décision, on (rejette / ne rejette pas) l'hypothèse nulle. Il (y a lieu / n'y a pas lieu) de penser que … »
         </div>
         <div class="box-title" id="probaTableZ" style="margin-top:10px">Table 1 · Loi normale centrée réduite N(0 ; 1) : aire P(0 ≤ Z ≤ z)</div>
         <p style="margin:.3rem 0;font-size:.9em">La ligne donne l'unité et la 1<sup>re</sup> décimale de z, la colonne donne la 2<sup>e</sup> décimale. Exemple : P(0 ≤ Z ≤ 1,73) → ligne 1,7, colonne 0,03 → 0,4582. Pour z ≥ 4 : ≈ 0,5000.</p>
@@ -8802,6 +8826,593 @@ $$P(-z_{\alpha/2} < Z < z_{\alpha}) = 1 - \frac{\alpha}{2} - \alpha = \frac{2 - 
 **(l)** Vrai. L'écart-type de la distribution de $\bar{X}$ est $\frac{\sigma}{\sqrt{n}}$, qui diminue quand $n$ augmente.
 **(m)** Faux. Le centre ($\bar{x}$ ou $p$) et la marge d'erreur ($s$ ou $p$) dépendent de l'échantillon tiré.
    </script>
+  <!-- Résumés de la matière par section (examens finaux) : « === cours | section exacte », puis ## titres d'encadrés -->
+  <script type="text/plain" id="sumData">
+=== em | 8.3 Le champ magnétique d'un fil infini
+> Source : diapos du prof, chapitre 8 (8.0 Produit vectoriel, 8.1, 8.3).
+## L'idée
+Un courant $I$ dans un fil crée un champ magnétique $\vec{B}$ tout autour du fil. Les lignes de champ sont des **cercles centrés sur le fil** : en un point, $\vec{B}$ est tangent au cercle qui passe par ce point. Il ne pointe jamais vers le fil ni en s'éloignant du fil.
+Plus on est près du fil, ou plus le courant est grand, plus le champ est fort. Unité : le tesla (T) ; $1\u{G} = 10^{-4}\u{T}$.
+## Formules du prof
+$$B = \frac{\mu_{0}I}{2\pi\rho}$$
+$\rho$ = distance **perpendiculaire** entre le fil et le point (en m) ; $\mu_{0} = 4\pi\times10^{-7}\u{T·m/A}$.
+En vecteur : $\vec{B} = \frac{\mu_{0}I}{2\pi\rho}\vec{u}_{\theta}$ avec $\vec{u}_{\theta} = \vec{k}\times\vec{u}_{\rho}$ ($\vec{k}$ dans le sens du courant). Le manuel écrit la même chose : $\vec{B} = \frac{\mu_{0}I}{2\pi r}\vec{u}_{\ell}\times\vec{u}_{\perp}$ ($\vec{u}_{\ell}$ : sens du courant ; $\vec{u}_{\perp}$ : du fil vers le point).
+Plusieurs fils : $\vec{B} = \sum\vec{B}_{n}$ (on additionne les **vecteurs**).
+## Trouver le sens : main droite
+Pouce dans le sens du courant ; tes doigts qui se referment autour du fil donnent le sens de $\vec{B}$.
+Symboles : point dans un cercle = sort de la page (vers toi) ; × dans un cercle = entre dans la page.
+En calcul : sens de $\vec{B}$ = (sens du courant) × (direction fil → point).
+## Produit vectoriel (8.0)
+$\vec{i}\times\vec{j} = \vec{k}$ $\qquad \vec{j}\times\vec{k} = \vec{i}$ $\qquad \vec{k}\times\vec{i} = \vec{j}$ ; dans l'autre ordre, on met un signe moins ($\vec{j}\times\vec{i} = -\vec{k}$) ; $\vec{i}\times\vec{i} = 0$.
+Truc du prof : écris i, j, k, i, j, k. Vers la droite → le suivant ; vers la gauche → moins le suivant.
+$|\vec{A}\times\vec{B}| = AB\sin\theta$, et $\vec{A}\times\vec{B}$ est perpendiculaire à $\vec{A}$ et à $\vec{B}$.
+## Méthode pour les exercices
+1. Pour chaque fil : la distance $\rho$ jusqu'au point, puis le module $B = \frac{\mu_{0}I}{2\pi\rho}$.
+2. Le sens par la main droite, écrit en composantes ($\vec{i}$, $\vec{j}$, $\vec{k}$). Si le fil n'est pas aligné avec le point, décompose avec les angles.
+3. Additionne composante par composante.
+4. **Où le champ est-il nul ?** Là où les deux champs sont opposés ET de même module : $\frac{I_{1}}{\rho_{1}} = \frac{I_{2}}{\rho_{2}}$. Courants de même sens : entre les fils. Courants opposés : à l'extérieur, du côté du plus petit courant.
+## Pièges
+- $\rho$ en mètres, et c'est la distance perpendiculaire au fil.
+- On additionne des vecteurs, pas des modules (sauf s'ils pointent dans le même sens).
+- Courants opposés : entre les deux fils, les champs pointent dans le même sens et s'additionnent.
+## Exemple (diapo du prof)
+Fil du labo, $I = 20\u{mA}$, à 1 cm : $B = \frac{(4\pi\times10^{-7})(0,020)}{2\pi(0,010)} = 4,0\times10^{-7}\u{T}$.
+
+=== em | 8.4 Les boucles de courant et les dipôles magnétiques
+> Source : diapos du prof, chapitre 8 (8.4). Le moment magnétique et le champ loin d'un dipôle ne sont pas dans les diapos : ils viennent du manuel (utilisés dans les exercices 21 et 22).
+## L'idée
+Une boucle (spire) est un fil plié en cercle de rayon $R$. Au centre, tous les petits bouts du fil donnent un champ dans le même sens : **le long de l'axe de la boucle**.
+Une boucle de courant se comporte comme un petit aimant (un **dipôle magnétique**) : le champ sort par un côté (pôle nord) et rentre par l'autre (pôle sud). Un aimant permanent, c'est pareil : les spins de ses électrons sont alignés.
+## Trouver le sens : main droite
+Tes doigts tournent dans le sens du courant dans la boucle ; ton pouce donne le sens de $\vec{B}$ au centre (et du moment magnétique $\vec{\mu}$). Le pouce pointe vers le pôle nord de la boucle.
+## Formules
+Au centre (diapos du prof) : $$B = \frac{\mu_{0}I}{2R}$$ Avec $N$ spires : multiplie par $N$.
+Sur l'axe, à une distance $z$ du centre (diapos ; le prof dit « pas à l'examen ») : $$B = \frac{\mu_{0}IR^{2}}{2(R^{2} + z^{2})^{3/2}}$$
+Manuel : moment magnétique $\mu = NIA$ ($A = \pi R^{2}$), même sens que le pouce. Loin sur l'axe : $B = \frac{\mu_{0}\mu}{2\pi z^{3}}$.
+## Aimants et dipôles
+- Les lignes de champ sortent du N et entrent dans le S.
+- Pôles contraires s'attirent, pôles identiques se repoussent.
+- Deux dipôles sur le même axe : moments dans le même sens → ils s'attirent ; sens opposés → ils se repoussent.
+## Méthode pour les exercices
+1. Sens du courant dans chaque boucle → sens de $\vec{B}$ (main droite).
+2. Module avec la bonne formule (centre ou axe).
+3. Deux boucles sur le même axe : tous les champs sont sur cet axe, on additionne avec des signes + ou −.
+## Pièges
+- $R$ est le rayon (pas le diamètre) ; $z$ se mesure du **centre** de la boucle jusqu'au point.
+- Calcule $R^{2} + z^{2}$ d'abord, puis la puissance $3/2$.
+
+=== em | 8.6 Le champ magnétique produit par les solénoïdes
+> Source : diapos du prof, chapitre 8 (8.6). Le guide d'étude dit : surtout important, le résultat pour le solénoïde idéal.
+## L'idée
+Un solénoïde, c'est un fil enroulé autour d'un cylindre : des boucles empilées les unes sur les autres. Il produit un champ fort.
+Solénoïde **idéal** (très long, spires jointives) : le champ est **uniforme à l'intérieur**, parallèle à l'axe, et **nul à l'extérieur**.
+## Formule du prof
+$$B = \mu_{0}nI = \mu_{0}\frac{N}{L}I$$
+$n = \frac{N}{L}$ = nombre de spires par mètre ($N$ spires sur une longueur $L$).
+Le champ ne dépend **pas** du rayon du solénoïde.
+Sens : main droite, les doigts dans le sens du courant des spires, le pouce donne $\vec{B}$ à l'intérieur.
+## Calculs souvent demandés
+- Spires jointives (collées) : $n = \frac{1}{\text{diamètre du fil}}$.
+- Longueur du fil : $N$ spires × une circonférence ($2\pi R$ ou $\pi D$).
+- Résistance du fil (chap. 6) : $R = \frac{\rho\ell}{A}$, avec $A = \pi\left(\frac{d}{2}\right)^{2}$ l'aire du fil ; puis $I = \frac{\Delta V}{R}$.
+## Pièges
+- $L$ en mètres, donc $n$ en spires par mètre.
+- Le rayon du solénoïde sert seulement à la longueur du fil (ou au flux, chap. 10), jamais à $B$.
+- Ne mélange pas $R$ (rayon) et $R$ (résistance).
+## Exemple
+$L = 60,0\u{cm}$, $N = 700$, $B = 12,0\u{mT}$ : $I = \frac{BL}{\mu_{0}N} = \frac{(0,0120)(0,600)}{(4\pi\times10^{-7})(700)} = 8,19\u{A}$.
+
+=== em | 9.1 La force magnétique sur une charge en mouvement
+> Source : diapos du prof, chapitre 9 (9.1).
+## L'idée
+Un champ magnétique ne pousse que les charges qui **bougent**. La force est toujours perpendiculaire à la vitesse ET au champ.
+## Formules du prof
+$$\vec{F}_{m} = q\vec{v}\times\vec{B}$$
+$$F_{m} = |q|vB\sin\phi$$
+$\phi$ = angle entre $\vec{v}$ et $\vec{B}$.
+- $\vec{v}$ parallèle à $\vec{B}$ : $F_{m} = 0$.
+- $\vec{v}$ perpendiculaire à $\vec{B}$ : force maximale, $F_{m} = |q|vB$.
+- $\vec{F}_{m} \perp \vec{v}$ et $\vec{F}_{m} \perp \vec{B}$.
+## Trouver le sens
+Main droite pour $\vec{v}\times\vec{B}$ : index vers $\vec{v}$, majeur vers $\vec{B}$, le pouce donne $\vec{v}\times\vec{B}$.
+Charge positive : la force va dans le sens du pouce. **Charge négative (électron) : sens opposé.**
+## Méthode pour les exercices
+1. Écris $\vec{v}$ et $\vec{B}$ en composantes. Choisis tes axes : par exemple est = $\vec{i}$, nord = $\vec{j}$, haut = $\vec{k}$.
+2. Calcule $\vec{v}\times\vec{B}$ : $(v_{y}B_{z} - v_{z}B_{y})\vec{i} + (v_{z}B_{x} - v_{x}B_{z})\vec{j} + (v_{x}B_{y} - v_{y}B_{x})\vec{k}$, ou avec $\vec{i}\times\vec{j} = \vec{k}$…
+3. Multiplie par $q$ **avec son signe** ($q = -e$ pour un électron, $+2e$ pour une particule alpha).
+4. Accélération : $a = \frac{F}{m}$.
+Énergie donnée en eV : $K = 40,0\u{keV} = 40,0\times10^{3}\times1,602\times10^{-19}\u{J}$, puis $v = \sqrt{\frac{2K}{m}}$.
+## Pièges
+- Oublier le signe de la charge.
+- Prendre l'angle avec un axe au lieu de l'angle entre $\vec{v}$ et $\vec{B}$.
+- Inconnue dans $\vec{B}$ : écris $\vec{B} = B_{x}\vec{i} + B_{y}\vec{j} + B_{z}\vec{k}$, développe et compare composante par composante.
+## Exemple (diapo du prof)
+Électron à 2000 m/s vers le nord, $B = 1,00\times10^{-4}\u{T}$ vers le haut : $F = |q|vB = (1,602\times10^{-19})(2000)(1,00\times10^{-4}) = 3,20\times10^{-20}\u{N}$, donc $a = \frac{F}{m_{e}} = 3,52\times10^{10}\u{m/s^{2}}$.
+Sens : nord × haut = $\vec{j}\times\vec{k} = \vec{i}$ (est) ; électron, donc la force va vers l'ouest.
+
+=== em | 9.2 Le mouvement d'une particule chargée dans un champ magnétique
+> Source : diapos du prof, chapitre 9 (9.2).
+## L'idée
+La force magnétique est toujours perpendiculaire à la vitesse : elle ne fait aucun travail. La **grandeur** de la vitesse ne change donc pas, seulement sa direction.
+Si $\vec{v} \perp \vec{B}$ : la particule fait un **mouvement circulaire uniforme** dans le plan perpendiculaire à $\vec{B}$. La force magnétique joue le rôle de force centripète (vers le centre).
+## Formules du prof
+$$|q|vB = m\frac{v^{2}}{r} \;\Rightarrow\; r = \frac{mv}{|q|B} = \frac{p}{|q|B}$$
+$$T = \frac{2\pi r}{v} = \frac{2\pi m}{|q|B} \qquad f = \frac{1}{T} = \frac{|q|B}{2\pi m}$$
+La période ne dépend pas de la vitesse. Le prof : « À l'examen, vous devez retrouver les formules » : sache les redémontrer à partir de $|q|vB = \frac{mv^{2}}{r}$ et $v = \frac{2\pi r}{T}$.
+## Mouvement en hélice
+Si $\vec{v}$ n'est pas perpendiculaire à $\vec{B}$ (angle $\theta$) : on sépare la vitesse.
+- $v_{\parallel} = v\cos\theta$ le long de $\vec{B}$ : ne change pas.
+- $v_{\perp} = v\sin\theta$ : fait le cercle, $r = \frac{mv_{\perp}}{|q|B}$.
+- Pas de l'hélice (distance avancée en un tour) : $v_{\parallel}T$.
+## Sens de rotation
+En un point, calcule $\vec{F} = q\vec{v}\times\vec{B}$ : elle pointe vers le centre du cercle. Un électron et un proton tournent dans des sens opposés.
+## Méthode pour les exercices
+- Énergie donnée : $v = \sqrt{\frac{2K}{m}}$ (eV → J : × $1,602\times10^{-19}$).
+- Fraction de tour : quart de tour → $\Delta t = \frac{T}{4}$ ; demi-tour → $\frac{T}{2}$.
+- Comparer des rayons : à même $v$, $|q|$ et $B$, le rayon est proportionnel à la masse ; plus $B$ est grand, plus le rayon est petit.
+## Exemple (diapo du prof)
+Électron à 2000 m/s, $B = 1,00\times10^{-4}\u{T}$ : $r = \frac{(9,1094\times10^{-31})(2000)}{(1,602\times10^{-19})(1,00\times10^{-4})} = 1,14\times10^{-4}\u{m}$ et $T = \frac{2\pi m}{|q|B} = 3,57\times10^{-7}\u{s}$.
+
+=== em | 9.3 Quelques applications liées à la force magnétique
+> Source : diapos du prof, chapitre 9 (9.3). L'énergie d'accélération $q\Delta V = \frac{1}{2}mv^{2}$ vient du chap. 4.
+## Force de Lorentz
+Champ électrique et champ magnétique en même temps : $$\vec{F} = q\vec{E} + q\vec{v}\times\vec{B}$$
+## Sélecteur de vitesse
+$\vec{E}$, $\vec{B}$ et $\vec{v}$ perpendiculaires entre eux. La particule passe **tout droit** quand la force électrique et la force magnétique s'annulent : $qE = qvB$, donc $$v = \frac{E}{B}$$
+Ça ne dépend ni de la charge ni de la masse. Entre deux plaques : $E = \frac{\Delta V}{d}$.
+Plus rapide que $\frac{E}{B}$ : la force magnétique gagne. Plus lente : la force électrique gagne.
+## Spectromètre de masse
+1. On ionise les atomes et on les accélère ($q\Delta V = \frac{1}{2}mv^{2}$).
+2. Ils passent dans un sélecteur de vitesse.
+3. Dans un champ $B_{0}$, ils font un demi-cercle : $r = \frac{mv}{|q|B_{0}}$, donc $m = \frac{|q|B_{0}r}{v}$. Avec le sélecteur : $m = \frac{|q|B_{0}rB_{sv}}{E_{sv}}$.
+Ils frappent le détecteur à une distance $x = 2r$ (le diamètre) de l'entrée. Plus lourd = plus loin.
+## Cyclotron
+Deux « D » avec un champ $B$ ; on accélère la particule à chaque passage entre les D. Fréquence (ne dépend ni de $r$ ni de $v$) : $$f = \frac{|q|B}{2\pi m}$$ Vitesse de sortie au rayon $R$ : $v = \frac{|q|BR}{m}$, puis $K = \frac{1}{2}mv^{2}$.
+## Pièges
+- Demi-cercle : la distance sur le détecteur est $2r$, pas $r$.
+- Masse en kg : $1\u{u} = 1,661\times10^{-27}\u{kg}$.
+- Dans un sélecteur, le signe de la charge ne change pas la vitesse choisie.
+
+=== em | 9.4 L'effet Hall
+> Source : manuel (dans les diapos du prof, la section 9.4 est marquée « sera présentée plus tard » : pas encore de diapos).
+## L'idée
+Un courant $i$ circule dans une plaque placée dans un champ $\vec{B}$ perpendiculaire. La force magnétique pousse les porteurs de charge vers un bord de la plaque. Des charges s'accumulent sur ce bord : une **tension de Hall** $\Delta V_{H}$ apparaît entre les deux bords, perpendiculaire à la fois au courant et au champ.
+L'accumulation s'arrête quand la force électrique compense la force magnétique : $qE_{H} = qv_{d}B$.
+## Formules (manuel)
+$$E_{H} = v_{d}B \qquad \Delta V_{H} = \frac{iB}{net}$$
+$t$ = épaisseur de la plaque **dans le sens de $\vec{B}$** ; $n$ = nombre de porteurs par m³ ; $i = nev_{d}A$ (chap. 6).
+Densité de porteurs : $n = \frac{iB}{et\Delta V_{H}}$.
+## Sens et signe des porteurs
+Électrons ou charges positives : ils sont poussés vers le **même** bord (l'électron va dans l'autre sens, mais sa charge est négative). C'est le **signe** de la charge accumulée sur ce bord qui révèle si les porteurs sont positifs ou négatifs.
+## Pièges
+- $t$ n'est pas la largeur : c'est la dimension parallèle à $\vec{B}$.
+- La tension se mesure entre les deux bords perpendiculaires au courant et au champ.
+
+=== em | 9.5 La force magnétique sur les fils
+> Source : diapos du prof, chapitre 9 (9.5).
+## L'idée
+Un courant, ce sont des charges qui bougent. Un fil parcouru par un courant dans un champ magnétique subit donc une force.
+## Formules du prof
+Fil droit de longueur $\ell$ : $$\vec{F}_{m} = I\vec{\ell}\times\vec{B} \qquad F_{m} = I\ell B\sin\phi$$
+$\vec{\ell}$ : vecteur de la longueur du fil, orienté **dans le sens du courant**.
+Deux longs fils parallèles séparés de $d$ : $$F = \frac{\mu_{0}I_{1}I_{2}\ell}{2\pi d}$$
+Courants dans le même sens → les fils **s'attirent**. Sens opposés → ils **se repoussent**.
+(Champ non uniforme : $\vec{F}_{m} = I\int d\vec{\ell}\times\vec{B}$, un extra selon le prof, pas nécessaire à l'examen.)
+## Méthode pour les exercices
+1. Trouve $\vec{B}$ à l'endroit du fil : champ donné, ou champ d'un autre fil $B = \frac{\mu_{0}I}{2\pi d}$ (sens par la main droite, chap. 8).
+2. Écris $\vec{\ell}$ dans le sens du courant.
+3. $\vec{F} = I\vec{\ell}\times\vec{B}$ en composantes (ou module + main droite).
+4. Seule la partie du fil qui est **dans** le champ subit une force.
+Cadre rectangulaire près d'un long fil : les forces sur les deux côtés perpendiculaires au fil s'annulent ; le côté le plus proche (champ plus fort) gagne.
+## Exemple (diapo du prof)
+Fils de 1,00 m à 2,00 cm, 60,0 mA vers le nord et 80,0 mA vers le sud : $F = \frac{(4\pi\times10^{-7})(0,0600)(0,0800)(1,00)}{2\pi(0,0200)} = 4,80\times10^{-8}\u{N}$. Courants opposés : ils se repoussent (le fil de gauche vers l'ouest, celui de droite vers l'est).
+
+=== em | 10.2 Le flux magnétique
+> Source : manuel. Les diapos du chapitre 10 ne sont pas encore sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+## L'idée
+Le flux magnétique $\Phi_{B}$ mesure « combien de champ traverse » une surface. Il est maximal quand le champ traverse la surface de face, nul quand le champ glisse le long de la surface.
+## Formules
+$$\Phi_{B} = \int\vec{B}\cdot d\vec{A} \qquad \Phi_{B} = BA\cos\theta \;\text{(champ uniforme)}$$
+$\theta$ = angle entre $\vec{B}$ et la **perpendiculaire** (normale) à la surface. Unité : weber, $1\u{Wb} = 1\u{T·m^{2}}$.
+En composantes : $\Phi_{B} = \vec{B}\cdot\vec{A} = B_{x}A_{x} + B_{y}A_{y} + B_{z}A_{z}$, où $\vec{A}$ est perpendiculaire à la surface.
+## Cas fréquents
+- Boucle autour d'un solénoïde : le champ n'existe qu'à l'intérieur du solénoïde, donc le flux passe par l'**aire du solénoïde** (pas celle de la boucle). $B = \mu_{0}nI$.
+- Champ qui varie (près d'un fil) : découpe la surface en bandes où $B$ est constant, $dA = b\,dr$, puis intègre : $\Phi_{B} = \frac{\mu_{0}Ib}{2\pi}\ln\frac{r_{2}}{r_{1}}$.
+## Pièges
+- Angle avec la normale, pas avec la surface : boucle à plat et champ vertical → $\theta = 0$, flux maximal.
+- Aire en m² (1 cm² = $10^{-4}$ m²).
+
+=== em | 10.3 La loi de Faraday
+> Source : manuel. Les diapos du chapitre 10 ne sont pas encore sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+## L'idée
+Quand le flux magnétique à travers une boucle **change**, une f.é.m. (une tension) apparaît dans la boucle : c'est l'induction. Un flux constant, même grand, ne donne rien.
+Le flux peut changer de trois façons : $B$ change, l'aire $A$ change, ou l'angle $\theta$ change.
+## Formules
+$$ℰ = -N\frac{d\Phi_{B}}{dt} \qquad |ℰ| = N\frac{\Delta\Phi_{B}}{\Delta t}$$
+Seul $B$ change : $|ℰ| = NA\frac{dB}{dt}$. Puis $I = \frac{ℰ}{R}$ et $P = \frac{ℰ^{2}}{R}$.
+Le signe moins rappelle la loi de Lenz (section 10.4).
+## Méthode pour les exercices
+1. Écris le flux $\Phi_{B}(t)$ (ou ses valeurs avant et après).
+2. Dérive par rapport au temps (ou calcule $\frac{\Delta\Phi}{\Delta t}$).
+3. Multiplie par $N$ (nombre de spires).
+4. Courant et puissance avec la résistance.
+## Pièges
+- Graphique $B(t)$ : la f.é.m. vient de la **pente** dans l'intervalle de l'instant demandé (pente nulle = pas de f.é.m.).
+- Calculatrice en **radians** pour $\cos(\omega t)$.
+- Bobine autour d'un solénoïde : aire du solénoïde. Bobine à l'intérieur du solénoïde : aire de la bobine.
+
+=== em | 10.4 La loi de Lenz
+> Source : manuel. Les diapos du chapitre 10 ne sont pas encore sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+## L'idée
+Le courant induit circule dans le sens qui crée un champ s'opposant à la **variation** du flux. La boucle « n'aime pas » le changement : si le flux augmente, elle crée un champ opposé ; s'il diminue, elle crée un champ dans le même sens pour le maintenir.
+## Méthode en 4 étapes
+1. Sens du champ extérieur $\vec{B}$ à travers la boucle.
+2. Le flux augmente ou diminue ?
+3. Champ induit : **opposé** à $\vec{B}$ si le flux augmente ; **même sens** s'il diminue.
+4. Main droite (pouce = champ induit) → les doigts donnent le sens du courant induit.
+## Aimants et forces
+- Pôle N qui s'approche d'une boucle : la boucle présente un N en face, elle repousse l'aimant.
+- La force sur le circuit s'oppose toujours au mouvement qui crée l'induction.
+- Sous un pôle N, le champ s'éloigne de l'aimant ; près d'un pôle S, il revient vers l'aimant.
+## Pièges
+- On s'oppose à la **variation**, pas au champ lui-même.
+- Avec une pile dans le circuit : compare le sens de la f.é.m. induite et celui de la pile (elles s'additionnent ou se soustraient).
+
+=== em | 10.5 La f.é.m. induite dans un conducteur en mouvement
+> Source : manuel. Les diapos du chapitre 10 ne sont pas encore sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+## L'idée
+Une tige qui se déplace dans un champ magnétique : ses charges bougent avec elle, donc la force $q\vec{v}\times\vec{B}$ les pousse vers un bout de la tige. Une f.é.m. apparaît entre les deux bouts.
+## Formules
+$$ℰ = vB\ell$$ ($\vec{v}$, $\vec{B}$ et la tige perpendiculaires entre eux).
+Circuit fermé : $I = \frac{ℰ}{R}$ ; force sur la tige $F = I\ell B$, qui **freine** le mouvement (Lenz).
+Pour garder une vitesse constante : $F_{ext} = F_{m}$, et la puissance fournie $P = Fv = ℰI$.
+Champ qui varie le long de la tige (près d'un fil) : $dℰ = vB\,dr$, d'où $ℰ = \frac{\mu_{0}Iv}{2\pi}\ln\frac{r_{2}}{r_{1}}$.
+## Sens
+Main droite pour $\vec{v}\times\vec{B}$ : c'est le sens dans lequel les charges positives sont poussées dans la tige (sens du courant induit). Tu peux aussi le trouver avec la loi de Lenz.
+## Pièges
+- Cadre qui se déplace près d'un fil : chaque côté parallèle au fil a sa f.é.m. ; elles s'opposent, on les soustrait.
+- Seule la longueur de tige qui est dans le champ compte.
+
+=== em | 10.6 Les générateurs
+> Source : manuel. Les diapos du chapitre 10 ne sont pas encore sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+## L'idée
+Une bobine qui tourne dans un champ magnétique : l'angle entre $\vec{B}$ et la normale change sans arrêt, donc le flux change, donc il y a une f.é.m. induite alternative (sinusoïdale).
+## Formules
+$$\Phi_{B} = BA\cos(\omega t) \qquad ℰ = NBA\omega\sin(\omega t) \qquad ℰ_{max} = NBA\omega$$
+$\omega = 2\pi f$ (en rad/s) ; $f$ en Hz = nombre de tours par seconde.
+(Ces formules supposent que le flux est maximal à $t = 0$.)
+## Pièges
+- 60 tours par seconde = 60 Hz, donc $\omega = 2\pi(60) = 377\u{rad/s}$.
+- Calculatrice en **radians** pour $\sin(\omega t)$.
+- Tours par minute : divise par 60 pour avoir des tours par seconde.
+
+=== chimie | Calcul du pH des bases faibles
+> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+## L'idée
+Une base faible ne réagit qu'un peu avec l'eau : $$\ce{B + H2O <=> BH+ + OH-}$$ $$K_{b} = \frac{[\ce{BH+}][\ce{OH-}]}{[\ce{B}]}$$
+Plus $K_{b}$ est grand, plus la base est forte. Exemples : $K_{b}(\ce{NH3}) = 1,8\times10^{-5}$ ; $K_{b}(\ce{CH3NH2}) = 4,4\times10^{-4}$ ; $K_{b}(\ce{C5H5N}) = 1,7\times10^{-9}$.
+Couple conjugué : $K_{a}\cdot K_{b} = K_{e} = 1,0\times10^{-14}$.
+## Méthode : tableau I-R-E
+| | B | {{BH+}} | {{OH-}} |
+| I | $C_{i}$ | 0 | 0 |
+| R | $-x$ | $+x$ | $+x$ |
+| E | $C_{i} - x$ | $x$ | $x$ |
+1. $K_{b} = \frac{x^{2}}{C_{i} - x}$.
+2. Si $\frac{C_{i}}{K_{b}} \geq 100$ : on néglige $x$ devant $C_{i}$, donc $x = \sqrt{K_{b}C_{i}}$. Sinon : formule quadratique.
+3. $x = [\ce{OH-}]$ → pOH $= -\log x$ → **pH = 14,00 − pOH**.
+Pourcentage d'ionisation : $\frac{x}{C_{i}}\times100\,\%$.
+## À l'envers (pH donné)
+pOH = 14,00 − pH, puis $x = [\ce{OH-}] = 10^{-\text{pOH}}$, puis $K_{b} = \frac{x^{2}}{C_{i} - x}$ (ou $C_{i} = \frac{x^{2}}{K_{b}} + x$ si on cherche la concentration).
+## Pièges
+- $x$ est $[\ce{OH-}]$, pas $[\ce{H3O+}]$ : ne pas oublier le passage pOH → pH.
+- Vérifier l'approximation ($\geq 100$) avant de l'utiliser.
+## Exemple
+{{NH3}} 0,10 mol/L : $\frac{0,10}{1,8\times10^{-5}} = 5\,556 \geq 100$, donc $x = \sqrt{(1,8\times10^{-5})(0,10)} = 1,34\times10^{-3}$ ; pOH = 2,87 ; pH = 11,13.
+
+=== chimie | Sels acides et basiques
+> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+## L'idée
+Un sel se dissocie **complètement** dans l'eau. Ensuite, on regarde chaque ion : est-il neutre, acide ou basique ?
+## Classer les ions
+- **Neutres** : cations de bases fortes ({{Na+}}, {{K+}}, {{Li+}}, {{Ca^{2+}}}, {{Ba^{2+}}}) et anions d'acides forts ({{Cl-}}, {{Br-}}, {{I-}}, {{NO3-}}, {{ClO4-}}).
+- **Basiques** (pH > 7) : base conjuguée d'un acide faible ({{CH3COO-}}, {{F-}}, {{CN-}}, {{HCOO-}}, {{ClO-}}, {{NO2-}}…). $K_{b} = \frac{K_{e}}{K_{a}}$.
+- **Acides** (pH < 7) : acide conjugué d'une base faible ({{NH4+}}, {{C5H5NH+}}, {{CH3NH3+}}…), $K_{a} = \frac{K_{e}}{K_{b}}$ ; et petits cations métalliques très chargés ({{Al^{3+}}}, {{Bi^{3+}}}, {{Fe^{3+}}}).
+## Méthode de calcul
+1. Dissociation complète : concentration de l'ion qui réagit (attention aux coefficients : {{Mg(ClO)2}} donne **2** {{ClO-}}).
+2. Trouve son $K_{a}$ ou son $K_{b}$ avec $K_{a}K_{b} = K_{e}$.
+3. Tableau I-R-E comme pour un acide faible ou une base faible.
+4. pH (directement, ou par le pOH si c'est une base).
+## Pièges
+- L'ion neutre ne fait rien : on l'ignore dans le calcul.
+- Une base conjuguée d'un acide presque fort ({{IO3-}}) a un $K_{b}$ minuscule : pH ≈ 7.
+- Mélange à volumes égaux : chaque concentration est divisée par 2.
+## Exemple
+{{CH3COONa}} 0,10 mol/L : {{Na+}} neutre ; {{CH3COO-}} basique, $K_{b} = \frac{1,0\times10^{-14}}{1,8\times10^{-5}} = 5,6\times10^{-10}$ ; $x = \sqrt{(5,6\times10^{-10})(0,10)} = 7,5\times10^{-6}$ ; pOH = 5,13 ; pH = 8,87.
+
+=== chimie | Solutions tampon
+> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+## L'idée
+Un tampon résiste aux changements de pH. C'est un **acide faible + sa base conjuguée** (ou une base faible + son acide conjugué), en quantités comparables.
+La base du couple neutralise l'acide qu'on ajoute ; l'acide du couple neutralise la base qu'on ajoute.
+## Formule : Henderson-Hasselbalch
+$$\text{pH} = \text{p}K_{a} + \log\frac{[\text{base conj.}]}{[\text{acide}]} = \text{p}K_{a} + \log\frac{n_{\text{base}}}{n_{\text{acide}}}$$
+p$K_{a} = -\log K_{a}$. On peut mettre les moles au lieu des concentrations (même volume pour les deux).
+Couple d'une base faible ({{NH3}}/{{NH4+}}) : on prend le $K_{a}$ de l'acide conjugué, $K_{a}(\ce{NH4+}) = \frac{K_{e}}{K_{b}} = 5,6\times10^{-10}$ (p$K_{a}$ = 9,25), base = {{NH3}}, acide = {{NH4+}}.
+## Est-ce un tampon ?
+- Oui : {{CH3COOH}}/{{CH3COONa}}, {{NH3}}/{{NH4Cl}}, {{H2PO4-}}/{{HPO4^{2-}}}.
+- Non : un acide **fort** et son sel (HCl/NaCl) ; un acide faible seul ; une base faible seule.
+## Méthode
+1. Repère l'acide et la base du couple.
+2. Trouve le p$K_{a}$ (de l'acide du couple).
+3. Henderson-Hasselbalch.
+Acide faible seul (sans sa base) : ce n'est pas un tampon, refais le tableau I-R-E.
+## Exemple
+{{CH3COOH}} 0,20 mol/L + {{CH3COONa}} 0,30 mol/L : pH $= 4,74 + \log\frac{0,30}{0,20} = 4,92$.
+
+=== chimie | Effet tampon
+> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+## L'idée
+On ajoute un acide fort ou une base forte à un tampon : il réagit **complètement** avec la partie du tampon qui peut le neutraliser. Le rapport base/acide change un peu, donc le pH change très peu.
+## Réactions
+- Base forte ajoutée : $\ce{OH- + HA -> A- + H2O}$ (l'acide diminue, la base augmente).
+- Acide fort ajouté : $\ce{H3O+ + A- -> HA + H2O}$ (la base diminue, l'acide augmente).
+## Méthode
+1. Tout en **moles** ($n = CV$).
+2. Tableau **I-R-F** (réaction complète) avec l'acide ou la base forte ajoutée.
+3. Henderson-Hasselbalch avec les nouvelles moles.
+## Pièges
+- Ne pas faire Henderson-Hasselbalch avant la réaction complète.
+- Si l'ajout dépasse ce que le tampon peut neutraliser, ce n'est plus un tampon : pH calculé avec l'excès d'acide ou de base forte.
+- Mélange à volumes égaux : concentrations divisées par 2. Une simple dilution ne change pas le rapport, donc presque pas le pH.
+- Pour trouver un rapport à partir d'un pH : $\log\frac{n_{b}}{n_{a}} = \text{pH} - \text{p}K_{a}$.
+## Exemple
+1,0 L de tampon avec 0,20 mol de {{CH3COOH}} et 0,30 mol de {{CH3COO-}}, on ajoute 0,050 mol de NaOH : {{CH3COOH}} 0,15 mol, {{CH3COO-}} 0,35 mol ; pH $= 4,74 + \log\frac{0,35}{0,15} = 5,11$ (au lieu de 4,92).
+
+=== chimie | Préparation d'une solution tampon
+> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+## Choisir le couple
+Un tampon est efficace quand le pH voulu est proche de son p$K_{a}$ (à environ ±1). On choisit donc l'acide dont le **p$K_{a}$ est le plus proche du pH voulu**.
+Acide polyprotique ({{H2A}}) : deux couples, p$K_{a1}$ ({{H2A}}/{{HA-}}) et p$K_{a2}$ ({{HA-}}/{{A^{2-}}}) ; on prend celui qui est le plus proche du pH voulu.
+## Trouver les quantités
+$$\log\frac{n_{\text{base}}}{n_{\text{acide}}} = \text{pH} - \text{p}K_{a} \;\Rightarrow\; \frac{n_{\text{base}}}{n_{\text{acide}}} = 10^{\,\text{pH} - \text{p}K_{a}}$$
+## Trois façons de préparer
+- Mélanger l'acide faible et son sel.
+- Partir de l'acide faible et ajouter $x$ mol de NaOH : il reste $(n_{0} - x)$ mol d'acide et il se forme $x$ mol de base. On isole $x$ dans Henderson-Hasselbalch.
+- Partir de la base faible (ou du sel) et ajouter du HCl : même idée dans l'autre sens.
+## Pièges
+- La dilution ne change pas le rapport base/acide : le pH du tampon reste presque le même. Un acide faible seul, lui, change de pH quand on le dilue (refaire I-R-E).
+- Volume final : quand on demande des concentrations finales, calcule les moles pour le volume final.
+
+=== chimie | Titrage d'un acide fort par une base forte
+> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+## L'idée
+On ajoute petit à petit une base forte de concentration connue (burette) à un acide fort. La réaction est complète : $\ce{H3O+ + OH- -> 2H2O}$.
+**Point d'équivalence** : moles de {{H+}} données par l'acide = moles de {{OH-}} ajoutées.
+## Formules
+$$n(\ce{H+}) = n(\ce{OH-}) \qquad (\text{nb de H acides})\times C_{a}V_{a} = C_{b}V_{b}$$
+HCl : 1 H acide ; {{H2SO4}} : 2 ; {{H3PO4}} : 3. Masse molaire d'un acide inconnu : $M = \frac{m}{n}$.
+## Le pH pendant le titrage (tableau I-R-F en moles)
+- Avant l'équivalence : excès d'acide, $[\ce{H3O+}] = \frac{n_{a} - n_{b}}{V_{\text{total}}}$.
+- À l'équivalence : sel neutre, **pH = 7,00**.
+- Après : excès de base, $[\ce{OH-}] = \frac{n_{b} - n_{a}}{V_{\text{total}}}$, puis pH = 14,00 − pOH.
+## Pièges
+- Toujours diviser par le **volume total** (acide + base ajoutée).
+- mL → L avant de calculer les moles.
+## Exemple
+25,0 mL de HCl 0,100 mol/L + 10,0 mL de NaOH 0,100 mol/L : excès de {{H3O+}} $= 0,00250 - 0,00100 = 0,00150$ mol dans 0,0350 L, donc $[\ce{H3O+}] = 0,0429$ mol/L et pH = 1,37.
+
+=== chimie | Titrage d'un ac. faible par une base forte
+> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+## L'idée
+Réaction complète : $\ce{HA + OH- -> A- + H2O}$. Au point d'équivalence, il ne reste que la base conjuguée {{A-}} : le **pH est supérieur à 7**.
+## Les 4 zones de la courbe
+1. **Départ** (rien ajouté) : acide faible seul → I-R-E avec $K_{a}$.
+2. **Avant l'équivalence** : il y a {{HA}} et {{A-}} → c'est un **tampon**. I-R-F en moles, puis Henderson-Hasselbalch. À la **demi-équivalence**, $n(\ce{HA}) = n(\ce{A-})$, donc **pH = p$K_{a}$**.
+3. **Équivalence** : {{A-}} seul. $[\ce{A-}] = \frac{n}{V_{\text{total}}}$, $K_{b} = \frac{K_{e}}{K_{a}}$, I-R-E de base faible → pOH → pH.
+4. **Après** : excès de {{OH-}} de la base forte (on néglige {{A-}}).
+## Formules utiles
+Volume à l'équivalence : $V_{b} = \frac{n(\text{acide})}{C_{b}}$.
+Sur une courbe : le point d'équivalence est au milieu du saut vertical ; la moitié de ce volume donne p$K_{a}$.
+## Pièges
+- À l'équivalence, le volume total a augmenté : recalcule la concentration de {{A-}}.
+- Ne pas dire pH = 7 à l'équivalence : c'est seulement pour fort/fort.
+## Exemple
+25,0 mL de {{CH3COOH}} 0,100 mol/L titré par NaOH 0,100 mol/L : équivalence à 25,0 mL ; $[\ce{A-}] = \frac{0,00250}{0,0500} = 0,0500$ mol/L ; $K_{b} = 5,6\times10^{-10}$ ; $x = 5,3\times10^{-6}$ ; pOH = 5,28 ; pH = 8,72.
+
+=== chimie | Titrage d'une base faible par un ac. fort
+> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+## L'idée
+C'est le miroir du titrage d'un acide faible. Réaction complète : $\ce{B + H3O+ -> BH+ + H2O}$. Au point d'équivalence, il ne reste que l'acide conjugué {{BH+}} : le **pH est inférieur à 7**.
+## Les 4 zones de la courbe
+1. **Départ** : base faible seule → I-R-E avec $K_{b}$ → pOH → pH.
+2. **Avant l'équivalence** : tampon {{B}}/{{BH+}}. I-R-F en moles, puis Henderson-Hasselbalch avec $K_{a}(\ce{BH+}) = \frac{K_{e}}{K_{b}}$ (base = B, acide = {{BH+}}). À la demi-équivalence : pH = p$K_{a}$ de {{BH+}}.
+3. **Équivalence** : {{BH+}} seul. $[\ce{BH+}] = \frac{n}{V_{\text{total}}}$, I-R-E d'acide faible avec $K_{a} = \frac{K_{e}}{K_{b}}$.
+4. **Après** : excès de {{H3O+}} de l'acide fort.
+## Pièges
+- Dans Henderson-Hasselbalch, c'est le p$K_{a}$ de l'acide conjugué, pas le p$K_{b}$.
+- Volume total à l'équivalence.
+
+=== chimie | Choix indicateur
+> Source : rappels du Cahier NDC déjà dans l'app et tableau 5.2 du manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+## L'idée
+Un indicateur est un acide faible dont la forme acide et la forme basique ont des couleurs différentes. Il change de couleur dans une petite plage de pH : sa **zone de virage**.
+## Règle
+On choisit un indicateur dont la zone de virage **contient le pH du point d'équivalence**, c'est-à-dire qui change de couleur dans la partie verticale de la courbe.
+## Selon le titrage
+- Fort/fort : pH = 7 et saut très grand (environ 4 à 10) : presque tous conviennent, sauf ceux qui virent avant 4,6.
+- Acide faible par base forte : équivalence au-dessus de 7 → rouge de crésol, phénolphtaléine.
+- Base faible par acide fort : équivalence en dessous de 7 → rouge de méthyle, orange de méthyle selon le pH.
+## Zones de virage (tableau 5.2)
+| Indicateur | Zone de virage (pH) |
+| Bleu de thymol | 1,2 à 2,8 |
+| Bleu de bromophénol | 3,0 à 4,6 |
+| Orange de méthyle | 3,1 à 4,4 |
+| Rouge de méthyle | 4,2 à 6,3 |
+| Bleu de chlorophénol | 4,8 à 6,4 |
+| Bleu de bromothymol | 6,0 à 7,6 |
+| Rouge de crésol | 7,2 à 8,8 |
+| Phénolphtaléine | 8,3 à 10,0 |
+
+=== chimie | Réactions d'oxydoréduction
+> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+## L'idée
+Une réaction d'oxydoréduction est un **transfert d'électrons**.
+- **Oxydation** = perte d'électrons (le nombre d'oxydation augmente).
+- **Réduction** = gain d'électrons (le nombre d'oxydation diminue).
+- Le **réducteur** donne ses électrons : il s'oxyde. L'**oxydant** prend les électrons : il se réduit.
+## Règles des nombres d'oxydation
+1. Élément seul ({{Zn}}, {{O2}}, {{S8}}) : 0.
+2. Ion d'un seul atome : sa charge (Na, K : +1 ; Ca, Mg : +2).
+3. F : −1 toujours. O : −2 (peroxydes : −1). H : +1 (avec un métal, comme {{NaH}} : −1).
+4. Somme = 0 dans une molécule ; = la charge dans un ion.
+## Méthode
+1. Nombre d'oxydation de chaque atome avant et après.
+2. Celui qui augmente s'oxyde (c'est le réducteur) ; celui qui diminue se réduit (c'est l'oxydant).
+3. Demi-réactions : oxydation (électrons à droite) et réduction (électrons à gauche). Les ions spectateurs (qui ne changent pas) n'y apparaissent pas.
+## Exemples
+{{H2SO4}} : $2(+1) + x + 4(-2) = 0$, donc S = +6.
+$\ce{Zn + Cu^{2+} -> Zn^{2+} + Cu}$ : Zn passe de 0 à +2 (oxydé, réducteur) ; {{Cu^{2+}}} passe de +2 à 0 (réduit, oxydant).
+
+=== chimie | Cellules galvaniques : Potentiel standard d'électrode et fém
+> Source : rappels du Cahier NDC déjà dans l'app et tableau 6.2 du manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+## L'idée
+Une cellule galvanique (pile) sépare l'oxydation et la réduction : les électrons passent par un fil, ce qui donne un courant.
+- **Anode** : oxydation (perte d'électrons).
+- **Cathode** : réduction (gain d'électrons).
+- Les électrons vont de l'anode vers la cathode dans le fil ; un pont salin ferme le circuit.
+Diagramme de cellule : anode | solution || solution | cathode (Pt si les deux formes sont en solution ou gazeuses).
+## Formule
+$$\epsilon^{\circ}_{\text{cell}} = \epsilon^{\circ}_{\text{cathode}} - \epsilon^{\circ}_{\text{anode}}$$
+Les $\epsilon^{\circ}$ sont les potentiels standard **de réduction** du tableau 6.2. Réaction spontanée si $\epsilon^{\circ}_{\text{cell}} > 0$.
+## Méthode
+1. Cherche les deux demi-réactions dans le tableau 6.2.
+2. Le potentiel le plus élevé se réduit : c'est la **cathode**. L'autre s'oxyde : l'**anode** (on renverse sa demi-réaction).
+3. Égalise le nombre d'électrons des deux demi-réactions, puis additionne. En milieu acide : O avec {{H2O}}, H avec {{H+}}.
+4. $\epsilon^{\circ}_{\text{cell}}$ = cathode − anode.
+## Règles utiles
+- Multiplier une demi-réaction ne change **pas** son $\epsilon^{\circ}$.
+- Plus $\epsilon^{\circ}$ est élevé, meilleur oxydant. Règle de la diagonale : une espèce de gauche du tableau réagit avec une espèce de droite placée plus bas.
+- Électrolyse : à l'anode, c'est l'espèce la plus facile à oxyder qui réagit.
+## Exemple
+Pile Zn/Cu : cathode {{Cu^{2+}}}/Cu (0,34 V), anode {{Zn^{2+}}}/Zn (−0,76 V) : $\epsilon^{\circ}_{\text{cell}} = 0,34 - (-0,76) = 1,10\u{V}$.
+
+=== chimie | Effet de la conc. sur la fém d'une cellule
+> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+## L'idée
+Hors des conditions standard (concentrations différentes de 1 mol/L), la f.é.m. change. On la calcule avec l'équation de Nernst.
+## Équation de Nernst (25 °C)
+$$\epsilon = \epsilon^{\circ} - \frac{0,0592}{n}\log Q = \epsilon^{\circ} - \frac{0,0257}{n}\ln Q$$
+$n$ = nombre d'électrons transférés dans l'équation équilibrée. $Q = \frac{[\text{produits}]}{[\text{réactifs}]}$ avec les coefficients en exposants.
+## Q : ce qui entre et ce qui n'entre pas
+- Ions en solution : leur concentration (mol/L).
+- Gaz : leur pression en **atm** (101,325 kPa = 1,00 atm).
+- Solides et eau : **absents** de Q.
+## Méthode
+1. $\epsilon^{\circ}$ de la pile (cathode − anode).
+2. Équation équilibrée → $n$ et $Q$.
+3. Nernst. Spontanée si $\epsilon > 0$.
+## Cas particuliers
+- Point de bascule (devient spontanée) : $\epsilon = 0$, donc $\log Q = \frac{n\epsilon^{\circ}}{0,0592}$.
+- **Pile à concentration** : même électrode des deux côtés, donc $\epsilon^{\circ} = 0$ ; $Q = \frac{[\text{ion}]_{\text{anode}}}{[\text{ion}]_{\text{cathode}}}$ (la solution diluée est à l'anode).
+## Exemple
+Pile Zn/Cu avec $[\ce{Zn^{2+}}] = 1,0$ mol/L et $[\ce{Cu^{2+}}] = 0,010$ mol/L : $Q = \frac{1,0}{0,010} = 100$, $n = 2$, $\epsilon = 1,10 - \frac{0,0592}{2}\log100 = 1,04\u{V}$.
+
+=== proba | 5.2 Introduction aux tests d'hypothèses
+> Source : notes de cours du prof, C5.2A (Les tests d'hypothèses).
+## L'idée
+Un test d'hypothèse permet de décider, à partir d'un échantillon, si les données sont compatibles avec une affirmation sur la population, ou si elles la contredisent assez pour qu'on la rejette.
+## Les deux hypothèses
+- $H_{0}$ (hypothèse nulle) : l'affirmation de départ, le statu quo, « rien ne change ». Elle contient **toujours une égalité** : $H_{0} : \mu = \mu_{0}$ ou $H_{0} : \pi = \pi_{0}$.
+- $H_{1}$ (hypothèse alternative) : ce qu'on soupçonne, ce qu'on cherche à montrer. **Jamais d'égalité** :
+| $H_{1}$ | Mots de l'énoncé | Type de test |
+| $\mu < \mu_{0}$ | inférieur, diminue, réduit, moins de | unilatéral à gauche |
+| $\mu > \mu_{0}$ | supérieur, augmente, plus efficace, plus de | unilatéral à droite |
+| $\mu \neq \mu_{0}$ | différent, a changé, plus ou moins (sens inconnu) | bilatéral |
+## Seuil et erreurs
+Seuil de signification $\alpha$ : probabilité maximale qu'on accepte de rejeter $H_{0}$ **alors qu'elle est vraie**. Fixé **avant** de prendre l'échantillon. Souvent 1 %, 2 % ou 5 %.
+| | $H_{0}$ vraie | $H_{0}$ fausse |
+| On rejette $H_{0}$ | Erreur de 1re espèce ($\alpha$) | Bonne décision |
+| On ne rejette pas $H_{0}$ | Bonne décision | Erreur de 2e espèce ($\beta$) |
+Pour une taille d'échantillon fixée : $\alpha$ plus petit ⇒ $\beta$ plus grand.
+Analogie du prof (procès) : $H_{0}$ = l'accusé est innocent. Condamner un innocent = erreur de 1re espèce ; libérer un coupable = erreur de 2e espèce.
+## Les 7 étapes
+1. Formulation des hypothèses.
+2. Choix du seuil de signification.
+3. Vérification des conditions d'application.
+4. Détermination de la valeur critique.
+5. Formulation de la règle de décision.
+6. Calcul de la statistique appropriée.
+7. La décision.
+## Attention
+Ne pas rejeter $H_{0}$ ne veut pas dire l'accepter : on n'a simplement pas assez de preuves pour la rejeter.
+
+=== proba | 5.2 Test d'hypothèse sur une moyenne
+> Source : notes de cours du prof, C5.2A et récapitulatif C5.2B (p. 19-20).
+## Les 7 étapes pour une moyenne
+**1) Hypothèses** : $H_{0} : \mu = \mu_{0}$ ; $H_{1} : \mu < \mu_{0}$, $\mu \neq \mu_{0}$ ou $\mu > \mu_{0}$.
+**2) Seuil** : $\alpha$ (souvent 1 %, 2 % ou 5 %). C'est l'aire de la zone de rejet.
+**3) Conditions** ($\sigma$ inconnu, échantillon avec remise ou $\frac{n}{N} \leq 5\,\%$) :
+- $n \geq 30$ : $\frac{\bar{X} - \mu}{s/\sqrt{n}} = Z \sim N(0, 1)$ (loi normale).
+- $n < 30$, population normale : $\frac{\bar{X} - \mu}{s/\sqrt{n}} = T \sim T_{n-1}$ (loi de Student, $n - 1$ degrés de liberté).
+- Si par miracle $\sigma$ est connu : $\frac{\bar{X} - \mu}{\sigma/\sqrt{n}} \sim N(0, 1)$.
+**4) Valeur critique** :
+| $H_{1}$ | Valeur(s) critique(s) |
+| $\mu < \mu_{0}$ | $-z_{\alpha}$ ou $-t_{\alpha ;\, n-1}$ |
+| $\mu \neq \mu_{0}$ | $\pm z_{\alpha/2}$ ou $\pm t_{\alpha/2 ;\, n-1}$ |
+| $\mu > \mu_{0}$ | $z_{\alpha}$ ou $t_{\alpha ;\, n-1}$ |
+**5) Règle de décision** : on rejette $H_{0}$ si $z \leq -z_{\alpha}$ (gauche) ; $z \leq -z_{\alpha/2}$ ou $z \geq z_{\alpha/2}$ (bilatéral) ; $z \geq z_{\alpha}$ (droite). Même chose avec $t$.
+**6) Statistique** : $$z = \frac{\bar{x} - \mu_{0}}{s/\sqrt{n}} \qquad\text{ou}\qquad t = \frac{\bar{x} - \mu_{0}}{s/\sqrt{n}}$$
+**7) Décision** : « Sur la base de l'échantillon, au seuil de … et en vertu de la règle de décision, on (rejette / ne rejette pas) l'hypothèse nulle. Il (y a lieu / n'y a pas lieu) de penser que la moyenne … est (hypothèse alternative). »
+## Valeurs de z à connaître
+$z_{0,05} = 1,645$ ; $z_{0,025} = 1,96$ ; $z_{0,02} = 2,05$ ; $z_{0,01} = 2,33$ ; $z_{0,005} = 2,575$.
+Bilatéral : on coupe $\alpha$ en deux ($\alpha = 5\,\%$ → $z_{0,025} = 1,96$).
+## Pièges
+- Données brutes : calcule d'abord $\bar{x}$ et $s$ (avec $n - 1$).
+- Student : $t_{\alpha ;\, n-1}$ se lit directement dans la table t, ligne $\nu = n - 1$.
+## Exemple du prof
+Barres de 45 g, $n = 100$, $\bar{x} = 44,3$ g, $s = 2,5$ g, $\alpha = 2\,\%$, $H_{1} : \mu < 45$. Valeur critique $-z_{0,02} = -2,05$. $z = \frac{44,3 - 45}{2,5/\sqrt{100}} = -2,8 \leq -2,05$ : on rejette $H_{0}$. Il y a lieu de penser que la masse moyenne est inférieure à 45 g.
+
+=== proba | 5.2 Test d'hypothèse sur une proportion
+> Source : notes de cours du prof, C5.2B (p. 23-24).
+## L'idée
+Même structure que pour une moyenne, mais sur une proportion $\pi$. On approxime la loi binomiale par une loi normale : $P \sim N\left(\pi ; \frac{\pi(1 - \pi)}{n}\right)$. Pas de petits échantillons ($n < 30$) pour une proportion.
+## Les 7 étapes pour une proportion
+1. **Hypothèses** : $H_{0} : \pi = \pi_{0}$ ; $H_{1} : \pi < \pi_{0}$, $\pi \neq \pi_{0}$ ou $\pi > \pi_{0}$.
+2. **Seuil** $\alpha$.
+3. **Conditions** : $n \geq 30$, avec remise (ou $\frac{n}{N} \leq 5\,\%$), $n\pi_{0} \geq 5$ et $n(1 - \pi_{0}) \geq 5$. Alors $\frac{P - \pi_{0}}{\sqrt{\frac{\pi_{0}(1 - \pi_{0})}{n}}} = Z \sim N(0, 1)$.
+4. **Valeur critique** : $-z_{\alpha}$ (gauche) ; $\pm z_{\alpha/2}$ (bilatéral) ; $z_{\alpha}$ (droite). Toujours la loi normale.
+5. **Règle** : on rejette $H_{0}$ si $z \leq -z_{\alpha}$ ; $z \leq -z_{\alpha/2}$ ou $z \geq z_{\alpha/2}$ ; $z \geq z_{\alpha}$.
+6. **Statistique** : $$p = \frac{\text{nombre d'unités avec la caractéristique}}{n} \qquad z = \frac{p - \pi_{0}}{\sqrt{\frac{\pi_{0}(1 - \pi_{0})}{n}}}$$
+7. **Décision** : même phrase que pour une moyenne.
+## Pièges
+- Sous la racine, on met $\pi_{0}$ (la valeur de $H_{0}$), pas $p$.
+- Vérifie $n\pi_{0} \geq 5$ et $n(1 - \pi_{0}) \geq 5$ avec $\pi_{0}$.
+## Exemple du prof (Skittles)
+$n = 200$, 87 jaunes ou verts, $H_{0} : \pi = 0,40$, $H_{1} : \pi > 0,40$, $\alpha = 5\,\%$. Conditions : $200(0,40) = 80 \geq 5$ et $200(0,60) = 120 \geq 5$. $p = \frac{87}{200} = 0,435$ ; $z = \frac{0,435 - 0,40}{\sqrt{0,40(0,60)/200}} = 1,01 < 1,645$ : on ne rejette pas $H_{0}$. La théorie de Steven n'est pas appuyée.
+
+=== proba | 5.3 Test d'indépendance du khi carré
+> Source : notes de cours du prof, C5.3 (Test d'indépendance du khi carré).
+## L'idée
+Deux variables **qualitatives** (groupe sanguin, résultat d'un match…) sont-elles liées dans la population ? On compare les fréquences **observées** $f_{o}$ du tableau de contingence aux fréquences **théoriques** $f_{t}$ qu'on aurait si les variables étaient parfaitement indépendantes. Plus l'écart est grand, moins l'indépendance est plausible.
+## Formules du prof
+$$f_{t} = \frac{(\text{total de la ligne})\times(\text{total de la colonne})}{\text{nombre total de données}}$$
+$$\chi^{2} = \sum\frac{(f_{o} - f_{t})^{2}}{f_{t}}$$
+$$\nu = (\text{nb de modalités de la 1re variable} - 1)(\text{nb de modalités de la 2e variable} - 1)$$
+## Les 7 étapes
+1. **Hypothèses** : $H_{0}$ : les variables sont **indépendantes** ; $H_{1}$ : les variables sont **liées**.
+2. **Seuil** $\alpha$.
+3. **Conditions** : toutes les $f_{t} \geq 5$. On fait ici le tableau de comparaison ($f_{o}$ en haut à gauche, $f_{t}$ en bas à droite de chaque case).
+4. **Valeur critique** : $\chi^{2}_{\alpha ;\, \nu}$ dans la table du khi carré.
+5. **Règle** : toujours unilatéral à droite. On rejette l'indépendance ($H_{0}$) si $\chi^{2} \geq \chi^{2}_{\alpha ;\, \nu}$.
+6. **Statistique** : $\chi^{2}$ avec le tableau de l'étape 3 (un terme par case).
+7. **Décision** : « Sur la base de l'échantillon, au seuil de …, en vertu de la règle de décision, on (rejette / ne rejette pas) l'hypothèse d'indépendance. Il (y a lieu / n'y a pas lieu) de penser qu'il y a un lien entre … et … »
+## Pièges
+- $f_{t}$ se calcule avec les **totaux**, pas avec les $f_{o}$ de la case.
+- Garde une décimale aux $f_{t}$ ; les totaux des $f_{t}$ donnent les mêmes totaux que le tableau.
+- $\nu$ compte les modalités (lignes et colonnes), sans la ligne ou la colonne « Total ».
+## Exemple du prof (moustiques)
+4 groupes sanguins × 3 fréquences de piqûres, 1 200 personnes : $\nu = (4 - 1)(3 - 1) = 6$ ; $\chi^{2}_{0,05 ;\, 6} = 12,592$ ; $\chi^{2} = 11,56 < 12,592$ : on ne rejette pas l'indépendance. On ne peut pas affirmer qu'il y a un lien entre le groupe sanguin et la fréquence des piqûres.
+  </script>
   <script>
     // =========================================================================
     // FORMULES EN 2D : mini-TeX → MathML (natif dans Safari, marche hors ligne)
@@ -9464,6 +10075,46 @@ $$P(-z_{\alpha/2} < Z < z_{\alpha}) = 1 - \frac{\alpha}{2} - \alpha = \frac{2 - 
       ...parseExercises(document.getElementById("exDataEm").textContent).map(e => Object.assign(e, { course: "em" })),
       ...parseExercises(document.getElementById("exDataProba").textContent).map(e => Object.assign(e, { course: "proba" }))
     ];
+    // ---------- Résumés de la matière par section (version 48) ----------
+    // Bloc sumData : « === cours | section » (même texte que la section des exercices), puis le résumé.
+    // Une ligne « > … » = source ; chaque « ## Titre » ouvre un encadré.
+    const SUMMARIES = String(document.getElementById("sumData").textContent).split(/^=== /m).filter(b => b.trim()).map(b => {
+      const nl = b.indexOf("\n"), head = b.slice(0, nl).split(" | ");
+      return { course: head[0].trim(), section: (head[1] || "").trim(), text: b.slice(nl + 1) };
+    });
+    function summaryIndex(course, section) { return SUMMARIES.findIndex(s => s.course === course && s.section === section); }
+    function secHeadHTML(course, section) {
+      const i = summaryIndex(course, section);
+      if (i < 0) return `<div class="ex-sec">${section}</div>`;
+      return `<div class="ex-sec has-sum"><span>${section}</span><button type="button" class="sum-btn" onclick="event.stopPropagation(); openSummary(${i})">📘 Résumé</button></div>`;
+    }
+    function renderSummary(text) {
+      let html = "", src = [], chunk = null;
+      const colors = t => /formule/i.test(t) ? "green" : /méthode|étape/i.test(t) ? "blue" : /piège|attention/i.test(t) ? "amber" : /exemple/i.test(t) ? "slate" : "indigo";
+      const flush = () => { if (chunk) html += `<div class="box ${colors(chunk.title)}"><div class="box-title">${chunk.title}</div>${renderBlocks(chunk.lines.join("\n"))}</div>`; };
+      String(text).split("\n").forEach(line => {
+        const t = line.trim();
+        if (!chunk && t.startsWith("> ")) { src.push(t.slice(2)); return; }
+        const h = t.match(/^## (.+)$/);
+        if (h) { flush(); chunk = { title: inlineHTML(h[1]), lines: [] }; return; }
+        if (!chunk) chunk = { title: "", lines: [] };
+        chunk.lines.push(line);
+      });
+      flush();
+      return (src.length ? `<p class="sum-src">${src.map(inlineHTML).join("<br>")}</p>` : "") + html;
+    }
+    function openSummary(i) {
+      const s = SUMMARIES[i];
+      if (!s) return;
+      $("sumTitle").textContent = "📘 " + s.section;
+      $("sumBody").innerHTML = renderSummary(s.text);
+      openModal("sumModal");
+      $("sumBody").scrollTop = 0;
+    }
+    function openSummaryFor(exId) {
+      const ex = EXERCISES.find(e => e.id === exId);
+      if (ex) openSummary(summaryIndex(ex.course, ex.section));
+    }
     function plainText(t) {
       return String(t).replace(/\\ce\{([^}]*)\}/g, "$1").replace(/[{}$\\]/g, "").replace(/\s+/g, " ");
     }
@@ -10025,7 +10676,7 @@ $$P(-z_{\alpha/2} < Z < z_{\alpha}) = 1 - \frac{\alpha}{2} - \alpha = \frac{2 - 
       filtered.forEach(ex => {
         if (ex.section !== lastSection) {
           lastSection = ex.section;
-          html += `<div class="ex-sec">${ex.section}</div>`;
+          html += secHeadHTML(ex.course, ex.section);
         }
         html += exItemHTML(ex, "selectExercise");
       });
@@ -10056,6 +10707,7 @@ $$P(-z_{\alpha/2} < Z < z_{\alpha}) = 1 - \frac{\alpha}{2} - \alpha = \frac{2 - 
       $("exTypePill").className = "pill" + (ex.type === "probleme" ? " prob" : "");
       $("exTitle").textContent = ex.title;
       $("exSectionPill").textContent = ex.section;
+      $("exSumBtn").classList.toggle("on", summaryIndex(ex.course, ex.section) >= 0);
       $("exStatement").innerHTML = renderBlocks(ex.statement);
       closePeek();
       $("tbTitle").textContent = ex.title;
@@ -11851,7 +12503,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
         html += `<div class="cs-group"><h2>${chapName(c.id, n)} · ${label} <small style="font-weight:500;color:#64748b">(${done}/${counted.length})</small></h2>`;
         let sec = "";
         items.forEach(e => {
-          if (e.section !== sec) { sec = e.section; html += `<div class="ex-sec">${sec}</div>`; }
+          if (e.section !== sec) { sec = e.section; html += secHeadHTML(e.course, sec); }
           html += exItemHTML(e, "openFromList");
         });
         html += "</div>";
