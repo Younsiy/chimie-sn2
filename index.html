@@ -397,6 +397,7 @@
     #calcLine .csq-r svg { display: block; width: 100%; height: 100%; overflow: visible; }
     #calcLine .csq-r path { fill: none; stroke: #0f172a; stroke-width: 2px; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
     #calcLine .csq-in { display: inline-block; border-top: 2px solid #0f172a; padding: .1em .15em 0 .1em; line-height: 1.2; margin-left: -1px; }
+    #calcLine .cabs { display: inline-block; border-left: 2px solid #0f172a; border-right: 2px solid #0f172a; padding: 0 .14em; margin: 0 .1em; vertical-align: middle; line-height: 1.2; }
     #calcLine .cbox { display: inline-block; position: relative; min-width: .62em; height: .95em; border: 1.5px dashed #94a3b8; border-radius: 3px; vertical-align: -.12em; margin: 0 1px; }
     #calcLine .cbox.on { border-color: #2563eb; background: #eff6ff; }
     #calcLine .cbox .cc-caret { position: absolute; left: 2px; top: 8%; height: 84%; margin: 0; }
@@ -13946,7 +13947,11 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       mn:   { v: 1.6749e-27,     d: "m<sub>n</sub>",  tex: "m_{n}",              sub: "1,6749 × 10⁻²⁷ kg" },
       mu0:  { v: 4e-7 * Math.PI, d: "μ<sub>0</sub>",  tex: "{\\mu}_{0}",         sub: "4π × 10⁻⁷" },
       g:    { v: 9.81,           d: "g",              tex: "g",                  sub: "9,81" },
-      c:    { v: 3.00e8,         d: "c",              tex: "c",                  sub: "3,00 × 10⁸" }
+      c:    { v: 3.00e8,         d: "c",              tex: "c",                  sub: "3,00 × 10⁸" },
+      // vecteurs unité (version 49) : un vecteur est un tableau [x, y, z]
+      ui:   { v: [1, 0, 0],      d: "<i>i</i>⃗",  tex: "\\vec{i}" },
+      uj:   { v: [0, 1, 0],      d: "<i>j</i>⃗",  tex: "\\vec{j}" },
+      uk:   { v: [0, 0, 1],      d: "<i>k</i>⃗",  tex: "\\vec{k}" }
     };
     function cxFact(n) {
       if (n < 0 || n > 170 || Math.abs(n - Math.round(n)) > 1e-9) return NaN;
@@ -14039,6 +14044,11 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
           i = j; continue;
         }
         if ((m = /^\{(\w+)\}/.exec(rest)) && CX_CONST[m[1]]) { out.push({ t: "const", v: m[1] }); i += m[0].length; continue; }
+        if ((m = /^⟦([^⟧|]+\|[^⟧|]+\|[^⟧|]+)⟧/.exec(rest))) {   // ancien résultat vectoriel ⟦x|y|z⟧
+          const v = m[1].split("|").map(Number);
+          out.push({ t: "num", v, tex: cxVecTex(v, 0) });
+          i += m[0].length; continue;
+        }
         if ((m = /^⟦([^⟧]+)⟧/.exec(rest))) {
           const v = Number(m[1]);
           out.push({ t: "num", v, tex: cxFmtTex(v, 0, false), sci: Math.abs(v) >= 1e10 || (v !== 0 && Math.abs(v) < 1e-2) });
@@ -14050,8 +14060,8 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
           out.push(m[0] === "pi" ? { t: "const", v: "pi" } : { t: "id", v: m[0] });
           i += m[0].length; continue;
         }
-        const op = { "−": "-", "–": "-", "×": "*", "·": "*", "⋅": "*", "÷": "/", "[": "(", "]": ")", ":": "/" }[ch] || ch;
-        if ("+-*/^()=;!%∥".includes(op)) { out.push({ t: "op", v: op }); i++; continue; }
+        const op = { "−": "-", "–": "-", "×": "*", "⋅": "·", "÷": "/", "[": "(", "]": ")", ":": "/" }[ch] || ch;
+        if ("+-*/^()=;!%∥·".includes(op)) { out.push({ t: "op", v: op }); i++; continue; }
         throw new Error("symbole « " + ch + " »");
       }
       return out;
@@ -14071,7 +14081,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       function term() {
         let a = par();
         for (;;) {
-          if (isOp("*") || isOp("/")) { const op = tk[p++].v; a = { t: "bin", op, a, b: par() }; }
+          if (isOp("*") || isOp("/") || isOp("·")) { const op = tk[p++].v; a = { t: "bin", op, a, b: par() }; }
           else if (starts()) a = { t: "bin", op: "*", a, b: par() };      // 2x, 3(a + b) : multiplication sous-entendue
           else return a;
         }
@@ -14130,6 +14140,36 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       else { if (n.a) cxVars(n.a, set); if (n.b) cxVars(n.b, set); }
       return set;
     }
+    // ---------- Vecteurs (version 49) : × entre deux vecteurs = produit vectoriel, · = produit scalaire ----------
+    const cxIsV = Array.isArray;
+    function cxNum(a) { if (cxIsV(a)) throw new Error("opération impossible avec un vecteur"); return a; }
+    function cxVecOp(op, a, b) {
+      const va = cxIsV(a), vb = cxIsV(b);
+      if (op === "+" || op === "-") {
+        if (!(va && vb)) throw new Error("on n'additionne pas un vecteur et un nombre");
+        return a.map((x, i) => op === "+" ? x + b[i] : x - b[i]);
+      }
+      if (op === "*" && va && vb) return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+      if (op === "·" && va && vb) return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+      if (op === "*" || op === "·") return va ? a.map(x => x * b) : b.map(x => x * a);
+      if (op === "/" && va && !vb) return a.map(x => x / b);
+      throw new Error(op === "/" ? "on ne divise pas par un vecteur" : "opération impossible avec un vecteur");
+    }
+    // (18,3 i⃗ + 8,68 j⃗) × 10⁻¹⁶ : composantes avec une puissance de 10 commune, comme dans le cours
+    function cxVecTex(v, cs) {
+      if (!v.every(isFinite)) return "\\text{indéfini}";
+      const m = Math.max(Math.abs(v[0]), Math.abs(v[1]), Math.abs(v[2]));
+      if (!(m > 0)) return "\\vec{0}";
+      const e = Math.floor(Math.log10(m) + 1e-12), sc = e < -2 || e >= 4 ? e : 0, f = Math.pow(10, -sc);
+      let s = "";
+      ["i", "j", "k"].forEach((u, i) => {
+        const c = v[i] * f;
+        if (Math.abs(c) <= 1e-9 * m * f) return;
+        const one = !sc && Math.abs(Math.abs(c) - 1) < 1e-12;           // 1·k⃗ s'écrit k⃗
+        s += (c < 0 ? "-" : s ? "+" : "") + (one ? "" : cxFmtTex(Math.abs(c), cs || 0, false)) + "\\vec{" + u + "}";
+      });
+      return sc ? "(" + s + ")\\times10^{" + sc + "}" : s;
+    }
     function cxEval(n, env, vars) {
       switch (n.t) {
         case "num": return n.v;
@@ -14138,12 +14178,14 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
           if (vars && Object.prototype.hasOwnProperty.call(vars, n.n)) return vars[n.n];
           throw new Error("lettre " + n.n);
         case "grp": return cxEval(n.a, env, vars);
-        case "neg": return -cxEval(n.a, env, vars);
-        case "fact": return cxFact(cxEval(n.a, env, vars));
-        case "pct": return cxEval(n.a, env, vars) / 100;
+        case "neg": { const a = cxEval(n.a, env, vars); return cxIsV(a) ? a.map(x => -x) : -a; }
+        case "fact": return cxFact(cxNum(cxEval(n.a, env, vars)));
+        case "pct": return cxNum(cxEval(n.a, env, vars)) / 100;
         case "bin": {
           const a = cxEval(n.a, env, vars), b = cxEval(n.b, env, vars);
+          if (cxIsV(a) || cxIsV(b)) return cxVecOp(n.op, a, b);
           switch (n.op) {
+            case "·": return a * b;
             case "+": return a + b;
             case "-": return a - b;
             case "*": return a * b;
@@ -14154,6 +14196,10 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
         }
         case "call": {
           const f = CX_FUNCS[n.f], a = n.args.map(x => cxEval(x, env, vars));
+          if (a.some(cxIsV)) {          // |v⃗| : la grandeur d'un vecteur ; les autres fonctions ne prennent que des nombres
+            if (n.f === "abs") return Math.hypot(a[0][0], a[0][1], a[0][2]);
+            throw new Error("pas de " + n.f + " d'un vecteur");
+          }
           if (f.trig) { const r = f.f(env.deg ? a[0] * Math.PI / 180 : a[0]); return Math.abs(r) < 1e-15 ? 0 : Math.abs(r) > 1e15 ? NaN : r; }
           if (f.itrig) { const r = f.f(a[0]); return env.deg ? r * 180 / Math.PI : r; }
           return f.f.apply(null, a);
@@ -14198,6 +14244,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
           else if (n.op === "/") { s = "\\frac{" + cxTex(a, 0) + "}{" + cxTex(b, 0) + "}"; q = 4.5; }
           else if (n.op === "^") { s = "{" + cxTex(a, 6) + "}^{" + cxTex(b, 0) + "}"; q = 5; }
           else if (n.op === "∥") { s = cxTex(a, 3) + "\\parallel " + cxTex(b, 3.5); q = 3; }
+          else if (n.op === "·") { s = cxTex(a, 1.5) + "\\cdot " + cxTex(b, 2.1); q = 2; }
           else {
             const inner = x => x.t === "grp" ? inner(x.a) : x;
             const sym = x => { x = inner(x); return x.t === "var" || x.t === "const" || (x.t === "bin" && x.op === "^" && sym(x.a)); };
@@ -14300,7 +14347,14 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       const bare = q => q.t === "grp" ? bare(q.a) : q;
       try {
         if (!all.length) {
-          out.kind = "val"; out.value = val(parts[0]); out.resTex = F(out.value);
+          out.kind = "val"; out.value = val(parts[0]);
+          if (cxIsV(out.value)) {         // résultat vectoriel : composantes + grandeur
+            out.vec = true;
+            out.norm = Math.hypot(out.value[0], out.value[1], out.value[2]);
+            out.resTex = cxVecTex(out.value, o.cs || 0);
+            return out;
+          }
+          out.resTex = F(out.value);
           if (parts.length > 1) {
             out.other = val(parts[parts.length - 1]);
             out.same = Math.abs(out.value - out.other) <= 5e-3 * Math.max(Math.abs(out.value), Math.abs(out.other));
@@ -15006,7 +15060,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       if (!cb.lu) note = "Je ne vois pas de calcul ici. Entoure seulement le calcul (sans « K = »).";
       else if (!r.ok) note = "Je n'arrive pas à calculer cette ligne : touche « Corriger », puis le symbole mal lu.";
       else if (r.kind === "val") {
-        if (isFinite(r.value)) {
+        if (r.vec ? r.value.every(isFinite) : isFinite(r.value)) {
           res = M((r.label ? cxVarTex(r.label) + "=" : "") + r.resTex);
           if (r.other !== undefined && isFinite(r.other)) note = r.same ? "✓ C'est bien ce que tu as écrit à droite du « = »." : "⚠️ À droite du « = », tu as écrit " + cxFmtHtml(r.other, 6) + ".";
         } else note = "Calcul impossible (division par zéro, racine ou logarithme d'un nombre négatif…).";
@@ -15157,6 +15211,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       ",": { c: ",", d: ",", k: "dig" },
       "+": { c: "+", d: "+", k: "op" }, "-": { c: "-", d: "−", k: "op" }, "*": { c: "*", d: "×", k: "op" }, "/": { c: "/", d: "÷", k: "op" },
       "=": { c: "=", d: " = ", k: "op" }, ";": { c: ";", d: " ; ", k: "op" }, par: { c: "∥", d: "‖", k: "op" },
+      dot: { c: "·", d: " · ", k: "op", hint: "u⃗ · v⃗ : produit scalaire. × entre deux vecteurs : produit vectoriel." },
       "(": { c: "(", d: "(", k: "open" }, ")": { c: ")", d: ")", k: "close" },
       "^": { c: "^", d: "", k: "pow" }, sci: { c: "ᴇ", d: "×10", k: "sci" },
       x: { c: "x", d: "<i>x</i>", k: "val" }, "!": { c: "!", d: "!", k: "post" },
@@ -15178,7 +15233,8 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       sq: '<i class="kb"></i><sup>2</sup>', pw: '<i class="kb"></i><sup><i class="kb"></i></sup>', sqrt: '<span class="ksq">√<span><i class="kb"></i></span></span>',
       sci: '×10<sup><i class="kb"></i></sup>', "/": "÷", "*": "×", "-": "−", x: "<i>x</i>", "=": "=", p10: '10<sup><i class="kb"></i></sup>', exp: 'e<sup><i class="kb"></i></sup>', mlog: "−log",
       inv: '<i class="kb"></i><sup>−1</sup>', par: "‖", comb: "C(n;k)", "!": "n!", ";": ";", bin: "Bin =", binc: "Bin ≤", airez: "aire Z",
-      pmu: "µ", pn: "n", pp: "p", pm: "m", pk: "k", pM: "M"
+      pmu: "µ", pn: "n", pp: "p", pm: "m", pk: "k", pM: "M",
+      dot: "<i>u</i>·<i>v</i>", norm: '|<i class="kb"></i>|'
     };
     // 6 colonnes, comme une Casio à écran naturel : cases 2D en haut, chiffres en bas
     const CK_PAD = ["x", "=", "(", ")", "left", "right",
@@ -15191,7 +15247,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       chimie: { icon: "🧪", name: "Chimie", consts: ["c:R", "d:0,08206|R en L·atm", "c:Ke", "c:NA", "d:273,15|0 °C en K", "d:101,325|1 atm en kPa", "c:pi"],
         rows: [["log", "p10", "mlog", "ln", "exp"]] },
       em: { icon: "⚡", name: "Électricité", consts: ["c:eps0", "c:k", "c:e", "c:me", "c:mp", "c:mn", "c:mu0", "c:g", "c:c", "c:pi"],
-        rows: [["pmu", "pn", "pp", "pm", "pk", "pM"], ["par", "inv", "exp", "ln", "sin", "cos"]] },
+        rows: [["c:ui", "c:uj", "c:uk", "dot", "norm", "par"], ["pmu", "pn", "pp", "pm", "pk", "pM"], ["inv", "exp", "ln", "sin", "cos", "tan"]] },
       proba: { icon: "📊", name: "Probabilités", consts: ["d:1,645|z à 90 %", "d:1,96|z à 95 %", "d:2,33|z à 98 %", "d:2,575|z à 99 %", "c:pi"],
         rows: [["comb", "!", ";", "exp", "ln"], ["bin", "binc", "airez"]] },
       gen: { icon: "∑", name: "Général", consts: ["c:pi", "c:g", "c:c", "c:NA", "c:R"],
@@ -15205,14 +15261,17 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
     //  Le curseur : { row: la ligne où il est, i: sa position dans cette ligne }.
     const calc = { root: [], cur: null, hist: [], ans: null, set: "gen", setFor: "", open: false, sci: false, last: null, ids: [] };
     calc.cur = { row: calc.root, i: 0 };
-    const calcDef = t => t.id ? CK[t.id] : { c: "⟦" + t.v + "⟧", d: `<span class="cc-lit">${cxFmtHtml(t.v, 6)}</span>`, k: "val" };
+    const calcDef = t => t.id ? CK[t.id] : cxIsV(t.v)      // ancien résultat : un nombre, ou un vecteur (version 49)
+      ? { c: "⟦" + t.v.join("|") + "⟧", d: `<span class="cc-lit">${texToMathML(cxVecTex(t.v, 4), false)}</span>`, k: "val" }
+      : { c: "⟦" + t.v + "⟧", d: `<span class="cc-lit">${cxFmtHtml(t.v, 6)}</span>`, k: "val" };
+    const calcIsVal = v => typeof v === "number" || (cxIsV(v) && v.length === 3 && v.every(x => typeof x === "number"));
     const isTpl = it => !!(it && it.t);
     const tplRows = it => it.t === "frac" ? [it.a, it.b] : [it.a];
     const calcClone = row => JSON.parse(JSON.stringify(row));
     function calcValidRow(row) {
       return Array.isArray(row) && row.every(it => it && (isTpl(it)
-        ? /^(frac|pow|sqrt|sci)$/.test(it.t) && tplRows(it).every(calcValidRow)
-        : (it.id ? !!CK[it.id] : typeof it.v === "number")));
+        ? /^(frac|pow|sqrt|sci|abs)$/.test(it.t) && tplRows(it).every(calcValidRow)
+        : (it.id ? !!CK[it.id] : calcIsVal(it.v))));
     }
     // la case qui contient cette ligne : { row: ligne qui contient la case, idx, it: la case, k: numéro de la ligne dans la case }
     function calcParent(target, row) {
@@ -15241,6 +15300,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
         if (it.t === "frac") { s += "((" + calcStr(it.a) + ")/(" + calcStr(it.b) + "))"; numStart = -1; return; }
         if (it.t === "pow") { s += "^(" + calcStr(it.a) + ")"; numStart = -1; return; }
         if (it.t === "sqrt") { s += " sqrt(" + calcStr(it.a) + ")"; numStart = -1; return; }
+        if (it.t === "abs") { s += " abs(" + calcStr(it.a) + ")"; numStart = -1; return; }
         const d = calcDef(it);
         if (d.k === "dig") { if (numStart < 0) numStart = s.length; s += d.c; }
         else if (d.k === "pre" || d.k === "sci") s += d.c;                       // µ, n, p… collés au nombre ; ancien ×10 (historique)
@@ -15333,6 +15393,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
         else if (it.t === "pow") h += `<span class="csup" ${at}>${calcRowHtml(it.a)}</span>`;
         else if (it.t === "sci") h += `<span class="csci" ${at}><span class="csci-x">×10</span><span class="csup">${calcRowHtml(it.a)}</span></span>`;
         else if (it.t === "sqrt") h += `<span class="csq" ${at}><span class="csq-r"><svg viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 14 L3 12.5 L6.2 23 L9.6 1" /></svg></span><span class="csq-in">${calcRowHtml(it.a)}</span></span>`;
+        else if (it.t === "abs") h += `<span class="cabs" ${at}>${calcRowHtml(it.a)}</span>`;
         else h += `<span class="ct" ${at}>${calcDef(it).d}</span>`;
       });
       return h + caret(row.length);
@@ -15346,6 +15407,12 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       const cfg = calcCfg(), F = v => texToMathML(cxFmtTex(v, cfg.cs || 0, calc.sci), false);
       if (!r) return { h: "", hint: "" };
       if (!r.ok) return { h: "", hint: /attend/.test(r.msg || "") ? r.msg : "" };
+      if (r.kind === "val" && r.vec) {     // vecteur : composantes en 2D, la grandeur dans l'aide
+        if (!r.value.every(isFinite)) return { h: '<span class="dim">calcul impossible</span>', hint: "" };
+        return { h: '<span class="dim">=</span>' + texToMathML(cxVecTex(r.value, cfg.cs || 4), false), small: true,
+          hint: "Grandeur : " + cxFmtHtml(r.norm, cfg.cs || 4, false).replace(/<sup>/g, "^").replace(/<[^>]+>/g, "") };
+      }
+      if (r.kind === "err" && /vecteur/.test(r.msg || "")) return { h: '<span class="dim">calcul impossible</span>', hint: r.msg.charAt(0).toUpperCase() + r.msg.slice(1) + "." };
       if (r.kind === "val") {
         if (!isFinite(r.value)) return { h: '<span class="dim">calcul impossible</span>', hint: "Division par zéro, racine ou log d'un nombre négatif…" };
         return { h: '<span class="dim">=</span>' + F(r.value), hint: r.other !== undefined && isFinite(r.other) ? (r.same ? "✓ Les deux côtés du « = » sont égaux." : "Côté droit du « = » : " + cxFmtHtml(r.other, cfg.cs || 6, false).replace(/<[^>]+>/g, "^")) : "" };
@@ -15383,7 +15450,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       $("calcHint").textContent = hint;
       const hEl = $("calcHist");
       hEl.innerHTML = calc.hist.map((h, i) => `<div class="ch-row"><span class="ch-ex" data-k="h:${i}">${h.tex ? texToMathML(h.tex, false) : ""}</span>`
-        + h.vals.map((v, j) => `<span class="ch-val" data-k="hv:${i}:${j}">${h.x ? "<i>x</i> = " : "= "}${cxFmtHtml(v, calcCfg().cs || 6, false)}</span>`).join("") + "</div>").join("")
+        + h.vals.map((v, j) => `<span class="ch-val" data-k="hv:${i}:${j}">${h.x ? "<i>x</i> = " : "= "}${cxIsV(v) ? texToMathML(cxVecTex(v, 4), false) : cxFmtHtml(v, calcCfg().cs || 6, false)}</span>`).join("") + "</div>").join("")
         || '<div class="ch-empty">Tes calculs validés avec ↵ restent ici. Touche un résultat pour le réutiliser.</div>';
       hEl.scrollTop = hEl.scrollHeight;
     }
@@ -15480,7 +15547,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
     function calcEnter() {
       const r = calc.last;
       if (!calc.root.length) return;
-      const vals = r && r.ok ? (r.kind === "val" && isFinite(r.value) ? [r.value] : r.kind === "solve" ? r.roots : []) : [];
+      const vals = r && r.ok ? (r.kind === "val" && (r.vec ? r.value.every(isFinite) : isFinite(r.value)) ? [r.value] : r.kind === "solve" ? r.roots : []) : [];
       if (!vals.length || r.partial) { showToast(r && r.partial ? "Calcul pas fini : il manque quelque chose à la fin." : "Rien à calculer pour l'instant : une case est peut-être vide."); return; }
       calc.hist.push({ tree: calcClone(calc.root), tex: r.tex, x: r.kind === "solve" ? 1 : 0, vals: vals.slice(0, 4) });
       if (calc.hist.length > 12) calc.hist.shift();
@@ -15520,6 +15587,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
         if (!calc.root.length && calc.ans !== null && calc.ans !== undefined && /^(\+|\*|\/|sq|pw|inv|!|par)$/.test(k)) calcInsert([{ v: calc.ans }]);   // pas la fraction : on commence souvent une nouvelle fraction
         if (k === "frac") calcTpl("frac");
         else if (k === "sqrt") calcTpl("sqrt");
+        else if (k === "norm") calcTpl("abs");
         else if (k === "sci") calcTpl("sci");
         else if (k === "pw" || k === "^") calcTpl("pow");
         else if (k === "sq") calcTpl("pow", [{ id: "2" }]);
@@ -15537,7 +15605,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       // historique : calculs en cases 2D (version 47, « tree ») ou anciens calculs à plat (« toks »)
       calc.hist = Array.isArray(cfg.hist) ? cfg.hist.filter(h => h && Array.isArray(h.vals)
         && (h.tree ? calcValidRow(h.tree) : Array.isArray(h.toks) && h.toks.every(t => t && (t.id ? CK[t.id] : typeof t.v === "number")))) : [];
-      calc.ans = typeof cfg.ans === "number" ? cfg.ans : null;
+      calc.ans = calcIsVal(cfg.ans) ? cfg.ans : null;
       $("calcRes").dataset.k = "res";
 
       // --- bulle de la corde : mêmes précautions que le menu de sélection (agir au lever, une seule fois par toucher) ---
