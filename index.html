@@ -808,8 +808,10 @@ $$x = \frac{-b + \sqrt{b^2 - 4ac}}{2a}$$
         <div class="box green" data-render>
 <div class="box-title">Chapitre 5 — Solutions tampon</div>
 **Tampon :** acide faible + sa base conjuguée (ou base faible + son acide conjugué), en quantités comparables.
-**Henderson-Hasselbalch :** $\text{pH} = \text{p}K_a + \log\frac{[\text{base conj.}]}{[\text{acide}]} = \text{p}K_a + \log\frac{n_{\text{base}}}{n_{\text{acide}}}$
-**Ajout d'acide fort ou de base forte :** réaction complète d'abord (tableau I – R – F en moles), puis Henderson-Hasselbalch.
+**pH d'un tampon (méthode du prof) :** I – R – É avec $K_a$ (ou $K_b$), la base conjuguée déjà présente au départ ; x négligeable si $\frac{C_i}{K} \geq 100$, donc $[\ce{H3O+}] = \frac{K_a C_a}{C_b}$.
+**Henderson-Hasselbalch :** $\text{pH} = \text{p}K_a - \log\frac{[\ce{HA}]}{[\ce{A-}]}$ ou $\text{pH} = \text{p}K_a + \log\frac{[\ce{A-}]}{[\ce{HA}]}$
+**Ajout d'acide fort ou de base forte :** 1) Dilution ; 2) Neutralisation (I – R – F en M : l'acide fort réagit avec la base du tampon, la base forte avec l'acide) ; 3) Équilibre acido-basique (I – R – É).
+**Préparer un tampon :** $\frac{[\ce{A-}]}{[\ce{HA}]} = \frac{K_a}{[\ce{H3O+}]}$, puis volumes : ① rapport ; ② $x + y = V_{total}$.
 **Choix d'un tampon :** p$K_a$ le plus proche du pH voulu.
 **Titrages (méthode du prof) :** volume équivalent $C_aV_a = C_bV_b$. Pour chaque volume ajouté : 1) Dilution ($C_1V_1 = C_2V_2$, volume total) ; 2) Neutralisation (I – R – F en M) ; 3) Équilibre acido-basique (I – R – É, $\frac{C_i}{K} \geq 100$ → x négligeable). Point équivalent : fort/fort pH = 7 ; acide faible : base conjuguée, $K_b = \frac{K_e}{K_a}$, pH &gt; 7 ; base faible : acide conjugué, pH &lt; 7. Demi-équivalence : pH = p$K_a$.
 **Indicateur :** le pH au point équivalent doit être à ± 2 de la zone de virage (acide fort) ou à ± 1 (acide faible).
@@ -819,8 +821,8 @@ $$x = \frac{-b + \sqrt{b^2 - 4ac}}{2a}$$
 **Nombres d'oxydation :** élément libre = 0 ; ion monoatomique = sa charge (Na, K : +1 ; Ca, Mg : +2) ; O = −2 (peroxydes : −1) ; H = +1 (avec un métal : −1) ; F = −1 ; somme = 0 (molécule) ou charge (ion).
 **Oxydant** : gagne des électrons (se réduit). **Réducteur** : perd des électrons (s'oxyde). Anode = oxydation ; cathode = réduction.
 **Fem standard :** $\epsilon^{\circ}_{\text{cell}} = \epsilon^{\circ}_{\text{cathode}} - \epsilon^{\circ}_{\text{anode}}$ ; spontanée si positive. Multiplier une demi-réaction ne change pas $\epsilon^{\circ}$.
-**Règle de la diagonale :** dans le tableau 6.2, une espèce de gauche (oxydant) réagit avec une espèce de droite (réducteur) placée plus bas qu'elle.
-**Nernst (25 °C) :** $\epsilon = \epsilon^{\circ} - \frac{0,0592}{n}\log Q = \epsilon^{\circ} - \frac{0,0257}{n}\ln Q$ (solides absents de Q ; gaz en atm).
+**Équation globale :** multiplier les demi-réactions pour avoir le même nombre d'électrons, puis les additionner.
+**Nernst :** $\epsilon = \epsilon^{\circ} - \frac{RT}{nF}\ln Q$ (R = 8,314 ; T en K ; F = 9,65 × 10<sup>4</sup> C/mol) ; à 25 °C : $\epsilon = \epsilon^{\circ} - \frac{0,0592}{n}\log Q$ (solides absents de Q ; gaz en atm).
 **Diagramme de cellule :** anode | solution || solution | cathode (Pt si les deux formes sont en solution ou gazeuses).
 **Potentiels du tableau 6.2 utilisés dans les exercices (V) :** {{F2}}/{{F-}} 2,87 ; {{MnO4-}}/{{Mn^{2+}}} 1,51 ; {{Au^{3+}}}/Au 1,50 ; {{Cl2}}/{{Cl-}} 1,36 ; {{O2}}/{{H2O}} (acide) 1,23 ; {{Br2}}/{{Br-}} 1,07 ; {{Ag+}}/Ag 0,80 ; {{Fe^{3+}}}/{{Fe^{2+}}} 0,77 ; {{O2}}/{{OH-}} (basique) 0,40 ; {{Cu^{2+}}}/Cu 0,34 ; {{Cu^{2+}}}/{{Cu+}} 0,15 ; {{H+}}/{{H2}} 0,00 ; {{Pb^{2+}}}/Pb −0,13 ; {{Sn^{2+}}}/Sn −0,14 ; {{Ni^{2+}}}/Ni −0,26 ; {{Cd^{2+}}}/Cd −0,40 ; {{Fe^{2+}}}/Fe −0,45 ; {{Cr^{3+}}}/Cr −0,74 ; {{Zn^{2+}}}/Zn −0,76 ; {{Mg^{2+}}}/Mg −2,37 ; {{Ca^{2+}}}/Ca −2,87.
         </div>
@@ -3705,12 +3707,28 @@ b) Solution contenant à la fois {{CH3COOH}} 0,40 mol/L et {{CH3COONa}} 0,20 mol
 A:
 a) pH = 2,57 ; b) pH = 4,44
 H:
-a) Acide faible seul : tableau I-R-E. b) Acide faible + sa base conjuguée = tampon : Henderson-Hasselbalch $\text{pH} = \text{p}K_a + \log\frac{[\text{base}]}{[\text{acide}]}$.
+a) Acide faible seul : tableau I-R-É avec $K_a$. b) Tampon : même tableau, mais la base conjuguée ({{CH3COO-}}) est déjà présente au départ ; ou bien $\text{pH} = \text{p}K_a - \log\frac{[\ce{HA}]}{[\ce{A-}]}$.
 S:
-a) $\ce{CH3COOH(aq) + H2O(l) <=> H3O+(aq) + CH3COO-(aq)}$, $K_a = 1,8\times10^{-5}$ ; E : 0,40 − x | x | x.
-$$x = [\ce{H3O+}] = \sqrt{(1,8\times10^{-5})(0,40)} = 2,68\times10^{-3}\u{mol/L} \;\Rightarrow\; \text{pH} = -\log(2,68\times10^{-3}) = 2,57$$
-b) Tampon $\ce{CH3COOH}/\ce{CH3COO-}$ : $\text{p}K_a = -\log(1,8\times10^{-5}) = 4,74$.
-$$\text{pH} = 4,74 + \log\frac{[\ce{CH3COO-}]}{[\ce{CH3COOH}]} = 4,74 + \log\frac{0,20}{0,40} = 4,74 - 0,30 = 4,44$$
+$K_a(\ce{CH3COOH}) = 1,8\times10^{-5}$.
+**a)** $\ce{CH3COOH + H2O <=> CH3COO- + H3O+}$
+| | {{CH3COOH}} | {{CH3COO-}} | {{H3O+}} |
+| I | 0,40 | 0 | ≈ 0 |
+| R | −x | +x | +x |
+| É | 0,40 − x | x | x |
+$$K_a = \frac{[\ce{CH3COO-}][\ce{H3O+}]}{[\ce{CH3COOH}]} \;\Rightarrow\; 1,8\times10^{-5} = \frac{x^{2}}{0,40 - x}$$
+$\frac{C_i}{K} = \frac{0,40}{1,8\times10^{-5}} = 22\,222 \geq 100$, donc x négligeable :
+$$x = \sqrt{(1,8\times10^{-5})(0,40)} = 2,68\times10^{-3}\u{M} = [\ce{H3O+}]$$
+$$\text{pH} = -\log(2,68\times10^{-3}) = 2,57$$
+**b)** {{CH3COONa}} → {{Na+}} + {{CH3COO-}} : la base conjuguée est là dès le départ.
+| | {{CH3COOH}} | {{CH3COO-}} | {{H3O+}} |
+| I | 0,40 | 0,20 | ≈ 0 |
+| R | −x | +x | +x |
+| É | 0,40 − x | 0,20 + x | x |
+$$1,8\times10^{-5} = \frac{(0,20 + x)\,x}{0,40 - x}$$
+$\frac{C_i}{K} \geq 100$, donc x négligeable devant 0,40 et 0,20 :
+$$x = \frac{(1,8\times10^{-5})(0,40)}{0,20} = 3,6\times10^{-5}\u{M} = [\ce{H3O+}]$$
+$$\text{pH} = -\log(3,6\times10^{-5}) = 4,44$$
+Même résultat avec Henderson-Hasselbalch : $\text{pH} = \text{p}K_a - \log\frac{[\ce{CH3COOH}]}{[\ce{CH3COO-}]} = 4,74 - \log\frac{0,40}{0,20} = 4,44$.
 
 === ch5-p2 | 5 | Solutions tampon | probleme | Problème 2 (p. 243)
 Q:
@@ -3718,15 +3736,29 @@ Calculez le pH des solutions suivantes.
 a) Solution de {{NH3}} 0,20 mol/L
 b) Solution contenant à la fois {{NH3}} 0,20 mol/L et {{NH4Cl}} 0,30 mol/L
 A:
-a) pH = 11,28 ; b) pH = 9,08 (9,07 si on arrondit d'abord p$K_a$ à 9,25)
+a) pH = 11,28 ; b) pH = 9,08
 H:
-a) Base faible seule ($K_b = 1,8\times10^{-5}$). b) Tampon {{NH4+}}/{{NH3}} : Henderson-Hasselbalch avec $K_a(\ce{NH4+}) = 5,6\times10^{-10}$.
+a) Base faible seule : I-R-É avec $K_b$, x = [{{OH-}}], puis pOH et pH. b) Tampon : même tableau, avec {{NH4+}} déjà présent au départ.
 S:
-a) $\ce{NH3(aq) + H2O(l) <=> NH4+(aq) + OH-(aq)}$ ; E : 0,20 − x | x | x.
-$$x = [\ce{OH-}] = \sqrt{(1,8\times10^{-5})(0,20)} = 1,90\times10^{-3}\u{mol/L}$$
-$$\text{pOH} = -\log(1,90\times10^{-3}) = 2,72 \;\Rightarrow\; \text{pH} = 14,00 - 2,72 = 11,28$$
-b) L'acide du tampon est {{NH4+}} : $\text{p}K_a = -\log(5,6\times10^{-10}) = 9,252$.
-$$\text{pH} = 9,252 + \log\frac{[\ce{NH3}]}{[\ce{NH4+}]} = 9,252 + \log\frac{0,20}{0,30} = 9,252 - 0,176 = 9,08$$
+$K_b(\ce{NH3}) = 1,8\times10^{-5}$.
+**a)** $\ce{NH3 + H2O <=> NH4+ + OH-}$
+| | {{NH3}} | {{NH4+}} | {{OH-}} |
+| I | 0,20 | 0 | ≈ 0 |
+| R | −x | +x | +x |
+| É | 0,20 − x | x | x |
+$$K_b = \frac{[\ce{NH4+}][\ce{OH-}]}{[\ce{NH3}]} \;\Rightarrow\; 1,8\times10^{-5} = \frac{x^{2}}{0,20 - x}$$
+$\frac{C_i}{K} = \frac{0,20}{1,8\times10^{-5}} = 11\,111 \geq 100$, donc x négligeable :
+$$x = \sqrt{(1,8\times10^{-5})(0,20)} = 1,90\times10^{-3}\u{M} = [\ce{OH-}]$$
+$$\text{pOH} = -\log(1,90\times10^{-3}) = 2,72 \qquad \text{pH} = 14 - 2,72 = 11,28$$
+**b)** {{NH4Cl}} → {{NH4+}} + {{Cl-}} : l'acide conjugué est là dès le départ.
+| | {{NH3}} | {{NH4+}} | {{OH-}} |
+| I | 0,20 | 0,30 | ≈ 0 |
+| R | −x | +x | +x |
+| É | 0,20 − x | 0,30 + x | x |
+$$1,8\times10^{-5} = \frac{(0,30 + x)\,x}{0,20 - x}$$
+$\frac{C_i}{K} \geq 100$, donc x négligeable :
+$$x = \frac{(1,8\times10^{-5})(0,20)}{0,30} = 1,20\times10^{-5}\u{M} = [\ce{OH-}]$$
+$$\text{pOH} = -\log(1,20\times10^{-5}) = 4,92 \qquad \text{pH} = 14 - 4,92 = 9,08$$
 
 === ch5-p4 | 5 | Solutions tampon | probleme | Problème 4 (p. 243)
 Q:
@@ -3753,50 +3785,80 @@ Calculez le pH des systèmes tampons suivants.
 a) {{Na2HPO4}} 0,10 mol/L / {{KH2PO4}} 0,15 mol/L
 b) {{NH3}} 0,15 mol/L / {{NH4Cl}} 0,35 mol/L
 A:
-a) pH = 7,03 ; b) pH = 8,88
+a) pH = 7,03 ; b) pH = 8,89 (le manuel donne 8,88 avec p$K_a$ arrondi à 9,25)
 H:
-Henderson-Hasselbalch. Repérer l'acide du couple : a) {{H2PO4-}} ($K_a = 6,2\times10^{-8}$) ; b) {{NH4+}} ($K_a = 5,6\times10^{-10}$).
+Repérer l'acide et la base du couple, puis I-R-É : a) acide {{H2PO4-}} ($K_a = 6,2\times10^{-8}$), base {{HPO4^{2-}}} ; b) base {{NH3}} ($K_b = 1,8\times10^{-5}$), acide {{NH4+}}.
 S:
-a) Acide : {{H2PO4-}} (de {{KH2PO4}}) ; base : {{HPO4^{2-}}} (de {{Na2HPO4}}).
-$$\text{p}K_a = -\log(6,2\times10^{-8}) = 7,21$$
-$$\text{pH} = 7,21 + \log\frac{0,10}{0,15} = 7,21 - 0,18 = 7,03$$
-b) Acide : {{NH4+}} ; base : {{NH3}}.
-$$\text{p}K_a = -\log(5,6\times10^{-10}) = 9,25$$
-$$\text{pH} = 9,25 + \log\frac{0,15}{0,35} = 9,25 - 0,37 = 8,88$$
+**a)** Acide : {{H2PO4-}} (de {{KH2PO4}}) ; base conjuguée : {{HPO4^{2-}}} (de {{Na2HPO4}}).
+$\ce{H2PO4- + H2O <=> HPO4^{2-} + H3O+}$
+| | {{H2PO4-}} | {{HPO4^{2-}}} | {{H3O+}} |
+| I | 0,15 | 0,10 | ≈ 0 |
+| R | −x | +x | +x |
+| É | 0,15 − x | 0,10 + x | x |
+$$6,2\times10^{-8} = \frac{(0,10 + x)\,x}{0,15 - x}$$
+$\frac{C_i}{K} \geq 100$, donc x négligeable :
+$$x = \frac{(6,2\times10^{-8})(0,15)}{0,10} = 9,3\times10^{-8}\u{M} = [\ce{H3O+}] \qquad \text{pH} = -\log(9,3\times10^{-8}) = 7,03$$
+**b)** $\ce{NH3 + H2O <=> NH4+ + OH-}$
+| | {{NH3}} | {{NH4+}} | {{OH-}} |
+| I | 0,15 | 0,35 | ≈ 0 |
+| R | −x | +x | +x |
+| É | 0,15 − x | 0,35 + x | x |
+$$1,8\times10^{-5} = \frac{(0,35 + x)\,x}{0,15 - x}$$
+$\frac{C_i}{K} \geq 100$, donc x négligeable :
+$$x = \frac{(1,8\times10^{-5})(0,15)}{0,35} = 7,71\times10^{-6}\u{M} = [\ce{OH-}]$$
+$$\text{pOH} = -\log(7,71\times10^{-6}) = 5,11 \qquad \text{pH} = 14 - 5,11 = 8,89$$
+(Le manuel passe par $K_a(\ce{NH4+}) = 5,6\times10^{-10}$, p$K_a$ = 9,25, et obtient 8,88.)
 
 === ch5-ex5.3 | 5 | Effet tampon | interne | Exercice 5.3 (p. 201)
 Q:
 Calculez le pH du système tampon suivant : {{NH3}} 0,30 mol/L / {{NH4Cl}} 0,36 mol/L. Que devient le pH après l'addition de 20,0 mL de NaOH à 0,050 mol/L dans 80,0 mL de la solution tampon?
 A:
-Avant : pH = 9,17 ; après l'ajout de NaOH : pH = 9,20
+Avant : pH = 9,18 ; après l'ajout de NaOH : pH = 9,21 (le manuel donne 9,17 et 9,20 avec p$K_a$ arrondi à 9,25)
 H:
-Base forte ajoutée à un tampon : d'abord la réaction complète en moles (I-R-F) $\ce{NH4+ + OH- -> NH3 + H2O}$, puis Henderson-Hasselbalch avec les moles (même volume pour les deux).
+Effet tampon : 1) Dilution (volume total) ; 2) Neutralisation : la base forte réagit avec l'acide du tampon ({{NH4+}}), tableau I-R-F en M ; 3) Équilibre acido-basique (I-R-É avec $K_b$).
 S:
-1) pH initial : $\text{p}K_a(\ce{NH4+}) = -\log(5,6\times10^{-10}) = 9,25$.
-$$\text{pH} = 9,25 + \log\frac{0,30}{0,36} = 9,25 - 0,079 = 9,17$$
-2) Moles avant la réaction :
-- $n(\ce{NH4+}) = (0,36\u{mol/L})(0,0800\u{L}) = 0,0288\u{mol}$
-- $n(\ce{NH3}) = (0,30\u{mol/L})(0,0800\u{L}) = 0,0240\u{mol}$
-- $n(\ce{OH-}) = (0,050\u{mol/L})(0,0200\u{L}) = 0,0010\u{mol}$
-Réaction complète (tableau I-R-F, en moles) :
-| | {{NH4+}} | {{OH-}} | {{NH3}} |
-| I | 0,0288 | 0,0010 | 0,0240 |
-| R | −0,0010 | −0,0010 | +0,0010 |
-| F | 0,0278 | 0 | 0,0250 |
-Les deux espèces sont dans le même volume (100,0 mL), donc on peut utiliser le rapport des moles :
-$$\text{pH} = 9,25 + \log\frac{0,0250}{0,0278} = 9,25 - 0,046 = 9,20$$
+$K_b(\ce{NH3}) = 1,8\times10^{-5}$.
+**pH initial du tampon** : $\ce{NH3 + H2O <=> NH4+ + OH-}$
+| | {{NH3}} | {{NH4+}} | {{OH-}} |
+| I | 0,30 | 0,36 | ≈ 0 |
+| R | −x | +x | +x |
+| É | 0,30 − x | 0,36 + x | x |
+$$1,8\times10^{-5} = \frac{(0,36 + x)\,x}{0,30 - x}$$
+$\frac{C_i}{K} \geq 100$, donc x négligeable :
+$$x = \frac{(1,8\times10^{-5})(0,30)}{0,36} = 1,50\times10^{-5}\u{M} = [\ce{OH-}]$$
+$$\text{pOH} = 4,82 \qquad \text{pH} = 14 - 4,82 = 9,18$$
+**pH après l'ajout de NaOH** ($V_{total} = 80,0 + 20,0 = 100,0\u{mL}$)
+1) Dilution :
+$$[\ce{NH3}] = \frac{(0,30)(80,0)}{100,0} = 0,240\u{M}$$
+$$[\ce{NH4Cl}] = \frac{(0,36)(80,0)}{100,0} = 0,288\u{M}$$
+$$[\ce{NaOH}] = \frac{(0,050)(20,0)}{100,0} = 0,0100\u{M}$$
+2) Neutralisation : NaOH réagit avec l'acide du tampon : $\ce{NaOH + NH4+ -> NH3 + H2O + Na+}$
+| | NaOH | {{NH4+}} | {{NH3}} |
+| I | 0,0100 | 0,288 | 0,240 |
+| R | −0,0100 | −0,0100 | +0,0100 |
+| F | 0 | 0,278 | 0,250 |
+3) Équilibre acido-basique :
+| | {{NH3}} | {{NH4+}} | {{OH-}} |
+| I | 0,250 | 0,278 | ≈ 0 |
+| R | −x | +x | +x |
+| É | 0,250 − x | 0,278 + x | x |
+$$1,8\times10^{-5} = \frac{(0,278 + x)\,x}{0,250 - x} \;\Rightarrow\; x = \frac{(1,8\times10^{-5})(0,250)}{0,278} = 1,62\times10^{-5}\u{M} = [\ce{OH-}]$$
+$$\text{pOH} = 4,79 \qquad \text{pH} = 14 - 4,79 = 9,21$$
+Le pH n'a monté que de 0,03 : c'est l'effet tampon. (Le manuel utilise p$K_a$ = 9,25 et obtient 9,17 et 9,20.)
 
 === ch5-p8 | 5 | Effet tampon | probleme | Problème 8 (p. 243)
 Q:
 Le pH d'un système tampon acétate de sodium/acide acétique est 4,50. Calculez le rapport [{{CH3COO-}}]/[{{CH3COOH}}].
 A:
-0,58
+0,57 (le manuel donne 0,58 avec p$K_a$ arrondi à 4,74)
 H:
-Henderson-Hasselbalch à l'envers : $\log\frac{[\ce{CH3COO-}]}{[\ce{CH3COOH}]} = \text{pH} - \text{p}K_a$, avec p$K_a$ = 4,74.
+Écrire l'expression de $K_a$, trouver [{{H3O+}}] avec le pH, puis isoler le rapport : $\frac{[\ce{CH3COO-}]}{[\ce{CH3COOH}]} = \frac{K_a}{[\ce{H3O+}]}$.
 S:
-$$4,50 = 4,74 + \log\frac{[\ce{CH3COO-}]}{[\ce{CH3COOH}]}$$
-$$\log\frac{[\ce{CH3COO-}]}{[\ce{CH3COOH}]} = 4,50 - 4,74 = -0,24$$
-$$\frac{[\ce{CH3COO-}]}{[\ce{CH3COOH}]} = 10^{-0,24} = 0,58$$
+$\ce{CH3COOH + H2O <=> CH3COO- + H3O+}$, $K_a = 1,8\times10^{-5}$.
+$$K_a = \frac{[\ce{CH3COO-}][\ce{H3O+}]}{[\ce{CH3COOH}]} \;\Rightarrow\; \frac{[\ce{CH3COO-}]}{[\ce{CH3COOH}]} = \frac{K_a}{[\ce{H3O+}]}$$
+$$[\ce{H3O+}] = 10^{-\text{pH}} = 10^{-4,50} = 3,16\times10^{-5}\u{M}$$
+$$\frac{[\ce{CH3COO-}]}{[\ce{CH3COOH}]} = \frac{1,8\times10^{-5}}{3,16\times10^{-5}} = 0,57$$
+(Le manuel passe par p$K_a$ arrondi à 4,74 : $10^{4,50 - 4,74} = 0,58$.)
 
 === ch5-p11 | 5 | Effet tampon | probleme | Problème 11 (p. 243)
 Q:
@@ -3807,44 +3869,60 @@ Considérez qu'il n'y a aucune variation de volume.
 A:
 Avant : pH = 4,74 ; a) pH = 4,81 ; b) pH = 4,64
 H:
-Réaction complète d'abord (I-R-F en moles) : NaOH réagit avec {{CH3COOH}}, HCl réagit avec {{CH3COO-}}. Puis Henderson-Hasselbalch.
+Volume de 1,00 L : les moles ajoutées sont aussi des concentrations (M). Neutralisation (I-R-F en M) : NaOH réagit avec l'acide du tampon, HCl avec la base du tampon. Puis équilibre acido-basique (I-R-É avec $K_a$).
 S:
-Avant : 1,00 mol de chaque espèce.
-$$\text{pH} = 4,74 + \log\frac{1,00}{1,00} = 4,74$$
-a) $\ce{CH3COOH(aq) + OH-(aq) -> CH3COO-(aq) + H2O(l)}$
-| | {{CH3COOH}} | {{OH-}} | {{CH3COO-}} |
-| I | 1,00 | 0,080 | 1,00 |
+$K_a(\ce{CH3COOH}) = 1,8\times10^{-5}$. Dans 1,00 L : 0,080 mol de NaOH = 0,080 M ; 0,12 mol de HCl = 0,12 M.
+**Avant** : $\ce{CH3COOH + H2O <=> CH3COO- + H3O+}$ (I : 1,00 ; 1,00 ; ≈ 0)
+$$1,8\times10^{-5} = \frac{(1,00 + x)\,x}{1,00 - x}$$
+$\frac{C_i}{K} \geq 100$, donc x négligeable : $x = 1,8\times10^{-5}\u{M} = [\ce{H3O+}]$, pH = −log(1,8 × 10^{−5}) = 4,74.
+**a) Ajout de NaOH** : NaOH réagit avec l'acide du tampon : $\ce{NaOH + CH3COOH -> CH3COONa + H2O}$
+| | NaOH | {{CH3COOH}} | {{CH3COONa}} |
+| I | 0,080 | 1,00 | 1,00 |
 | R | −0,080 | −0,080 | +0,080 |
-| F | 0,92 | 0 | 1,08 |
-$$\text{pH} = 4,74 + \log\frac{1,08}{0,92} = 4,74 + 0,07 = 4,81$$
-b) $\ce{CH3COO-(aq) + H3O+(aq) -> CH3COOH(aq) + H2O(l)}$
-| | {{CH3COO-}} | {{H3O+}} | {{CH3COOH}} |
-| I | 1,00 | 0,12 | 1,00 |
+| F | 0 | 0,92 | 1,08 |
+Équilibre acido-basique (I : 0,92 ; 1,08 ; ≈ 0) :
+$$1,8\times10^{-5} = \frac{(1,08 + x)\,x}{0,92 - x} \;\Rightarrow\; x = \frac{(1,8\times10^{-5})(0,92)}{1,08} = 1,53\times10^{-5}\u{M}$$
+$$\text{pH} = -\log(1,53\times10^{-5}) = 4,81$$
+**b) Ajout de HCl** : HCl réagit avec la base du tampon : $\ce{HCl + CH3COO- -> CH3COOH + Cl-}$
+| | HCl | {{CH3COO-}} | {{CH3COOH}} |
+| I | 0,12 | 1,00 | 1,00 |
 | R | −0,12 | −0,12 | +0,12 |
-| F | 0,88 | 0 | 1,12 |
-$$\text{pH} = 4,74 + \log\frac{0,88}{1,12} = 4,74 - 0,10 = 4,64$$
+| F | 0 | 0,88 | 1,12 |
+Équilibre acido-basique (I : 1,12 ; 0,88 ; ≈ 0) :
+$$1,8\times10^{-5} = \frac{(0,88 + x)\,x}{1,12 - x} \;\Rightarrow\; x = \frac{(1,8\times10^{-5})(1,12)}{0,88} = 2,29\times10^{-5}\u{M}$$
+$$\text{pH} = -\log(2,29\times10^{-5}) = 4,64$$
 
 === ch5-p64 | 5 | Effet tampon | probleme | Problème 64 (p. 246–247)
 Q:
 a) Calculez le pH de la solution tampon obtenue par le mélange de volumes égaux d'une solution de {{NH3}} 0,20 mol/L à une solution de {{NH4Cl}} 0,20 mol/L.
 b) Calculez ensuite le pH après l'ajout de 10,0 mL de HCl 0,10 mol/L à 65,0 mL de la solution.
 A:
-a) pH = 9,25 ; b) pH = 9,12 (le corrigé du manuel donne 9,18 parce qu'il oublie la dilution du mélange en a)
+a) pH = 9,26 (le manuel donne 9,25 avec $K_a(\ce{NH4+}) = 5,6\times10^{-10}$) ; b) pH = 9,12 (le corrigé du manuel donne 9,18 parce qu'il oublie la dilution du mélange en a)
 H:
-a) Mélange à volumes égaux : chaque concentration est divisée par 2. b) HCl réagit complètement avec {{NH3}} (I-R-F en moles), puis Henderson-Hasselbalch.
+a) Dilution : volumes égaux, chaque concentration est divisée par 2 ; puis I-R-É avec $K_b$. b) 1) Dilution (75,0 mL) ; 2) Neutralisation : HCl réagit avec la base du tampon ({{NH3}}) ; 3) Équilibre acido-basique.
 S:
-a) Après le mélange : $[\ce{NH3}] = [\ce{NH4+}] = \frac{0,20}{2} = 0,10$ mol/L.
-$$\text{pH} = 9,25 + \log\frac{0,10}{0,10} = 9,25$$
-b) Moles dans 65,0 mL de tampon :
-$$n(\ce{NH3}) = n(\ce{NH4+}) = (0,10\u{mol/L})(0,0650\u{L}) = 6,5\times10^{-3}\u{mol}$$
-$$n(\ce{H3O+}) = (0,10\u{mol/L})(0,0100\u{L}) = 1,0\times10^{-3}\u{mol}$$
-$\ce{NH3(aq) + H3O+(aq) -> NH4+(aq) + H2O(l)}$
-| | {{NH3}} | {{H3O+}} | {{NH4+}} |
-| I | 6,5 × 10^{−3} | 1,0 × 10^{−3} | 6,5 × 10^{−3} |
-| R | −1,0 × 10^{−3} | −1,0 × 10^{−3} | +1,0 × 10^{−3} |
-| F | 5,5 × 10^{−3} | 0 | 7,5 × 10^{−3} |
-$$\text{pH} = 9,25 + \log\frac{5,5\times10^{-3}}{7,5\times10^{-3}} = 9,25 - 0,13 = 9,12$$
-Remarque : le corrigé (p. 319) garde 0,20 mol/L (0,0130 mol de chaque) et obtient $9,25 + \log\frac{0,0120}{0,0140} = 9,18$.
+$K_b(\ce{NH3}) = 1,8\times10^{-5}$.
+**a)** Dilution (volumes égaux V + V = 2V) :
+$$[\ce{NH3}] = \frac{(0,20)V}{2V} = 0,10\u{M}$$
+$$[\ce{NH4Cl}] = \frac{(0,20)V}{2V} = 0,10\u{M}$$
+$\ce{NH3 + H2O <=> NH4+ + OH-}$ (I : 0,10 ; 0,10 ; ≈ 0 ; É : 0,10 − x ; 0,10 + x ; x)
+$$1,8\times10^{-5} = \frac{(0,10 + x)\,x}{0,10 - x}$$
+$\frac{C_i}{K} \geq 100$, donc x négligeable : $x = 1,8\times10^{-5}\u{M} = [\ce{OH-}]$.
+$$\text{pOH} = -\log(1,8\times10^{-5}) = 4,74 \qquad \text{pH} = 14 - 4,74 = 9,26$$
+(Plus exactement pOH = 4,745, donc pH = 9,255 ≈ 9,26 ; le manuel prend $K_a(\ce{NH4+}) = 5,6\times10^{-10}$ et obtient 9,25.)
+**b)** $V_{total} = 65,0 + 10,0 = 75,0\u{mL}$
+1) Dilution :
+$$[\ce{NH3}] = [\ce{NH4Cl}] = \frac{(0,10)(65,0)}{75,0} = 0,0867\u{M}$$
+$$[\ce{HCl}] = \frac{(0,10)(10,0)}{75,0} = 0,0133\u{M}$$
+2) Neutralisation : HCl réagit avec la base du tampon : $\ce{HCl + NH3 -> NH4Cl}$
+| | HCl | {{NH3}} | {{NH4Cl}} |
+| I | 0,0133 | 0,0867 | 0,0867 |
+| R | −0,0133 | −0,0133 | +0,0133 |
+| F | 0 | 0,0733 | 0,1000 |
+3) Équilibre acido-basique (I : 0,0733 de {{NH3}} ; 0,1000 de {{NH4+}} ; ≈ 0) :
+$$1,8\times10^{-5} = \frac{(0,1000 + x)\,x}{0,0733 - x} \;\Rightarrow\; x = \frac{(1,8\times10^{-5})(0,0733)}{0,1000} = 1,32\times10^{-5}\u{M} = [\ce{OH-}]$$
+$$\text{pOH} = 4,88 \qquad \text{pH} = 14 - 4,88 = 9,12$$
+Remarque : le corrigé (p. 319) garde 0,20 mol/L (pas de dilution du mélange en a) et obtient 9,18.
 
 === ch5-p12 | 5 | Préparation d'une solution tampon | probleme | Problème 12 (p. 243)
 Q:
@@ -3876,17 +3954,20 @@ Combien de moles de NaOH doivent être ajoutées à un litre de solution tampon 
 A:
 ≈ 1,0 mol de NaOH (le calcul donne 1,05 mol)
 H:
-Soit x les moles de NaOH : elles transforment x mol de {{CH3COOH}} en {{CH3COO-}}. Écrire Henderson-Hasselbalch avec (1,2 + x) et (1,8 − x), puis isoler x.
+1) Avec l'expression de $K_a$ et le pH visé, trouver le rapport $\frac{[\ce{CH3COO-}]}{[\ce{CH3COOH}]} = \frac{K_a}{[\ce{H3O+}]}$. 2) Neutralisation avec x M de NaOH (1 L) : F = 1,8 − x et 1,2 + x. 3) Isoler x.
 S:
-$\ce{CH3COOH(aq) + OH-(aq) -> CH3COO-(aq) + H2O(l)}$
-| | {{CH3COOH}} | {{OH-}} | {{CH3COO-}} |
-| I | 1,8 | x | 1,2 |
+$K_a(\ce{CH3COOH}) = 1,8\times10^{-5}$.
+1) Rapport voulu :
+$$[\ce{H3O+}] = 10^{-5,22} = 6,03\times10^{-6}\u{M}$$
+$$\frac{[\ce{CH3COO-}]}{[\ce{CH3COOH}]} = \frac{K_a}{[\ce{H3O+}]} = \frac{1,8\times10^{-5}}{6,03\times10^{-6}} = 2,99$$
+2) Neutralisation (1 L, donc x mol de NaOH = x M) : $\ce{NaOH + CH3COOH -> CH3COONa + H2O}$
+| | NaOH | {{CH3COOH}} | {{CH3COONa}} |
+| I | x | 1,8 | 1,2 |
 | R | −x | −x | +x |
-| F | 1,8 − x | 0 | 1,2 + x |
-$$5,22 = 4,74 + \log\frac{1,2 + x}{1,8 - x} \;\Rightarrow\; \log\frac{1,2 + x}{1,8 - x} = 0,48$$
-$$\frac{1,2 + x}{1,8 - x} = 10^{0,48} = 3,02$$
-$$1,2 + x = 3,02(1,8 - x) = 5,44 - 3,02x$$
-$$4,02x = 4,24 \;\Rightarrow\; x = 1,05\u{mol} \approx 1,0\u{mol de NaOH}$$
+| F | 0 | 1,8 − x | 1,2 + x |
+3) On isole x :
+$$\frac{1,2 + x}{1,8 - x} = 2,99 \;\Rightarrow\; 1,2 + x = 5,38 - 2,99\,x \;\Rightarrow\; 3,99\,x = 4,18$$
+$$x = 1,05\u{mol} \approx 1,0\u{mol de NaOH}$$
 
 === ch5-p69 | 5 | Préparation d'une solution tampon | probleme | Problème 69 (p. 247)
 Q:
@@ -3896,13 +3977,18 @@ b) Comparez le résultat en a) avec les pH d'une solution de {{CH3COOH}} à 0,50
 A:
 a) 4,74 et 4,74 ; b) 2,52 et 3,02
 H:
-Dans un tampon, la dilution ne change pas le rapport [base]/[acide]. Pour l'acide seul, refaire le tableau I-R-E avec la nouvelle concentration.
+Dilution par 10 : chaque concentration est divisée par 10. Puis I-R-É avec $K_a$ : dans le tampon, le rapport [{{CH3COO-}}]/[{{CH3COOH}}] ne change pas ; pour l'acide seul, la nouvelle concentration change x.
 S:
-a) Avant : $\text{pH} = 4,74 + \log\frac{0,500}{0,500} = 4,74$.
-Après dilution par 10 (0,0500 mol/L chacun) : $\text{pH} = 4,74 + \log\frac{0,0500}{0,0500} = 4,74$. Le rapport reste 1 : le pH ne change pas.
-b) Acide acétique seul ($K_a = 1,8\times10^{-5}$) :
-$$\text{Avant : } x = \sqrt{(1,8\times10^{-5})(0,500)} = 3,00\times10^{-3}\u{mol/L} \;\Rightarrow\; \text{pH} = 2,52$$
-$$\text{Après : } x = \sqrt{(1,8\times10^{-5})(0,0500)} = 9,49\times10^{-4}\u{mol/L} \;\Rightarrow\; \text{pH} = 3,02$$
+$K_a(\ce{CH3COOH}) = 1,8\times10^{-5}$, $\ce{CH3COOH + H2O <=> CH3COO- + H3O+}$.
+**a) Tampon**
+Avant (I : 0,500 ; 0,500 ; ≈ 0) : $1,8\times10^{-5} = \frac{(0,500 + x)\,x}{0,500 - x}$, x négligeable ($\frac{C_i}{K} \geq 100$) :
+$$x = \frac{(1,8\times10^{-5})(0,500)}{0,500} = 1,8\times10^{-5}\u{M} \qquad \text{pH} = 4,74$$
+Après dilution par 10 ($C_1V_1 = C_2V_2$ : 0,0500 M chacun) :
+$$x = \frac{(1,8\times10^{-5})(0,0500)}{0,0500} = 1,8\times10^{-5}\u{M} \qquad \text{pH} = 4,74$$
+Le rapport reste 1 : le pH ne change pas.
+**b) Acide acétique seul** (I : C ; 0 ; ≈ 0 ; É : C − x ; x ; x), $\frac{C_i}{K} \geq 100$ dans les deux cas :
+$$\text{Avant : } x = \sqrt{(1,8\times10^{-5})(0,500)} = 3,00\times10^{-3}\u{M} \qquad \text{pH} = 2,52$$
+$$\text{Après : } x = \sqrt{(1,8\times10^{-5})(0,0500)} = 9,49\times10^{-4}\u{M} \qquad \text{pH} = 3,02$$
 Le pH de l'acide seul augmente de 0,50 unité, celui du tampon ne bouge pas.
 
 === ch5-p71 | 5 | Préparation d'une solution tampon | probleme | Problème 71 (p. 247)
@@ -3916,12 +4002,24 @@ a) 500 mL de {{CH3COOH}} 0,40 mol/L + 500 mL de {{CH3COONa}} 0,40 mol/L
 b) 500 mL de {{CH3COOH}} 0,80 mol/L + 500 mL de NaOH 0,40 mol/L
 c) 500 mL de {{CH3COONa}} 0,80 mol/L + 500 mL de HCl 0,40 mol/L
 H:
-Dans 1,0 L final, il faut 0,20 mol de {{CH3COOH}} et 0,20 mol de {{CH3COO-}}. En b) et c), la réaction complète crée une des deux espèces à partir de l'autre.
+Choisir 500 mL + 500 mL, puis : dilution ($C_1V_1 = C_2V_2$) pour trouver les concentrations dans 1,0 L ; en b) et c), neutralisation (I-R-F en M) : il doit rester 0,20 M de chaque espèce.
 S:
-But : $n(\ce{CH3COOH}) = 0,20$ mol et $n(\ce{CH3COO-}) = 0,20$ mol dans 1,0 L.
-a) Mélange direct : 500 mL de {{CH3COOH}} 0,40 mol/L (0,20 mol) + 500 mL de {{CH3COONa}} 0,40 mol/L (0,20 mol).
-b) $\ce{CH3COOH + NaOH -> CH3COONa + H2O}$ : 0,20 mol de NaOH transforme 0,20 mol de {{CH3COOH}} en 0,20 mol de {{CH3COONa}}. Il faut donc partir de 0,40 mol de {{CH3COOH}} : 500 mL de {{CH3COOH}} 0,80 mol/L + 500 mL de NaOH 0,40 mol/L.
-c) $\ce{CH3COONa + HCl -> CH3COOH + NaCl}$ : 0,20 mol de HCl transforme 0,20 mol de {{CH3COONa}} en 0,20 mol de {{CH3COOH}}. Il faut donc partir de 0,40 mol de {{CH3COONa}} : 500 mL de {{CH3COONa}} 0,80 mol/L + 500 mL de HCl 0,40 mol/L.
+But : 0,20 M de {{CH3COOH}} et 0,20 M de {{CH3COONa}} dans 1,0 L. On mélange 500 mL + 500 mL.
+**a) Mélange direct** : dilution de chaque solution de 500 mL à 1 000 mL :
+$$C_1 = \frac{C_2V_2}{V_1} = \frac{(0,20)(1\,000)}{500} = 0,40\u{M}$$
+500 mL de {{CH3COOH}} 0,40 M + 500 mL de {{CH3COONa}} 0,40 M.
+**b) {{CH3COOH}} + NaOH** : $\ce{CH3COOH + NaOH -> CH3COONa + H2O}$. Après dilution dans 1,0 L, il faut 0,20 M de NaOH (pour former 0,20 M de {{CH3COONa}}) et 0,40 M de {{CH3COOH}} (pour qu'il en reste 0,20 M) :
+| | {{CH3COOH}} | NaOH | {{CH3COONa}} |
+| I | 0,40 | 0,20 | 0 |
+| R | −0,20 | −0,20 | +0,20 |
+| F | 0,20 | 0 | 0,20 |
+Avant le mélange (500 mL → 1 000 mL, concentrations doublées) : 500 mL de {{CH3COOH}} 0,80 M + 500 mL de NaOH 0,40 M.
+**c) {{CH3COONa}} + HCl** : $\ce{CH3COONa + HCl -> CH3COOH + NaCl}$.
+| | {{CH3COONa}} | HCl | {{CH3COOH}} |
+| I | 0,40 | 0,20 | 0 |
+| R | −0,20 | −0,20 | +0,20 |
+| F | 0,20 | 0 | 0,20 |
+Avant le mélange : 500 mL de {{CH3COONa}} 0,80 M + 500 mL de HCl 0,40 M.
 
 === ch5-ex5.5 | 5 | Titrage d'un acide fort par une base forte | interne | Exercice 5.5 (p. 210)
 Q:
@@ -4529,16 +4627,16 @@ Oxydant : {{Cl2}} ; réducteur : {{H2}}.
 Q:
 Sn peut-il réduire $\ce{Zn^{2+}(aq)}$ dans les conditions standard? Prouvez votre réponse.
 A:
-Non : $\epsilon^{\circ}$ = −0,62 V < 0 (règle de la diagonale)
+Non : $\epsilon^{\circ}_{\text{cell}}$ = −0,62 V < 0
 H:
-Comparer les potentiels standard de réduction (tableau 6.2) : un oxydant (à gauche) réagit spontanément avec un réducteur (à droite) placé plus bas que lui dans le tableau. Ou calculer $\epsilon^{\circ}_{\text{cell}} = \epsilon^{\circ}_{\text{cathode}} - \epsilon^{\circ}_{\text{anode}}$ : spontané si positif.
+Écrire les deux demi-réactions de réduction (tableau 6.2). Dans la réaction demandée, Sn s'oxyderait (anode) et {{Zn^{2+}}} se réduirait (cathode) : $\epsilon^{\circ}_{\text{cell}} = \epsilon^{\circ}_{\text{cathode}} - \epsilon^{\circ}_{\text{anode}}$, spontanée si positive.
 S:
 Potentiels standard de réduction (tableau 6.2) :
 $$\ce{Sn^{2+}(aq) + 2e- -> Sn(s)} \qquad \epsilon^{\circ} = -0,14\u{V}$$
 $$\ce{Zn^{2+}(aq) + 2e- -> Zn(s)} \qquad \epsilon^{\circ} = -0,76\u{V}$$
 Pour que Sn réduise {{Zn^{2+}}}, Sn devrait s'oxyder (anode) et {{Zn^{2+}}} se réduire (cathode) :
 $$\epsilon^{\circ}_{\text{cell}} = \epsilon^{\circ}_{\text{cathode}} - \epsilon^{\circ}_{\text{anode}} = -0,76\u{V} - (-0,14\u{V}) = -0,62\u{V}$$
-$\epsilon^{\circ}$ est négatif : la réaction n'est pas spontanée. **Non**, Sn ne peut pas réduire {{Zn^{2+}}}. Règle de la diagonale : Sn(s) (à droite, −0,14 V) est placé plus haut que {{Zn^{2+}}} (à gauche, −0,76 V), et non plus bas ; c'est plutôt Zn qui réduirait {{Sn^{2+}}}.
+$\epsilon^{\circ}$ est négatif : la réaction n'est pas spontanée. **Non**, Sn ne peut pas réduire {{Zn^{2+}}}. C'est plutôt Zn qui réduirait {{Sn^{2+}}} ($\epsilon^{\circ}_{\text{cell}} = -0,14 - (-0,76) = +0,62\u{V}$).
 
 === ch6-ex6.6 | 6 | Cellules galvaniques : Potentiel standard d'électrode et fém | interne | Exercice 6.6 (p. 277)
 Q:
@@ -4551,7 +4649,7 @@ S:
 Potentiels standard de réduction (tableau 6.2) :
 $$\ce{Cd^{2+}(aq) + 2e- -> Cd(s)} \qquad \epsilon^{\circ} = -0,40\u{V}$$
 $$\ce{Cr^{3+}(aq) + 3e- -> Cr(s)} \qquad \epsilon^{\circ} = -0,74\u{V}$$
-{{Cd^{2+}}} a le potentiel le plus élevé : il se réduit (cathode) ; Cr s'oxyde (anode). Règle de la diagonale : Cr(s) est plus bas que {{Cd^{2+}}} dans le tableau.
+{{Cd^{2+}}} a le potentiel le plus élevé : il se réduit (cathode) ; Cr s'oxyde (anode).
 $$\text{Anode : } \ce{2Cr(s) -> 2Cr^{3+}(aq) + 6e-} \qquad \text{Cathode : } \ce{3Cd^{2+}(aq) + 6e- -> 3Cd(s)}$$
 $$\text{Globale : } \ce{2Cr(s) + 3Cd^{2+}(aq) -> 2Cr^{3+}(aq) + 3Cd(s)}$$
 On multiplie les demi-réactions pour égaliser les électrons, mais $\epsilon^{\circ}$ ne change pas (propriété intensive) :
@@ -4610,23 +4708,23 @@ a) $\ce{Ni^{2+} + H2 -> Ni + 2H+}$ ; spontanée dans le sens inverse ; $\ce{H2(g
 b) $\ce{2MnO4- + 16H+ + 10Cl- -> 2Mn^{2+} + 8H2O + 5Cl2}$ ; spontanée dans le sens indiqué ; $\ce{Cl2(g)}|\ce{Cl-(aq)}||\ce{MnO4-(aq)}, \ce{Mn^{2+}(aq)}|\ce{Pt(s)}$
 c) $\ce{2Cr + 3Zn^{2+} -> 2Cr^{3+} + 3Zn}$ ; spontanée dans le sens inverse ; $\ce{Cr(s)}|\ce{Cr^{3+}(aq)}||\ce{Zn^{2+}(aq)}|\ce{Zn(s)}$
 H:
-Égaliser les électrons des deux demi-réactions avant de les additionner ; en milieu acide, équilibrer O avec {{H2O}} et H avec {{H+}}. Sens spontané : $\epsilon^{\circ}_{\text{cell}} > 0$ (ou règle de la diagonale). Diagramme : anode | sa solution || solution de la cathode | cathode.
+Égaliser les électrons des deux demi-réactions avant de les additionner ; en milieu acide, équilibrer O avec {{H2O}} et H avec {{H+}}. Sens spontané : $\epsilon^{\circ}_{\text{cell}} > 0$. Diagramme : anode | sa solution || solution de la cathode | cathode.
 S:
 a) i) $$\ce{H2(g) -> 2H+(aq) + 2e-} \qquad \ce{Ni^{2+}(aq) + 2e- -> Ni(s)}$$
 ii) $$\ce{Ni^{2+}(aq) + H2(g) -> Ni(s) + 2H+(aq)}$$
-iii) Telle qu'écrite : $\epsilon^{\circ} = \epsilon^{\circ}_{\ce{Ni^{2+}/Ni}} - \epsilon^{\circ}_{\ce{H+/H2}} = -0,26\u{V} - 0,00\u{V} = -0,26\u{V} < 0$. Ni(s) est sous {{H+}} et à droite dans le tableau 6.2 : la réaction spontanée est l'inverse, $\ce{Ni(s) + 2H+(aq) -> Ni^{2+}(aq) + H2(g)}$ ($\epsilon^{\circ}$ = +0,26 V).
+iii) Telle qu'écrite : $\epsilon^{\circ} = \epsilon^{\circ}_{\ce{Ni^{2+}/Ni}} - \epsilon^{\circ}_{\ce{H+/H2}} = -0,26\u{V} - 0,00\u{V} = -0,26\u{V} < 0$. la réaction spontanée est donc l'inverse, $\ce{Ni(s) + 2H+(aq) -> Ni^{2+}(aq) + H2(g)}$ ($\epsilon^{\circ}$ = +0,26 V).
 iv) Pour la réaction telle qu'écrite (anode : {{H2}} ; cathode : Ni) :
 $$\ce{H2(g)}\,|\,\ce{H+(aq)}\,||\,\ce{Ni^{2+}(aq)}\,|\,\ce{Ni(s)}$$
 b) i) $$\ce{MnO4^-(aq) + 8H+(aq) + 5e- -> Mn^{2+}(aq) + 4H2O(l)} \qquad \ce{2Cl-(aq) -> Cl2(g) + 2e-}$$
 ii) On multiplie la 1re par 2 et la 2e par 5 (10 électrons de chaque côté), puis on additionne :
 $$\ce{2MnO4^-(aq) + 16H+(aq) + 10Cl-(aq) -> 2Mn^{2+}(aq) + 8H2O(l) + 5Cl2(g)}$$
-iii) $\epsilon^{\circ} = \epsilon^{\circ}_{\ce{MnO4-/Mn^{2+}}} - \epsilon^{\circ}_{\ce{Cl2/Cl-}} = 1,51\u{V} - 1,36\u{V} = 0,15\u{V} > 0$ : {{Cl-}} est plus bas et à droite de {{MnO4-}} dans le tableau, la réaction est spontanée dans le sens indiqué.
+iii) $\epsilon^{\circ} = \epsilon^{\circ}_{\ce{MnO4-/Mn^{2+}}} - \epsilon^{\circ}_{\ce{Cl2/Cl-}} = 1,51\u{V} - 1,36\u{V} = 0,15\u{V} > 0$ : la réaction est spontanée dans le sens indiqué.
 iv) {{MnO4-}} et {{Mn^{2+}}} sont tous deux en solution : il faut une électrode inerte de platine.
 $$\ce{Cl2(g)}\,|\,\ce{Cl-(aq)}\,||\,\ce{MnO4^-(aq)}, \ce{Mn^{2+}(aq)}\,|\,\ce{Pt(s)}$$
 c) i) $$\ce{Cr(s) -> Cr^{3+}(aq) + 3e-} \qquad \ce{Zn^{2+}(aq) + 2e- -> Zn(s)}$$
 ii) On multiplie la 1re par 2 et la 2e par 3 (6 électrons) :
 $$\ce{2Cr(s) + 3Zn^{2+}(aq) -> 2Cr^{3+}(aq) + 3Zn(s)}$$
-iii) $\epsilon^{\circ} = \epsilon^{\circ}_{\ce{Zn^{2+}/Zn}} - \epsilon^{\circ}_{\ce{Cr^{3+}/Cr}} = -0,76\u{V} - (-0,74\u{V}) = -0,02\u{V} < 0$ : Zn(s) est sous {{Cr^{3+}}} et à droite dans le tableau, la réaction spontanée est l'inverse, $\ce{2Cr^{3+}(aq) + 3Zn(s) -> 2Cr(s) + 3Zn^{2+}(aq)}$.
+iii) $\epsilon^{\circ} = \epsilon^{\circ}_{\ce{Zn^{2+}/Zn}} - \epsilon^{\circ}_{\ce{Cr^{3+}/Cr}} = -0,76\u{V} - (-0,74\u{V}) = -0,02\u{V} < 0$ : la réaction spontanée est donc l'inverse, $\ce{2Cr^{3+}(aq) + 3Zn(s) -> 2Cr(s) + 3Zn^{2+}(aq)}$.
 iv) Pour la réaction telle qu'écrite :
 $$\ce{Cr(s)}\,|\,\ce{Cr^{3+}(aq)}\,||\,\ce{Zn^{2+}(aq)}\,|\,\ce{Zn(s)}$$
 (Le corrigé du manuel donne les diagrammes des réactions telles qu'elles sont écrites.)
@@ -4644,7 +4742,7 @@ $$\ce{F2(g) + 2e- -> 2F-(aq)} \qquad \epsilon^{\circ} = 2,87\u{V}$$
 $$\ce{Cl2(g) + 2e- -> 2Cl-(aq)} \qquad \epsilon^{\circ} = 1,36\u{V}$$
 $$\ce{O2(g) + 4H+(aq) + 4e- -> 2H2O(l)} \qquad \epsilon^{\circ} = 1,23\u{V}$$
 Plus $\epsilon^{\circ}$ de réduction est élevé, plus l'espèce réduite ({{F-}}, {{Cl-}}, {{H2O}}) est difficile à oxyder.
-- {{F-}} (2,87 V) est beaucoup plus difficile à oxyder que l'eau (1,23 V) : dans NaF(aq), c'est l'eau qui s'oxyde en {{O2}}, jamais {{F-}}. Règle de la diagonale : {{H2O}} est sous {{F2}} et à droite.
+- {{F-}} (2,87 V) est beaucoup plus difficile à oxyder que l'eau (1,23 V) : dans NaF(aq), c'est l'eau qui s'oxyde en {{O2}}, jamais {{F-}}.
 - {{Cl-}} (1,36 V) est presque aussi facile à oxyder que l'eau. La surtension de l'oxygène (il faut une tension plus grande que prévu pour former {{O2}}) suffit pour que {{Cl-}} s'oxyde le premier : on obtient {{Cl2}} dans NaCl(aq).
 
 === ch6-ex6.7 | 6 | Effet de la conc. sur la fém d'une cellule | interne | Exercice 6.7 (p. 279)
@@ -4654,7 +4752,7 @@ $$\ce{Cd(s) + Fe^{2+}(aq) -> Cd^{2+}(aq) + Fe(s)}$$
 A:
 Oui : $\epsilon$ = 0,003 V > 0 (de justesse)
 H:
-Équation de Nernst à 25 °C : $\epsilon = \epsilon^{\circ} - \frac{0,0592}{n}\log Q$ (ou $\epsilon^{\circ} - \frac{0,0257}{n}\ln Q$). Les solides n'apparaissent pas dans Q. Spontanée si $\epsilon > 0$.
+Équation de Nernst : $\epsilon = \epsilon^{\circ} - \frac{RT}{nF}\ln Q$ ; à 25 °C : $\epsilon = \epsilon^{\circ} - \frac{0,0592}{n}\log Q$. Les solides n'apparaissent pas dans Q. Spontanée si $\epsilon > 0$.
 S:
 Demi-réactions : anode $\ce{Cd(s) -> Cd^{2+}(aq) + 2e-}$ ; cathode $\ce{Fe^{2+}(aq) + 2e- -> Fe(s)}$ ; donc $n = 2$. Tableau 6.2 : $\epsilon^{\circ}_{\ce{Fe^{2+}/Fe}} = -0,45$ V et $\epsilon^{\circ}_{\ce{Cd^{2+}/Cd}} = -0,40$ V.
 $$\epsilon^{\circ} = \epsilon^{\circ}_{\text{cathode}} - \epsilon^{\circ}_{\text{anode}} = -0,45\u{V} - (-0,40\u{V}) = -0,05\u{V}$$
@@ -9304,58 +9402,62 @@ Un sel se dissocie **complètement** dans l'eau. Ensuite, on regarde chaque ion 
 {{CH3COONa}} 0,10 mol/L : {{Na+}} neutre ; {{CH3COO-}} basique, $K_{b} = \frac{1,0\times10^{-14}}{1,8\times10^{-5}} = 5,6\times10^{-10}$ ; $x = \sqrt{(5,6\times10^{-10})(0,10)} = 7,5\times10^{-6}$ ; pOH = 5,13 ; pH = 8,87.
 
 === chimie | Solutions tampon
-> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+> Source : cours filmé du prof (cours 12, partie 1 ; Cahier NDC p. 210 à 219).
 ## L'idée
-Un tampon résiste aux changements de pH. C'est un **acide faible + sa base conjuguée** (ou une base faible + son acide conjugué), en quantités comparables.
+Un tampon résiste aux changements de pH. C'est un **acide faible + le sel de cet acide** (sa base conjuguée), ou une base faible + son acide conjugué, en concentrations assez grandes.
 La base du couple neutralise l'acide qu'on ajoute ; l'acide du couple neutralise la base qu'on ajoute.
-## Formule : Henderson-Hasselbalch
-$$\text{pH} = \text{p}K_{a} + \log\frac{[\text{base conj.}]}{[\text{acide}]} = \text{p}K_{a} + \log\frac{n_{\text{base}}}{n_{\text{acide}}}$$
-p$K_{a} = -\log K_{a}$. On peut mettre les moles au lieu des concentrations (même volume pour les deux).
-Couple d'une base faible ({{NH3}}/{{NH4+}}) : on prend le $K_{a}$ de l'acide conjugué, $K_{a}(\ce{NH4+}) = \frac{K_{e}}{K_{b}} = 5,6\times10^{-10}$ (p$K_{a}$ = 9,25), base = {{NH3}}, acide = {{NH4+}}.
+## Méthode du prof : I-R-É avec K
+Le sel se dissocie au complet ({{CH3COONa}} → {{Na+}} + {{CH3COO-}}) : la base conjuguée est **déjà là au départ** dans le tableau.
+| | HA | {{A-}} | {{H3O+}} |
+| I | $C_{a}$ | $C_{b}$ | ≈ 0 |
+| R | −x | +x | +x |
+| É | $C_{a}$ − x | $C_{b}$ + x | x |
+$$K_{a} = \frac{(C_{b} + x)\,x}{C_{a} - x}$$
+Test $\frac{C_{i}}{K} \geq 100$ → x négligeable : $x = [\ce{H3O+}] = \frac{K_{a}C_{a}}{C_{b}}$.
+Base faible ({{NH3}}/{{NH4Cl}}) : même tableau avec $K_{b}$ et x = [{{OH-}}], puis pOH et pH = 14 − pOH.
+## Formule : Henderson-Hasselbalch (même résultat)
+$$\text{pH} = \text{p}K_{a} - \log\frac{[\ce{HA}]}{[\ce{A-}]} \quad\text{ou}\quad \text{pH} = \text{p}K_{a} + \log\frac{[\ce{A-}]}{[\ce{HA}]}$$
 ## Est-ce un tampon ?
 - Oui : {{CH3COOH}}/{{CH3COONa}}, {{NH3}}/{{NH4Cl}}, {{H2PO4-}}/{{HPO4^{2-}}}.
 - Non : un acide **fort** et son sel (HCl/NaCl) ; un acide faible seul ; une base faible seule.
-## Méthode
-1. Repère l'acide et la base du couple.
-2. Trouve le p$K_{a}$ (de l'acide du couple).
-3. Henderson-Hasselbalch.
-Acide faible seul (sans sa base) : ce n'est pas un tampon, refais le tableau I-R-E.
-## Exemple
-{{CH3COOH}} 0,20 mol/L + {{CH3COONa}} 0,30 mol/L : pH $= 4,74 + \log\frac{0,30}{0,20} = 4,92$.
+## Exemple (du cours)
+Tampon 0,300 M de HCOOH et 0,400 M de HCOONa ($K_{a} = 1,77\times10^{-4}$) : I-R-É (I : 0,300 ; 0,400 ; ≈ 0), x négligeable, $x = \frac{(1,77\times10^{-4})(0,300)}{0,400} = 1,33\times10^{-4}$ M, pH = 3,88.
 
 === chimie | Effet tampon
-> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+> Source : cours filmé du prof (cours 12, partie 1 ; Cahier NDC p. 210 à 219).
 ## L'idée
-On ajoute un acide fort ou une base forte à un tampon : il réagit **complètement** avec la partie du tampon qui peut le neutraliser. Le rapport base/acide change un peu, donc le pH change très peu.
-## Réactions
-- Base forte ajoutée : $\ce{OH- + HA -> A- + H2O}$ (l'acide diminue, la base augmente).
-- Acide fort ajouté : $\ce{H3O+ + A- -> HA + H2O}$ (la base diminue, l'acide augmente).
-## Méthode
-1. Tout en **moles** ($n = CV$).
-2. Tableau **I-R-F** (réaction complète) avec l'acide ou la base forte ajoutée.
-3. Henderson-Hasselbalch avec les nouvelles moles.
+On ajoute un acide fort ou une base forte à un tampon : il réagit **complètement** avec la partie du tampon qui peut le neutraliser. Les concentrations changent un peu, donc le pH change très peu.
+## Méthode du prof
+**1) Dilution** si on mélange des volumes : $C_{1}V_{1} = C_{2}V_{2}$ pour chaque espèce, avec le volume total.
+**2) Neutralisation** (tableau I-R-F en M) :
+- acide fort ajouté : il réagit avec la **base** du tampon, ex. HCl + {{HCOO-}} → HCOOH + {{Cl-}} ;
+- base forte ajoutée : elle réagit avec l'**acide** du tampon, ex. NaOH + HCOOH → HCOONa + {{H2O}}.
+**3) Équilibre acido-basique** (I-R-É avec $K_{a}$ ou $K_{b}$, x négligeable si $\frac{C_{i}}{K} \geq 100$) → pH.
 ## Pièges
-- Ne pas faire Henderson-Hasselbalch avant la réaction complète.
-- Si l'ajout dépasse ce que le tampon peut neutraliser, ce n'est plus un tampon : pH calculé avec l'excès d'acide ou de base forte.
-- Mélange à volumes égaux : concentrations divisées par 2. Une simple dilution ne change pas le rapport, donc presque pas le pH.
-- Pour trouver un rapport à partir d'un pH : $\log\frac{n_{b}}{n_{a}} = \text{pH} - \text{p}K_{a}$.
-## Exemple
-1,0 L de tampon avec 0,20 mol de {{CH3COOH}} et 0,30 mol de {{CH3COO-}}, on ajoute 0,050 mol de NaOH : {{CH3COOH}} 0,15 mol, {{CH3COO-}} 0,35 mol ; pH $= 4,74 + \log\frac{0,35}{0,15} = 5,11$ (au lieu de 4,92).
+- Faire la neutralisation **avant** l'équilibre.
+- Dans 1,00 L, les moles ajoutées sont aussi des concentrations (M).
+- Si l'ajout dépasse ce que le tampon peut neutraliser, ce n'est plus un tampon : pH avec l'excès d'acide ou de base forte.
+- Mélange à volumes égaux : concentrations divisées par 2.
+## Exemple (du cours)
+1 L de tampon 0,300 M de HCOOH / 0,400 M de HCOONa ($K_{a} = 1,77\times10^{-4}$, pH = 3,88), on ajoute 0,0100 M de HCl. Neutralisation : HCl + {{HCOO-}} → HCOOH + {{Cl-}} ; F : 0 ; 0,390 ; 0,310. Équilibre : $x = \frac{(1,77\times10^{-4})(0,310)}{0,390} = 1,41\times10^{-4}$ M, pH = 3,85. Dans l'eau pure, le même ajout donnerait pH = 2,00.
 
 === chimie | Préparation d'une solution tampon
-> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+> Source : cours filmé du prof (cours 12, partie 2 ; Cahier NDC p. 220 à 223).
 ## Choisir le couple
-Un tampon est efficace quand le pH voulu est proche de son p$K_{a}$ (à environ ±1). On choisit donc l'acide dont le **p$K_{a}$ est le plus proche du pH voulu**.
+Un tampon est efficace quand le pH voulu est proche de son p$K_{a}$. On choisit l'acide dont le **p$K_{a}$ est le plus proche du pH voulu**.
 Acide polyprotique ({{H2A}}) : deux couples, p$K_{a1}$ ({{H2A}}/{{HA-}}) et p$K_{a2}$ ({{HA-}}/{{A^{2-}}}) ; on prend celui qui est le plus proche du pH voulu.
-## Trouver les quantités
-$$\log\frac{n_{\text{base}}}{n_{\text{acide}}} = \text{pH} - \text{p}K_{a} \;\Rightarrow\; \frac{n_{\text{base}}}{n_{\text{acide}}} = 10^{\,\text{pH} - \text{p}K_{a}}$$
-## Trois façons de préparer
-- Mélanger l'acide faible et son sel.
-- Partir de l'acide faible et ajouter $x$ mol de NaOH : il reste $(n_{0} - x)$ mol d'acide et il se forme $x$ mol de base. On isole $x$ dans Henderson-Hasselbalch.
-- Partir de la base faible (ou du sel) et ajouter du HCl : même idée dans l'autre sens.
+## Méthode du prof : trouver le rapport avec K
+**1)** Écrire la réaction et l'expression de K. **2)** Avec le pH voulu, trouver [{{H3O+}}] (ou [{{OH-}}] avec pOH = 14 − pH). **3)** Isoler le rapport :
+$$\frac{[\ce{A-}]}{[\ce{HA}]} = \frac{K_{a}}{[\ce{H3O+}]} \qquad \frac{[\ce{NH4+}]}{[\ce{NH3}]} = \frac{K_{b}}{[\ce{OH-}]}$$
+## Trouver les volumes à mélanger
+Avec x mL d'une solution et y mL de l'autre : dilution de chacune dans le tampon ($[\ce{NH4+}]_{tampon} = \frac{C\,x}{V_{total}}$…), puis deux équations : **①** le rapport ($\frac{x}{y}$ = rapport si les deux solutions ont la même concentration) ; **②** $x + y = V_{total}$.
+## Autres façons de préparer
+- Partir de l'acide faible et ajouter de la NaOH : neutralisation (I-R-F en M), il reste de l'acide et il se forme sa base.
+- Partir du sel (base) et ajouter du HCl : même idée dans l'autre sens.
 ## Pièges
-- La dilution ne change pas le rapport base/acide : le pH du tampon reste presque le même. Un acide faible seul, lui, change de pH quand on le dilue (refaire I-R-E).
-- Volume final : quand on demande des concentrations finales, calcule les moles pour le volume final.
+- La dilution ne change pas le rapport base/acide : le pH du tampon reste le même. Un acide faible seul, lui, change de pH quand on le dilue (refaire I-R-É).
+## Exemple (du cours)
+100 mL de tampon de pH 9,00 avec {{NH3}} 0,5 M et {{NH4Cl}} 0,5 M ($K_{b} = 1,8\times10^{-5}$) : pOH = 5,00, [{{OH-}}] = 1 × 10^{−5} M, $\frac{[\ce{NH4+}]}{[\ce{NH3}]} = \frac{1,8\times10^{-5}}{1\times10^{-5}} = 1,8$. ① x = 1,8 y ; ② x + y = 100 → y = 35,7 mL de {{NH3}} et x = 64,3 mL de {{NH4Cl}}.
 
 === chimie | Titrage d'un acide fort par une base forte
 > Source : cours filmé du prof (cours 13, Cahier NDC p. 232 à 244).
@@ -9449,7 +9551,7 @@ Le pH au point équivalent doit être à **± 2 unités de pH** de la zone de vi
 Acide fort par base forte : pH$_{éq}$ = 7, donc milieu de la zone entre 5 et 9 : phénolphtaléine (9,0), rouge de crésol, bleu de bromothymol, rouge de chlorophénol et rouge de méthyle conviennent ; pas la thymolphtaléine (10,0) ni le vert de bromocrésol (4,6).
 
 === chimie | Réactions d'oxydoréduction
-> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+> Source : cours filmé du prof (cours 14, partie 2 ; Cahier NDC p. 261 à 278).
 ## L'idée
 Une réaction d'oxydoréduction est un **transfert d'électrons**.
 - **Oxydation** = perte d'électrons (le nombre d'oxydation augmente).
@@ -9469,7 +9571,7 @@ Une réaction d'oxydoréduction est un **transfert d'électrons**.
 $\ce{Zn + Cu^{2+} -> Zn^{2+} + Cu}$ : Zn passe de 0 à +2 (oxydé, réducteur) ; {{Cu^{2+}}} passe de +2 à 0 (réduit, oxydant).
 
 === chimie | Cellules galvaniques : Potentiel standard d'électrode et fém
-> Source : rappels du Cahier NDC déjà dans l'app et tableau 6.2 du manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+> Source : cours filmé du prof (cours 14, partie 2 ; Cahier NDC p. 261 à 278). Potentiels : tableau 6.2 du manuel.
 ## L'idée
 Une cellule galvanique (pile) sépare l'oxydation et la réduction : les électrons passent par un fil, ce qui donne un courant.
 - **Anode** : oxydation (perte d'électrons).
@@ -9486,17 +9588,19 @@ Les $\epsilon^{\circ}$ sont les potentiels standard **de réduction** du tableau
 4. $\epsilon^{\circ}_{\text{cell}}$ = cathode − anode.
 ## Règles utiles
 - Multiplier une demi-réaction ne change **pas** son $\epsilon^{\circ}$.
-- Plus $\epsilon^{\circ}$ est élevé, meilleur oxydant. Règle de la diagonale : une espèce de gauche du tableau réagit avec une espèce de droite placée plus bas.
+- Plus $\epsilon^{\circ}$ est élevé, meilleur oxydant.
 - Électrolyse : à l'anode, c'est l'espèce la plus facile à oxyder qui réagit.
 ## Exemple
 Pile Zn/Cu : cathode {{Cu^{2+}}}/Cu (0,34 V), anode {{Zn^{2+}}}/Zn (−0,76 V) : $\epsilon^{\circ}_{\text{cell}} = 0,34 - (-0,76) = 1,10\u{V}$.
 
 === chimie | Effet de la conc. sur la fém d'une cellule
-> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+> Source : cours filmé du prof (cours 14, partie 2 ; Cahier NDC p. 261 à 278).
 ## L'idée
 Hors des conditions standard (concentrations différentes de 1 mol/L), la f.é.m. change. On la calcule avec l'équation de Nernst.
-## Équation de Nernst (25 °C)
-$$\epsilon = \epsilon^{\circ} - \frac{0,0592}{n}\log Q = \epsilon^{\circ} - \frac{0,0257}{n}\ln Q$$
+## Équation de Nernst
+$$\epsilon = \epsilon^{\circ} - \frac{RT}{nF}\ln Q$$
+R = 8,314 ; T en kelvins ; F = 9,65 × 10^{4} C/mol ; n = nombre de moles d'électrons transférés. À 25 °C (forme utilisée par le prof au tableau) :
+$$\epsilon = \epsilon^{\circ} - \frac{0,0592}{n}\log Q$$
 $n$ = nombre d'électrons transférés dans l'équation équilibrée. $Q = \frac{[\text{produits}]}{[\text{réactifs}]}$ avec les coefficients en exposants.
 ## Q : ce qui entre et ce qui n'entre pas
 - Ions en solution : leur concentration (mol/L).
