@@ -811,8 +811,8 @@ $$x = \frac{-b + \sqrt{b^2 - 4ac}}{2a}$$
 **Henderson-Hasselbalch :** $\text{pH} = \text{p}K_a + \log\frac{[\text{base conj.}]}{[\text{acide}]} = \text{p}K_a + \log\frac{n_{\text{base}}}{n_{\text{acide}}}$
 **Ajout d'acide fort ou de base forte :** réaction complète d'abord (tableau I – R – F en moles), puis Henderson-Hasselbalch.
 **Choix d'un tampon :** p$K_a$ le plus proche du pH voulu.
-**Titrages :** au point d'équivalence, $n(\ce{H+})$ donnés par l'acide = $n(\ce{OH-})$. Quatre zones : départ (acide ou base seul) ; avant l'équivalence (tampon) ; point d'équivalence (fort/fort : pH = 7 ; acide faible : base conjuguée seule, pH &gt; 7 ; base faible : acide conjugué seul, pH &lt; 7) ; après (excès du titrant). À la demi-équivalence : pH = p$K_a$.
-**Indicateur :** sa zone de virage doit contenir le pH du point d'équivalence (partie verticale de la courbe).
+**Titrages (méthode du prof) :** volume équivalent $C_aV_a = C_bV_b$. Pour chaque volume ajouté : 1) Dilution ($C_1V_1 = C_2V_2$, volume total) ; 2) Neutralisation (I – R – F en M) ; 3) Équilibre acido-basique (I – R – É, $\frac{C_i}{K} \geq 100$ → x négligeable). Point équivalent : fort/fort pH = 7 ; acide faible : base conjuguée, $K_b = \frac{K_e}{K_a}$, pH &gt; 7 ; base faible : acide conjugué, pH &lt; 7. Demi-équivalence : pH = p$K_a$.
+**Indicateur :** le pH au point équivalent doit être à ± 2 de la zone de virage (acide fort) ou à ± 1 (acide faible).
         </div>
         <div class="box blue" data-render>
 <div class="box-title">Chapitre 6 — Oxydoréduction</div>
@@ -3929,16 +3929,13 @@ Combien de millilitres d'une solution de {{H2SO4}} 1,28 mol/L sont nécessaires 
 A:
 10,0 mL (le corrigé du manuel donne 10,1 mL ; le calcul donne 10,04 mL)
 H:
-Au point d'équivalence, les moles de {{H+}} données par l'acide égalent les moles de {{OH-}}. {{H2SO4}} est un diacide : 1 mol de {{H2SO4}} neutralise 2 mol de KOH.
+Volume équivalent : au point équivalent, moles d'acide = moles de base ($C_aV_a = C_bV_b$). {{H2SO4}} est un diacide : 1 mol de {{H2SO4}} neutralise 2 mol de KOH, donc $2\,C_aV_a = C_bV_b$.
 S:
-Réaction de neutralisation : $\ce{H2SO4(aq) + 2KOH(aq) -> K2SO4(aq) + 2H2O(l)}$
-1) Moles de KOH :
-$$n(\ce{KOH}) = (0,427\u{mol/L})(0,0602\u{L}) = 2,571\times10^{-2}\u{mol}$$
-2) Rapport 1 : 2 (un {{H2SO4}} pour deux KOH) :
-$$n(\ce{H2SO4}) = \frac{2,571\times10^{-2}\u{mol}}{2} = 1,285\times10^{-2}\u{mol}$$
-3) Volume d'acide :
-$$V = \frac{n}{C} = \frac{1,285\times10^{-2}\u{mol}}{1,28\u{mol/L}} = 1,004\times10^{-2}\u{L} = 10,0\u{mL}$$
-Remarque : le corrigé du manuel (p. 318) donne 10,1 mL ; avec les données de l'énoncé, le calcul donne 10,04 mL, donc 10,0 mL.
+$\ce{H2SO4(aq) + 2KOH(aq) -> K2SO4(aq) + 2H2O(l)}$
+Au point équivalent, il faut 2 mol de KOH pour chaque mole de {{H2SO4}} (diacide) :
+$$2\,C_aV_a = C_bV_b$$
+$$V_a = \frac{C_bV_b}{2\,C_a} = \frac{(0,427\u{M})(60,2\u{mL})}{2\,(1,28\u{M})} = 10,04\u{mL} \approx 10,0\u{mL}$$
+Remarque : le corrigé du manuel (p. 318) donne 10,1 mL ; avec les données de l'énoncé, le calcul donne 10,04 mL.
 
 === ch5-p18 | 5 | Titrage d'un acide fort par une base forte | probleme | Problème 18 (p. 244)
 Q:
@@ -3946,11 +3943,12 @@ Il a fallu 17,4 mL d'une solution de HCl 0,312 mol/L pour neutraliser 25,00 mL d
 A:
 0,217 mol/L
 H:
-HCl et NaOH réagissent mole pour mole : au point d'équivalence, $n(\ce{HCl}) = n(\ce{NaOH})$.
+Au point équivalent : $C_aV_a = C_bV_b$ (HCl et NaOH réagissent mole pour mole).
 S:
-$\ce{HCl(aq) + NaOH(aq) -> NaCl(aq) + H2O(l)}$ : rapport 1 : 1.
-$$n(\ce{HCl}) = (0,312\u{mol/L})(0,0174\u{L}) = 5,43\times10^{-3}\u{mol} = n(\ce{NaOH})$$
-$$C(\ce{NaOH}) = \frac{n}{V} = \frac{5,43\times10^{-3}\u{mol}}{0,02500\u{L}} = 0,217\u{mol/L}$$
+$\ce{HCl(aq) + NaOH(aq) -> NaCl(aq) + H2O(l)}$ : 1 mol d'acide pour 1 mol de base.
+Au point équivalent :
+$$C_aV_a = C_bV_b$$
+$$C_b = \frac{C_aV_a}{V_b} = \frac{(0,312\u{M})(17,4\u{mL})}{25,00\u{mL}} = 0,217\u{M}$$
 
 === ch5-p19 | 5 | Titrage d'un acide fort par une base forte | probleme | Problème 19 (p. 244)
 Q:
@@ -3961,17 +3959,14 @@ c) 25,00 mL d'une solution de {{H3PO4}} à 1,500 mol/L
 A:
 a) 42,78 mL b) 158,5 mL c) 79,23 mL
 H:
-Chaque H acide est neutralisé par un {{OH-}} : HCl en a 1, {{H2SO4}} en a 2, {{H3PO4}} en a 3. Donc $n(\ce{NaOH}) = (\text{nombre de H acides}) \times n(\text{acide})$.
+Au point équivalent : $C_aV_a = C_bV_b$, en multipliant $C_aV_a$ par le nombre de H acides (1 pour HCl, 2 pour {{H2SO4}}, 3 pour {{H3PO4}}).
 S:
-a) $\ce{HCl + NaOH -> NaCl + H2O}$ (rapport 1 : 1)
-$$n(\ce{NaOH}) = n(\ce{HCl}) = (2,430\u{mol/L})(0,02500\u{L}) = 0,06075\u{mol}$$
-$$V = \frac{0,06075\u{mol}}{1,420\u{mol/L}} = 0,04278\u{L} = 42,78\u{mL}$$
-b) $\ce{H2SO4 + 2NaOH -> Na2SO4 + 2H2O}$ (rapport 1 : 2)
-$$n(\ce{NaOH}) = 2 \times (4,500\u{mol/L})(0,02500\u{L}) = 2 \times 0,1125 = 0,2250\u{mol}$$
-$$V = \frac{0,2250\u{mol}}{1,420\u{mol/L}} = 0,1585\u{L} = 158,5\u{mL}$$
-c) $\ce{H3PO4 + 3NaOH -> Na3PO4 + 3H2O}$ (rapport 1 : 3)
-$$n(\ce{NaOH}) = 3 \times (1,500\u{mol/L})(0,02500\u{L}) = 3 \times 0,03750 = 0,1125\u{mol}$$
-$$V = \frac{0,1125\u{mol}}{1,420\u{mol/L}} = 0,07923\u{L} = 79,23\u{mL}$$
+a) $\ce{HCl + NaOH -> NaCl + H2O}$ (1 : 1) :
+$$C_aV_a = C_bV_b \;\Rightarrow\; V_b = \frac{C_aV_a}{C_b} = \frac{(2,430\u{M})(25,00\u{mL})}{1,420\u{M}} = 42,78\u{mL}$$
+b) $\ce{H2SO4 + 2NaOH -> Na2SO4 + 2H2O}$ : 2 mol de NaOH par mole d'acide.
+$$2\,C_aV_a = C_bV_b \;\Rightarrow\; V_b = \frac{2\,(4,500\u{M})(25,00\u{mL})}{1,420\u{M}} = 158,5\u{mL}$$
+c) $\ce{H3PO4 + 3NaOH -> Na3PO4 + 3H2O}$ : 3 mol de NaOH par mole d'acide.
+$$3\,C_aV_a = C_bV_b \;\Rightarrow\; V_b = \frac{3\,(1,500\u{M})(25,00\u{mL})}{1,420\u{M}} = 79,23\u{mL}$$
 
 === ch5-p21 | 5 | Titrage d'un acide fort par une base forte | probleme | Problème 21 (p. 244)
 Q:
@@ -3995,27 +3990,43 @@ d) Calculer le pH de la solution après addition de 28,0 mL de NaOH.
 A:
 a) 2,00 b) 2,45 c) 7,00 d) 10,75 (la liste donne 10,76 : écart d'arrondi)
 H:
-Acide fort + base forte : réaction complète (tableau I-R-F en moles), puis pH avec le réactif en excès divisé par le volume total. Au point d'équivalence, le sel formé est neutre.
+Méthode du cours, pour chaque volume ajouté : 1) Dilution ($C_1V_1 = C_2V_2$, volume total) ; 2) Neutralisation (tableau I-R-F en M) ; 3) ce qui reste fixe le pH (acide fort ou base forte en excès, ou sel neutre au point équivalent).
 S:
-Moles d'acide au départ : $n(\ce{H3O+}) = (0,01\u{mol/L})(0,025\u{L}) = 2,5\times10^{-4}\u{mol}$. Réaction : $\ce{H3O+ + OH- -> 2H2O}$.
-a) Acide fort, dissociation complète : $[\ce{H3O+}] = 0,01$ mol/L.
+Volume équivalent : $C_aV_a = C_bV_b \;\Rightarrow\; V_b = \frac{(0,01\u{M})(25\u{mL})}{0,01\u{M}} = 25\u{mL}$.
+**a) 0 mL de NaOH (pH initial)**
+$\ce{HClO4 + H2O -> H3O+ + ClO4-}$ (acide fort : réaction complète)
+| | {{HClO4}} | {{H3O+}} | {{ClO4-}} |
+| I | 0,01 | ≈ 0 | 0 |
+| R | −0,01 | +0,01 | +0,01 |
+| F | 0 | 0,01 | 0,01 |
 $$\text{pH} = -\log(0,01) = 2,00$$
-b) $n(\ce{OH-}) = (0,01\u{mol/L})(0,0120\u{L}) = 1,2\times10^{-4}\u{mol}$
-| | {{H3O+}} | {{OH-}} |
-| I | 2,5 × 10^{−4} | 1,2 × 10^{−4} |
-| R | −1,2 × 10^{−4} | −1,2 × 10^{−4} |
-| F | 1,3 × 10^{−4} | 0 |
-Volume total : 25,0 + 12,0 = 37,0 mL.
-$$[\ce{H3O+}] = \frac{1,3\times10^{-4}\u{mol}}{0,0370\u{L}} = 3,51\times10^{-3}\u{mol/L} \;\Rightarrow\; \text{pH} = -\log(3,51\times10^{-3}) = 2,45$$
-c) $n(\ce{OH-}) = (0,01)(0,0250) = 2,5\times10^{-4}$ mol $= n(\ce{H3O+})$ : c'est le point d'équivalence. Il ne reste que {{NaClO4}}, un sel neutre ({{Na+}} vient d'une base forte et {{ClO4-}} d'un acide fort) : pH = 7,00.
-d) $n(\ce{OH-}) = (0,01)(0,0280) = 2,8\times10^{-4}\u{mol}$
-| | {{H3O+}} | {{OH-}} |
-| I | 2,5 × 10^{−4} | 2,8 × 10^{−4} |
-| R | −2,5 × 10^{−4} | −2,5 × 10^{−4} |
-| F | 0 | 3,0 × 10^{−5} |
-Volume total : 25,0 + 28,0 = 53,0 mL.
-$$[\ce{OH-}] = \frac{3,0\times10^{-5}\u{mol}}{0,0530\u{L}} = 5,66\times10^{-4}\u{mol/L} \;\Rightarrow\; \text{pOH} = 3,25$$
-$$\text{pH} = 14,00 - 3,25 = 10,75$$
+**b) 12,0 mL de NaOH** ($V_{total} = 25 + 12 = 37\u{mL}$)
+1) Dilution :
+$$[\ce{HClO4}] = \frac{(0,01)(25)}{37} = 0,00676\u{M}$$
+$$[\ce{NaOH}] = \frac{(0,01)(12)}{37} = 0,00324\u{M}$$
+2) Neutralisation : $\ce{HClO4 + NaOH -> NaClO4 + H2O}$
+| | {{HClO4}} | NaOH | {{NaClO4}} |
+| I | 0,00676 | 0,00324 | 0 |
+| R | −0,00324 | −0,00324 | +0,00324 |
+| F | 0,00351 | 0 | 0,00324 |
+3) Il reste l'acide fort, qui réagit au complet avec l'eau : $[\ce{H3O+}] = 0,00351\u{M}$ ({{NaClO4}} est un sel neutre).
+$$\text{pH} = -\log(0,00351) = 2,45$$
+**c) 25,0 mL de NaOH** ($V_{total} = 50\u{mL}$) : point équivalent.
+1) Dilution : $[\ce{HClO4}] = [\ce{NaOH}] = \frac{(0,01)(25)}{50} = 0,005\u{M}$
+2) Neutralisation : tout réagit (F : 0 ; 0 ; 0,005 M de {{NaClO4}}).
+3) $\ce{NaClO4 -> Na+ + ClO4-}$ : {{Na+}} vient d'une base forte et {{ClO4-}} d'un acide fort, aucun ne réagit avec l'eau. pH = 7,00.
+**d) 28,0 mL de NaOH** ($V_{total} = 25 + 28 = 53\u{mL}$)
+1) Dilution :
+$$[\ce{HClO4}] = \frac{(0,01)(25)}{53} = 0,004717\u{M}$$
+$$[\ce{NaOH}] = \frac{(0,01)(28)}{53} = 0,005283\u{M}$$
+2) Neutralisation :
+| | {{HClO4}} | NaOH | {{NaClO4}} |
+| I | 0,004717 | 0,005283 | 0 |
+| R | −0,004717 | −0,004717 | +0,004717 |
+| F | 0 | 0,000566 | 0,004717 |
+3) Il reste la base forte : $\ce{NaOH -> Na+ + OH-}$, donc $[\ce{OH-}] = 5,66\times10^{-4}\u{M}$.
+$$\text{pOH} = -\log(5,66\times10^{-4}) = 3,25$$
+$$\text{pH} = 14 - 3,25 = 10,75$$
 
 === ch5-ex5.6 | 5 | Titrage d'un ac. faible par une base forte | interne | Exercice 5.6 (p. 214)
 Q:
@@ -4025,34 +4036,68 @@ b) Après l'addition de 80 mL de base
 c) Au point d'équivalence
 d) Après l'addition de 105 mL de base
 A:
-a) 2,19 (2,17 avec l'approximation) b) 3,95 c) 8,02 d) 11,39
+a) 2,17 (le manuel donne 2,19 en résolvant sans approximation) b) 3,95 c) 8,02 d) 11,39
 H:
-Quatre zones : acide faible seul (I-R-E) ; zone tampon (I-R-F en moles, puis Henderson-Hasselbalch) ; point d'équivalence (base conjuguée seule, $K_b = \frac{K_e}{K_a}$) ; après l'équivalence (excès de {{OH-}}).
+Méthode du cours : 1) Dilution ($C_1V_1 = C_2V_2$, volume total) ; 2) Neutralisation (tableau I-R-F en M) ; 3) Équilibre acido-basique (tableau I-R-É, $K_a$ ou $K_b$, test $\frac{C_i}{K} \geq 100$).
 S:
-$K_a(\ce{HNO2}) = 4,5\times10^{-4}$ (tableau 4.2) et $n(\ce{HNO2}) = (0,10\u{mol/L})(0,100\u{L}) = 0,010\u{mol}$. Point d'équivalence : 100 mL de NaOH.
-a) Acide faible seul :
-| | [{{HNO2}}] | [{{H3O+}}] | [{{NO2-}}] |
-| I | 0,10 | 0 | 0 |
+$K_a(\ce{HNO2}) = 4,5\times10^{-4}$ (tableau 4.2).
+Volume équivalent : $C_aV_a = C_bV_b \;\Rightarrow\; V_b = \frac{(0,10\u{M})(100\u{mL})}{0,10\u{M}} = 100\u{mL}$.
+**a) 0 mL de base (pH initial)** : seulement l'équilibre acido-basique.
+$\ce{HNO2 + H2O <=> NO2- + H3O+}$
+| | {{HNO2}} | {{NO2-}} | {{H3O+}} |
+| I | 0,10 | 0 | ≈ 0 |
 | R | −x | +x | +x |
-| E | 0,10 − x | x | x |
-Test : $\frac{C_i}{K_a} = \frac{0,10}{4,5\times10^{-4}} = 222 \geq 100$ : l'approximation est permise.
-$$x = \sqrt{(4,5\times10^{-4})(0,10)} = 6,7\times10^{-3}\u{mol/L} \;\Rightarrow\; \text{pH} = 2,17$$
-Le manuel ne fait pas l'approximation et résout l'équation du 2e degré $x^{2} + 4,5\times10^{-4}x - 4,5\times10^{-5} = 0$ :
-$$x = \frac{-4,5\times10^{-4} + \sqrt{(4,5\times10^{-4})^{2} + 4(4,5\times10^{-5})}}{2} = 6,49\times10^{-3}\u{mol/L} \;\Rightarrow\; \text{pH} = 2,19$$
-b) 80 mL de base : $n(\ce{OH-}) = (0,10)(0,080) = 0,0080$ mol. $\ce{HNO2 + OH- -> NO2- + H2O}$
-| | {{HNO2}} | {{OH-}} | {{NO2-}} |
-| I | 0,010 | 0,0080 | 0 |
-| R | −0,0080 | −0,0080 | +0,0080 |
-| F | 0,0020 | 0 | 0,0080 |
-Il reste un acide faible et sa base conjuguée : c'est un tampon. $\text{p}K_a = -\log(4,5\times10^{-4}) = 3,35$.
-$$\text{pH} = 3,35 + \log\frac{0,0080}{0,0020} = 3,35 + 0,60 = 3,95$$
-c) Point d'équivalence (100 mL de base) : tout le {{HNO2}} devient {{NO2-}}, dans 200 mL.
-$$[\ce{NO2-}] = \frac{0,010\u{mol}}{0,200\u{L}} = 0,050\u{mol/L} \qquad K_b = \frac{K_e}{K_a} = \frac{1,0\times10^{-14}}{4,5\times10^{-4}} = 2,2\times10^{-11}$$
-$\ce{NO2- + H2O <=> HNO2 + OH-}$ : I-R-E avec $x = [\ce{OH-}]$, et $\frac{C_i}{K_b}$ très grand, donc approximation permise.
-$$x = \sqrt{(2,2\times10^{-11})(0,050)} = 1,05\times10^{-6}\u{mol/L} \;\Rightarrow\; \text{pOH} = 5,98 \;\Rightarrow\; \text{pH} = 8,02$$
-Le pH est supérieur à 7 parce que la base conjuguée d'un acide faible réagit avec l'eau.
-d) 105 mL : $n(\ce{OH-}) = (0,10)(0,105) = 0,0105$ mol ; excès de $0,0105 - 0,010 = 5\times10^{-4}$ mol dans 205 mL.
-$$[\ce{OH-}] = \frac{5\times10^{-4}\u{mol}}{0,205\u{L}} = 2,44\times10^{-3}\u{mol/L} \;\Rightarrow\; \text{pOH} = 2,61 \;\Rightarrow\; \text{pH} = 11,39$$
+| É | 0,10 − x | x | x |
+$$K_a = \frac{[\ce{NO2-}][\ce{H3O+}]}{[\ce{HNO2}]} \;\Rightarrow\; 4,5\times10^{-4} = \frac{x^{2}}{0,10 - x}$$
+$\frac{C_i}{K} = \frac{0,10}{4,5\times10^{-4}} = 222 \geq 100$, donc x négligeable devant 0,10 :
+$$x = \sqrt{(4,5\times10^{-4})(0,10)} = 6,71\times10^{-3}\u{M} = [\ce{H3O+}]$$
+$$\text{pH} = -\log(6,71\times10^{-3}) = 2,17$$
+Le manuel ne fait pas l'approximation (équation du 2e degré) et obtient 2,19.
+**b) 80 mL de base** ($V_{total} = 100 + 80 = 180\u{mL}$)
+1) Dilution :
+$$[\ce{HNO2}] = \frac{(0,10)(100)}{180} = 0,0556\u{M}$$
+$$[\ce{NaOH}] = \frac{(0,10)(80)}{180} = 0,0444\u{M}$$
+2) Neutralisation : $\ce{HNO2 + NaOH -> NaNO2 + H2O}$
+| | {{HNO2}} | NaOH | {{NaNO2}} |
+| I | 0,0556 | 0,0444 | 0 |
+| R | −0,0444 | −0,0444 | +0,0444 |
+| F | 0,0111 | 0 | 0,0444 |
+3) Équilibre acido-basique ({{NaNO2}} donne {{NO2-}}) :
+| | {{HNO2}} | {{NO2-}} | {{H3O+}} |
+| I | 0,0111 | 0,0444 | ≈ 0 |
+| R | −x | +x | +x |
+| É | 0,0111 − x | 0,0444 + x | x |
+$$4,5\times10^{-4} = \frac{(0,0444 + x)\,x}{0,0111 - x}$$
+$\frac{C_i}{K} = \frac{0,0111}{4,5\times10^{-4}} = 25 < 100$ : x n'est pas négligeable, on résout l'équation du 2e degré :
+$$x^{2} + 0,04489\,x - 5,00\times10^{-6} = 0 \;\Rightarrow\; x = \frac{-0,04489 + \sqrt{0,04489^{2} + 4(5,00\times10^{-6})}}{2} = 1,11\times10^{-4}\u{M}$$
+$$\text{pH} = -\log(1,11\times10^{-4}) = 3,95$$
+**c) Point équivalent : 100 mL de base** ($V_{total} = 200\u{mL}$)
+1) Dilution : $[\ce{HNO2}] = [\ce{NaOH}] = \frac{(0,10)(100)}{200} = 0,0500\u{M}$
+2) Neutralisation : tout réagit ; F : 0 ; 0 ; 0,0500 M de {{NaNO2}}.
+3) $\ce{NaNO2 -> Na+ + NO2-}$, puis {{NO2-}}, base faible, réagit avec l'eau :
+$\ce{NO2- + H2O <=> HNO2 + OH-}$
+| | {{NO2-}} | {{HNO2}} | {{OH-}} |
+| I | 0,0500 | 0 | ≈ 0 |
+| R | −x | +x | +x |
+| É | 0,0500 − x | x | x |
+$$K_b = \frac{K_e}{K_a} = \frac{1,0\times10^{-14}}{4,5\times10^{-4}} = 2,22\times10^{-11} = \frac{x^{2}}{0,0500 - x}$$
+$\frac{C_i}{K} = \frac{0,0500}{2,22\times10^{-11}} \geq 100$, donc x négligeable :
+$$x = \sqrt{(2,22\times10^{-11})(0,0500)} = 1,05\times10^{-6}\u{M} = [\ce{OH-}]$$
+$$\text{pOH} = -\log(1,05\times10^{-6}) = 5,98$$
+$$\text{pH} = 14 - 5,98 = 8,02$$
+Le pH est plus grand que 7 : au point équivalent, il reste la base conjuguée de l'acide faible.
+**d) 105 mL de base** ($V_{total} = 205\u{mL}$)
+1) Dilution :
+$$[\ce{HNO2}] = \frac{(0,10)(100)}{205} = 0,04878\u{M}$$
+$$[\ce{NaOH}] = \frac{(0,10)(105)}{205} = 0,05122\u{M}$$
+2) Neutralisation :
+| | {{HNO2}} | NaOH | {{NaNO2}} |
+| I | 0,04878 | 0,05122 | 0 |
+| R | −0,04878 | −0,04878 | +0,04878 |
+| F | 0 | 0,00244 | 0,04878 |
+3) Il reste la base forte : $\ce{NaOH -> Na+ + OH-}$, donc $[\ce{OH-}] = 0,00244\u{M}$ (le peu de {{OH-}} donné par {{NO2-}} est négligeable).
+$$\text{pOH} = -\log(0,00244) = 2,61$$
+$$\text{pH} = 14 - 2,61 = 11,39$$
 
 === ch5-p22 | 5 | Titrage d'un ac. faible par une base forte | probleme | Problème 22 (p. 244)
 Q:
@@ -4062,38 +4107,57 @@ b) Après avoir ajouté 10,0 mL de la base pendant le titrage, le pH était 5,87
 A:
 a) 110 g/mol b) $K_a$ = 1,6 × 10^{−6}
 H:
-a) Au point d'équivalence, $n(\ce{HA}) = n(\ce{NaOH})$, puis $M = \frac{m}{n}$. b) Avant l'équivalence, on a un tampon : I-R-F en moles, puis Henderson-Hasselbalch pour trouver p$K_a$.
+a) Au point équivalent, moles d'acide = moles de base ($n = C_bV_b$), puis $M = \frac{m}{n}$. b) 1) Dilution ; 2) Neutralisation (I-R-F en M) ; 3) Équilibre acido-basique : le pH donne $x = [\ce{H3O+}]$, on isole $K_a$.
 S:
-a) $$n(\ce{NaOH}) = (0,0633\u{mol/L})(0,0184\u{L}) = 1,165\times10^{-3}\u{mol} = n(\ce{HA})$$
-$$M = \frac{0,1276\u{g}}{1,165\times10^{-3}\u{mol}} = 110\u{g/mol}$$
-b) $n(\ce{OH-}) = (0,0633)(0,0100) = 6,33\times10^{-4}$ mol. $\ce{HA + OH- -> A- + H2O}$
-| | HA | {{OH-}} | {{A-}} |
-| I | 1,165 × 10^{−3} | 6,33 × 10^{−4} | 0 |
-| R | −6,33 × 10^{−4} | −6,33 × 10^{−4} | +6,33 × 10^{−4} |
-| F | 5,32 × 10^{−4} | 0 | 6,33 × 10^{−4} |
-Mélange tampon (même volume pour HA et {{A-}}) :
-$$5,87 = \text{p}K_a + \log\frac{6,33\times10^{-4}}{5,32\times10^{-4}} = \text{p}K_a + 0,076$$
-$$\text{p}K_a = 5,87 - 0,076 = 5,79 \;\Rightarrow\; K_a = 10^{-5,79} = 1,6\times10^{-6}$$
+**a)** Au point équivalent, moles de HA = moles de NaOH :
+$$n(\ce{HA}) = C_bV_b = (0,0633\u{M})(0,0184\u{L}) = 1,165\times10^{-3}\u{mol}$$
+$$M = \frac{m}{n} = \frac{0,1276\u{g}}{1,165\times10^{-3}\u{mol}} = 110\u{g/mol}$$
+**b) 10,0 mL de base** ($V_{total} = 25,0 + 10,0 = 35,0\u{mL}$)
+1) Dilution :
+$$[\ce{HA}] = \frac{1,165\times10^{-3}\u{mol}}{0,0350\u{L}} = 0,03328\u{M}$$
+$$[\ce{NaOH}] = \frac{(0,0633)(10,0)}{35,0} = 0,01809\u{M}$$
+2) Neutralisation : $\ce{HA + NaOH -> NaA + H2O}$
+| | HA | NaOH | NaA |
+| I | 0,03328 | 0,01809 | 0 |
+| R | −0,01809 | −0,01809 | +0,01809 |
+| F | 0,01519 | 0 | 0,01809 |
+3) Équilibre acido-basique : $\ce{HA + H2O <=> A- + H3O+}$
+| | HA | {{A-}} | {{H3O+}} |
+| I | 0,01519 | 0,01809 | ≈ 0 |
+| R | −x | +x | +x |
+| É | 0,01519 − x | 0,01809 + x | x |
+Ici, x est connu : $x = [\ce{H3O+}] = 10^{-5,87} = 1,35\times10^{-6}\u{M}$, négligeable devant 0,01519 et 0,01809.
+$$K_a = \frac{[\ce{A-}][\ce{H3O+}]}{[\ce{HA}]} = \frac{(0,01809)(1,35\times10^{-6})}{0,01519} = 1,6\times10^{-6}$$
 
 === ch5-p23 | 5 | Titrage d'un ac. faible par une base forte | probleme | Problème 23 (p. 244)
 Q:
 On prépare une solution en mélangeant 500 mL de NaOH 0,167 mol/L avec 500 mL de {{CH3COOH}} 0,100 mol/L à 25 °C. Calculez les concentrations à l'équilibre de {{H3O+}}, {{CH3COOH}}, {{CH3COO-}}, {{OH-}} et {{Na+}}.
 A:
-[{{H3O+}}] = 3,0 × 10^{−13} mol/L ; [{{CH3COOH}}] = 8,4 × 10^{−10} mol/L ; [{{CH3COO-}}] = 0,0500 mol/L ; [{{OH-}}] = 0,0335 mol/L ; [{{Na+}}] = 0,0835 mol/L
+[{{H3O+}}] = 3,0 × 10^{−13} mol/L ; [{{CH3COOH}}] = 8,3 × 10^{−10} mol/L ; [{{CH3COO-}}] = 0,0500 mol/L ; [{{OH-}}] = 0,0335 mol/L ; [{{Na+}}] = 0,0835 mol/L
 H:
-Réaction complète d'abord (I-R-F en moles) : la base forte est en excès. Volume total 1,000 L. Puis $[\ce{H3O+}] = \frac{K_e}{[\ce{OH-}]}$ et, pour {{CH3COOH}}, l'équilibre de la base {{CH3COO-}} ($K_b$).
+1) Dilution (volume total 1 000 mL) ; 2) Neutralisation (I-R-F en M) : la base forte est en excès ; 3) Équilibre acido-basique de {{CH3COO-}} avec l'eau, en partant du {{OH-}} déjà présent.
 S:
-Moles : $n(\ce{OH-}) = (0,167)(0,500) = 0,0835$ mol ; $n(\ce{CH3COOH}) = (0,100)(0,500) = 0,0500$ mol. $\ce{CH3COOH + OH- -> CH3COO- + H2O}$
-| | {{CH3COOH}} | {{OH-}} | {{CH3COO-}} |
+$V_{total} = 500 + 500 = 1\,000\u{mL}$
+1) Dilution :
+$$[\ce{CH3COOH}] = \frac{(0,100)(500)}{1\,000} = 0,0500\u{M}$$
+$$[\ce{NaOH}] = \frac{(0,167)(500)}{1\,000} = 0,0835\u{M}$$
+2) Neutralisation : $\ce{CH3COOH + NaOH -> CH3COONa + H2O}$
+| | {{CH3COOH}} | NaOH | {{CH3COONa}} |
 | I | 0,0500 | 0,0835 | 0 |
 | R | −0,0500 | −0,0500 | +0,0500 |
 | F | 0 | 0,0335 | 0,0500 |
-Volume total : 500 + 500 = 1 000 mL = 1,000 L.
-- $[\ce{OH-}] = 0,0335$ mol/L et $[\ce{CH3COO-}] = 0,0500$ mol/L
-- $[\ce{Na+}] = \frac{0,0835\u{mol}}{1,000\u{L}} = 0,0835$ mol/L ({{Na+}} est spectateur)
-$$[\ce{H3O+}] = \frac{K_e}{[\ce{OH-}]} = \frac{1,0\times10^{-14}}{0,0335} = 3,0\times10^{-13}\u{mol/L}$$
-Il reste un tout petit peu de {{CH3COOH}}, formé par la base {{CH3COO-}} : $\ce{CH3COO- + H2O <=> CH3COOH + OH-}$, avec $K_b = \frac{1,0\times10^{-14}}{1,8\times10^{-5}} = 5,6\times10^{-10}$. Le grand excès de {{OH-}} pousse cet équilibre vers la gauche :
-$$[\ce{CH3COOH}] = \frac{K_b[\ce{CH3COO-}]}{[\ce{OH-}]} = \frac{(5,6\times10^{-10})(0,0500)}{0,0335} = 8,4\times10^{-10}\u{mol/L}$$
+Dissociations complètes : $\ce{CH3COONa -> Na+ + CH3COO-}$ et $\ce{NaOH -> Na+ + OH-}$, donc $[\ce{Na+}] = 0,0500 + 0,0335 = 0,0835\u{M}$ ({{Na+}} ne réagit pas).
+3) Équilibre acido-basique : $\ce{CH3COO- + H2O <=> CH3COOH + OH-}$
+| | {{CH3COO-}} | {{CH3COOH}} | {{OH-}} |
+| I | 0,0500 | 0 | 0,0335 |
+| R | −x | +x | +x |
+| É | 0,0500 − x | x | 0,0335 + x |
+$$K_b = \frac{K_e}{K_a} = \frac{1,0\times10^{-14}}{1,8\times10^{-5}} = 5,56\times10^{-10} = \frac{x\,(0,0335 + x)}{0,0500 - x}$$
+$\frac{C_i}{K} = \frac{0,0500}{5,56\times10^{-10}} \geq 100$, donc x négligeable devant 0,0500 et 0,0335 :
+$$x = \frac{(5,56\times10^{-10})(0,0500)}{0,0335} = 8,3\times10^{-10}\u{M} = [\ce{CH3COOH}]$$
+Donc $[\ce{CH3COO-}] = 0,0500\u{M}$ et $[\ce{OH-}] = 0,0335\u{M}$.
+$$[\ce{H3O+}] = \frac{K_e}{[\ce{OH-}]} = \frac{1,0\times10^{-14}}{0,0335} = 3,0\times10^{-13}\u{M}$$
+(Le manuel arrondit $K_b$ à 5,6 × 10^{−10} et obtient 8,4 × 10^{−10} M pour {{CH3COOH}}.)
 
 === ch5-p24 | 5 | Titrage d'un ac. faible par une base forte | probleme | Problème 24 (p. 244)
 Q:
@@ -4101,17 +4165,28 @@ Calculez le pH au point d'équivalence dans le cas du titrage suivant : HCOOH 0,
 A:
 pH = 8,23
 H:
-Au point d'équivalence, il ne reste que la base conjuguée {{HCOO-}}. Les deux solutions ont la même concentration : il faut un volume de base égal au volume d'acide, donc le volume double.
+Volume équivalent ($C_aV_a = C_bV_b$) : même concentration, donc $V_b = V_a$ et le volume double. Puis 1) Dilution ; 2) Neutralisation ; 3) Équilibre acido-basique de {{HCOO-}} avec $K_b = \frac{K_e}{K_a}$.
 S:
-Prenons 1,0 L d'acide : 0,10 mol de HCOOH, neutralisé par 1,0 L de NaOH (0,10 mol). Il se forme 0,10 mol de {{HCOO-}} dans 2,0 L :
-$$[\ce{HCOO-}] = \frac{0,10\u{mol}}{2,0\u{L}} = 0,050\u{mol/L} \qquad K_b = \frac{K_e}{K_a} = \frac{1,0\times10^{-14}}{1,7\times10^{-4}} = 5,9\times10^{-11}$$
-$\ce{HCOO- + H2O <=> HCOOH + OH-}$
-| | [{{HCOO-}}] | [HCOOH] | [{{OH-}}] |
-| I | 0,050 | 0 | 0 |
+$K_a(\ce{HCOOH}) = 1,7\times10^{-4}$ (tableau 4.2).
+Volume équivalent : $C_aV_a = C_bV_b$ avec $C_a = C_b$, donc $V_b = V_a$ et $V_{total} = 2V_a$.
+1) Dilution :
+$$[\ce{HCOOH}] = \frac{(0,10)V_a}{2V_a} = 0,050\u{M}$$
+$$[\ce{NaOH}] = \frac{(0,10)V_a}{2V_a} = 0,050\u{M}$$
+2) Neutralisation : $\ce{HCOOH + NaOH -> HCOONa + H2O}$
+| | HCOOH | NaOH | HCOONa |
+| I | 0,050 | 0,050 | 0 |
+| R | −0,050 | −0,050 | +0,050 |
+| F | 0 | 0 | 0,050 |
+3) $\ce{HCOONa -> Na+ + HCOO-}$, puis : $\ce{HCOO- + H2O <=> HCOOH + OH-}$
+| | {{HCOO-}} | HCOOH | {{OH-}} |
+| I | 0,050 | 0 | ≈ 0 |
 | R | −x | +x | +x |
-| E | 0,050 − x | x | x |
-Test : $\frac{C_i}{K_b} = \frac{0,050}{5,9\times10^{-11}} \geq 100$, approximation permise.
-$$x = \sqrt{(5,9\times10^{-11})(0,050)} = 1,7\times10^{-6}\u{mol/L} \;\Rightarrow\; \text{pOH} = 5,77 \;\Rightarrow\; \text{pH} = 14,00 - 5,77 = 8,23$$
+| É | 0,050 − x | x | x |
+$$K_b = \frac{K_e}{K_a} = \frac{1,0\times10^{-14}}{1,7\times10^{-4}} = 5,88\times10^{-11} = \frac{x^{2}}{0,050 - x}$$
+$\frac{C_i}{K} = \frac{0,050}{5,88\times10^{-11}} \geq 100$, donc x négligeable :
+$$x = \sqrt{(5,88\times10^{-11})(0,050)} = 1,71\times10^{-6}\u{M} = [\ce{OH-}]$$
+$$\text{pOH} = -\log(1,71\times10^{-6}) = 5,77$$
+$$\text{pH} = 14 - 5,77 = 8,23$$
 
 === ch5-p25 | 5 | Titrage d'un ac. faible par une base forte | probleme | Problème 25 (p. 244)
 Q:
@@ -4120,27 +4195,72 @@ a) 0,0 mL      b) 5,00 mL
 c) 10,0 mL      d) 12,5 mL
 e) 15,0 mL
 A:
-a) 2,87 b) 4,57 c) 5,35 (le manuel donne 5,34) d) 8,79 e) 12,10
+a) 2,87 b) 4,57 c) 5,35 (le manuel donne 5,34) d) 8,78 (le manuel donne 8,79) e) 12,10
 H:
-Point d'équivalence à $V = \frac{n(\text{acide})}{C(\text{KOH})}$. Avant : tampon (I-R-F, puis Henderson-Hasselbalch). À l'équivalence : base conjuguée seule. Après : excès de {{OH-}}.
+Volume équivalent : $C_aV_a = C_bV_b$. Pour chaque volume : 1) Dilution ; 2) Neutralisation (I-R-F en M) ; 3) Équilibre acido-basique (I-R-É, test $\frac{C_i}{K} \geq 100$).
 S:
-$n(\ce{CH3COOH}) = (0,100)(0,02500) = 2,50\times10^{-3}$ mol ; point d'équivalence : $V = \frac{2,50\times10^{-3}}{0,200} = 0,0125$ L = 12,5 mL. $K_a = 1,8\times10^{-5}$, p$K_a$ = −log(1,8 × 10^{−5}) = 4,745.
-a) Acide faible seul : $\frac{C_i}{K_a} = \frac{0,100}{1,8\times10^{-5}} = 5\,556 \geq 100$.
-$$x = [\ce{H3O+}] = \sqrt{(1,8\times10^{-5})(0,100)} = 1,34\times10^{-3}\u{mol/L} \;\Rightarrow\; \text{pH} = 2,87$$
-b) 5,00 mL : $n(\ce{OH-}) = (0,200)(0,00500) = 1,00\times10^{-3}$ mol.
-| | {{CH3COOH}} | {{OH-}} | {{CH3COO-}} |
-| I | 2,50 × 10^{−3} | 1,00 × 10^{−3} | 0 |
-| R | −1,00 × 10^{−3} | −1,00 × 10^{−3} | +1,00 × 10^{−3} |
-| F | 1,50 × 10^{−3} | 0 | 1,00 × 10^{−3} |
-$$\text{pH} = 4,745 + \log\frac{1,00\times10^{-3}}{1,50\times10^{-3}} = 4,745 - 0,176 = 4,57$$
-c) 10,0 mL : $n(\ce{OH-}) = 2,00\times10^{-3}$ mol, donc il reste $0,50\times10^{-3}$ mol de {{CH3COOH}} et il se forme $2,00\times10^{-3}$ mol de {{CH3COO-}}.
-$$\text{pH} = 4,745 + \log\frac{2,00\times10^{-3}}{0,50\times10^{-3}} = 4,745 + 0,602 = 5,35$$
+$K_a(\ce{CH3COOH}) = 1,8\times10^{-5}$. Volume équivalent :
+$$C_aV_a = C_bV_b \;\Rightarrow\; V_b = \frac{(0,100\u{M})(25,00\u{mL})}{0,200\u{M}} = 12,5\u{mL}$$
+**a) 0,0 mL (pH initial)** : $\ce{CH3COOH + H2O <=> CH3COO- + H3O+}$
+| | {{CH3COOH}} | {{CH3COO-}} | {{H3O+}} |
+| I | 0,100 | 0 | ≈ 0 |
+| R | −x | +x | +x |
+| É | 0,100 − x | x | x |
+$$1,8\times10^{-5} = \frac{x^{2}}{0,100 - x}$$
+$\frac{C_i}{K} = \frac{0,100}{1,8\times10^{-5}} = 5\,556 \geq 100$, donc x négligeable :
+$$x = \sqrt{(1,8\times10^{-5})(0,100)} = 1,34\times10^{-3}\u{M} = [\ce{H3O+}]$$
+$$\text{pH} = 2,87$$
+**b) 5,00 mL** ($V_{total} = 30,00\u{mL}$)
+1) Dilution :
+$$[\ce{CH3COOH}] = \frac{(0,100)(25,00)}{30,00} = 0,0833\u{M}$$
+$$[\ce{KOH}] = \frac{(0,200)(5,00)}{30,00} = 0,0333\u{M}$$
+2) Neutralisation : $\ce{CH3COOH + KOH -> CH3COOK + H2O}$
+| | {{CH3COOH}} | KOH | {{CH3COOK}} |
+| I | 0,0833 | 0,0333 | 0 |
+| R | −0,0333 | −0,0333 | +0,0333 |
+| F | 0,0500 | 0 | 0,0333 |
+3) Équilibre acido-basique :
+| | {{CH3COOH}} | {{CH3COO-}} | {{H3O+}} |
+| I | 0,0500 | 0,0333 | ≈ 0 |
+| R | −x | +x | +x |
+| É | 0,0500 − x | 0,0333 + x | x |
+$$1,8\times10^{-5} = \frac{(0,0333 + x)\,x}{0,0500 - x}$$
+$\frac{C_i}{K} = \frac{0,0500}{1,8\times10^{-5}} = 2\,778 \geq 100$, donc x négligeable :
+$$x = \frac{(1,8\times10^{-5})(0,0500)}{0,0333} = 2,70\times10^{-5}\u{M} = [\ce{H3O+}]$$
+$$\text{pH} = -\log(2,70\times10^{-5}) = 4,57$$
+**c) 10,0 mL** ($V_{total} = 35,0\u{mL}$)
+1) Dilution :
+$$[\ce{CH3COOH}] = \frac{(0,100)(25,00)}{35,0} = 0,0714\u{M}$$
+$$[\ce{KOH}] = \frac{(0,200)(10,0)}{35,0} = 0,0571\u{M}$$
+2) Neutralisation : F : 0,0143 M de {{CH3COOH}} ; 0 ; 0,0571 M de {{CH3COOK}}.
+3) Équilibre acido-basique (I : 0,0143 ; 0,0571 ; ≈ 0) : $\frac{C_i}{K} = \frac{0,0143}{1,8\times10^{-5}} = 794 \geq 100$, donc x négligeable :
+$$1,8\times10^{-5} = \frac{(0,0571)\,x}{0,0143} \;\Rightarrow\; x = 4,50\times10^{-6}\u{M}$$
+$$\text{pH} = -\log(4,50\times10^{-6}) = 5,35$$
 (Le manuel arrondit p$K_a$ à 4,74 et obtient 5,34.)
-d) 12,5 mL : point d'équivalence. $2,50\times10^{-3}$ mol de {{CH3COO-}} dans 25,00 + 12,5 = 37,5 mL.
-$$[\ce{CH3COO-}] = \frac{2,50\times10^{-3}}{0,0375} = 0,0667\u{mol/L} \qquad K_b = \frac{1,0\times10^{-14}}{1,8\times10^{-5}} = 5,6\times10^{-10}$$
-$$x = [\ce{OH-}] = \sqrt{(5,6\times10^{-10})(0,0667)} = 6,1\times10^{-6}\u{mol/L} \;\Rightarrow\; \text{pOH} = 5,21 \;\Rightarrow\; \text{pH} = 8,79$$
-e) 15,0 mL : $n(\ce{OH-}) = 3,00\times10^{-3}$ mol ; excès de $3,00\times10^{-3} - 2,50\times10^{-3} = 5,0\times10^{-4}$ mol dans 40,0 mL.
-$$[\ce{OH-}] = \frac{5,0\times10^{-4}}{0,0400} = 0,0125\u{mol/L} \;\Rightarrow\; \text{pOH} = 1,90 \;\Rightarrow\; \text{pH} = 12,10$$
+**d) 12,5 mL : point équivalent** ($V_{total} = 37,5\u{mL}$)
+1) Dilution :
+$$[\ce{CH3COOH}] = \frac{(0,100)(25,00)}{37,5} = 0,0667\u{M}$$
+$$[\ce{KOH}] = \frac{(0,200)(12,5)}{37,5} = 0,0667\u{M}$$
+2) Neutralisation : tout réagit ; F : 0 ; 0 ; 0,0667 M de {{CH3COOK}}.
+3) $\ce{CH3COOK -> K+ + CH3COO-}$, puis $\ce{CH3COO- + H2O <=> CH3COOH + OH-}$
+| | {{CH3COO-}} | {{CH3COOH}} | {{OH-}} |
+| I | 0,0667 | 0 | ≈ 0 |
+| R | −x | +x | +x |
+| É | 0,0667 − x | x | x |
+$$K_b = \frac{K_e}{K_a} = \frac{1,0\times10^{-14}}{1,8\times10^{-5}} = 5,56\times10^{-10} = \frac{x^{2}}{0,0667 - x}$$
+$\frac{C_i}{K} \geq 100$, donc x négligeable :
+$$x = \sqrt{(5,56\times10^{-10})(0,0667)} = 6,09\times10^{-6}\u{M} = [\ce{OH-}]$$
+$$\text{pOH} = 5,22$$
+$$\text{pH} = 14 - 5,22 = 8,78$$
+(Le manuel arrondit $K_b$ à 5,6 × 10^{−10} et obtient 8,79.)
+**e) 15,0 mL** ($V_{total} = 40,0\u{mL}$)
+1) Dilution :
+$$[\ce{CH3COOH}] = \frac{(0,100)(25,00)}{40,0} = 0,0625\u{M}$$
+$$[\ce{KOH}] = \frac{(0,200)(15,0)}{40,0} = 0,0750\u{M}$$
+2) Neutralisation : F : 0 ; 0,0125 M de KOH ; 0,0625 M de {{CH3COOK}}.
+3) Il reste la base forte : $\ce{KOH -> K+ + OH-}$, donc $[\ce{OH-}] = 0,0125\u{M}$.
+$$\text{pOH} = -\log(0,0125) = 1,90$$
+$$\text{pH} = 14 - 1,90 = 12,10$$
 
 === ch5-p26 | 5 | Titrage d'un ac. faible par une base forte | probleme | Problème 26 (p. 244)
 Q:
@@ -4149,15 +4269,15 @@ La courbe suivante a été obtenue lors du titrage de 20,00 mL d'un acide HA de 
 A:
 [HA] = 0,13 mol/L (0,125) ; $K_a \approx 1\times10^{-5}$
 H:
-Le point d'équivalence est au milieu du saut vertical : il donne $n(\ce{HA}) = n(\ce{NaOH})$. À la demi-équivalence, $n(\ce{HA}) = n(\ce{A-})$, donc pH = p$K_a$.
+Le volume équivalent se lit au milieu du saut vertical : $C_aV_a = C_bV_b$. À la demi-équivalence ($\frac{V_{éq}}{2}$), pH = p$K_a$.
 S:
-1) Point d'équivalence : au milieu du saut vertical, à V = 25 mL (pH = 8,72, plus grand que 7 : normal pour un acide faible).
-$$n(\ce{NaOH}) = (0,100\u{mol/L})(0,025\u{L}) = 2,5\times10^{-3}\u{mol} = n(\ce{HA})$$
-$$[\ce{HA}]_{0} = \frac{2,5\times10^{-3}\u{mol}}{0,02000\u{L}} = 0,125\u{mol/L} \approx 0,13\u{mol/L}$$
-2) Demi-équivalence : à $\frac{25}{2} = 12,5$ mL, la moitié de HA est devenue {{A-}}. Avec Henderson-Hasselbalch, $\log\frac{n(\ce{A-})}{n(\ce{HA})} = \log 1 = 0$, donc pH = p$K_a$. Sur la courbe, à 12,5 mL, le pH vaut environ 5 :
-$$K_a \approx 10^{-5} = 1\times10^{-5}$$
-Vérification avec le pH de départ (2,88) : $[\ce{H3O+}] = 10^{-2,88} = 1,32\times10^{-3}$ mol/L.
-$$K_a = \frac{x^{2}}{C_i - x} = \frac{(1,32\times10^{-3})^{2}}{0,125 - 0,00132} = 1,4\times10^{-5} \approx 1\times10^{-5}$$
+1) Volume équivalent : au milieu du saut vertical, $V_{éq} = 25\u{mL}$ (pH = 8,72, plus grand que 7 : normal pour un acide faible).
+$$C_aV_a = C_bV_b \;\Rightarrow\; C_a = \frac{(0,100\u{M})(25\u{mL})}{20,00\u{mL}} = 0,125\u{M} \approx 0,13\u{M}$$
+2) Demi-équivalence : à $\frac{V_{éq}}{2} = 12,5$ mL, la moitié de HA est neutralisée, donc [HA] = [{{A-}}] et
+$$\text{pH} = \text{p}K_a - \log\frac{[\ce{HA}]}{[\ce{A-}]} = \text{p}K_a - \log 1 = \text{p}K_a$$
+Sur la courbe, à 12,5 mL, le pH vaut environ 5 : p$K_a \approx 5$, donc $K_a \approx 10^{-5} = 1\times10^{-5}$.
+Vérification avec le pH initial (2,88) : $x = [\ce{H3O+}] = 10^{-2,88} = 1,32\times10^{-3}$ M dans l'équilibre $\ce{HA + H2O <=> A- + H3O+}$ (I : 0,125 ; É : 0,125 − x ; x ; x).
+$$K_a = \frac{x^{2}}{0,125 - x} = \frac{(1,32\times10^{-3})^{2}}{0,125 - 0,00132} = 1,4\times10^{-5} \approx 1\times10^{-5}$$
 
 === ch5-ex5.7 | 5 | Titrage d'une base faible par un ac. fort | interne | Exercice 5.7 (p. 216)
 Q:
@@ -4165,15 +4285,30 @@ Calculez le pH au point d'équivalence au cours du titrage de 50 mL de méthylam
 A:
 pH = 5,91 (le corrigé du manuel donne 5,92 : écart d'arrondi)
 H:
-Au point d'équivalence, il ne reste que l'acide conjugué {{CH3NH3+}}. Trouver le volume de HCl ajouté, puis la concentration de {{CH3NH3+}}, et $K_a = \frac{K_e}{K_b}$.
+Volume équivalent ($C_aV_a = C_bV_b$), puis 1) Dilution ; 2) Neutralisation ; 3) Équilibre acido-basique de l'acide conjugué {{CH3NH3+}} avec $K_a = \frac{K_e}{K_b}$.
 S:
-$K_b(\ce{CH3NH2}) = 4,4\times10^{-4}$. $\ce{CH3NH2 + H3O+ -> CH3NH3+ + H2O}$ (rapport 1 : 1)
-$$n(\ce{CH3NH2}) = (0,10\u{mol/L})(0,050\u{L}) = 0,0050\u{mol} \qquad V(\ce{HCl}) = \frac{0,0050\u{mol}}{0,20\u{mol/L}} = 0,025\u{L} = 25\u{mL}$$
-Au point d'équivalence : 0,0050 mol de {{CH3NH3+}} dans 50 + 25 = 75 mL.
-$$[\ce{CH3NH3+}] = \frac{0,0050}{0,075} = 0,0667\u{mol/L} \qquad K_a = \frac{K_e}{K_b} = \frac{1,0\times10^{-14}}{4,4\times10^{-4}} = 2,27\times10^{-11}$$
-$\ce{CH3NH3+ + H2O <=> CH3NH2 + H3O+}$ : I-R-E, $\frac{C_i}{K_a}$ très grand, approximation permise.
-$$x = [\ce{H3O+}] = \sqrt{(2,27\times10^{-11})(0,0667)} = 1,23\times10^{-6}\u{mol/L} \;\Rightarrow\; \text{pH} = 5,91$$
-Le pH est inférieur à 7 parce que l'acide conjugué d'une base faible réagit avec l'eau.
+$K_b(\ce{CH3NH2}) = 4,4\times10^{-4}$ (tableau 4.2).
+Volume équivalent :
+$$C_aV_a = C_bV_b \;\Rightarrow\; V_a = \frac{(0,10\u{M})(50\u{mL})}{0,20\u{M}} = 25\u{mL}$$
+$$V_{total} = 50 + 25 = 75\u{mL}$$
+1) Dilution :
+$$[\ce{CH3NH2}] = \frac{(0,10)(50)}{75} = 0,0667\u{M}$$
+$$[\ce{HCl}] = \frac{(0,20)(25)}{75} = 0,0667\u{M}$$
+2) Neutralisation : $\ce{CH3NH2 + HCl -> CH3NH3Cl}$
+| | {{CH3NH2}} | HCl | {{CH3NH3Cl}} |
+| I | 0,0667 | 0,0667 | 0 |
+| R | −0,0667 | −0,0667 | +0,0667 |
+| F | 0 | 0 | 0,0667 |
+3) $\ce{CH3NH3Cl -> CH3NH3+ + Cl-}$, puis l'acide conjugué réagit avec l'eau : $\ce{CH3NH3+ + H2O <=> CH3NH2 + H3O+}$
+| | {{CH3NH3+}} | {{CH3NH2}} | {{H3O+}} |
+| I | 0,0667 | 0 | ≈ 0 |
+| R | −x | +x | +x |
+| É | 0,0667 − x | x | x |
+$$K_a = \frac{K_e}{K_b} = \frac{1,0\times10^{-14}}{4,4\times10^{-4}} = 2,27\times10^{-11} = \frac{x^{2}}{0,0667 - x}$$
+$\frac{C_i}{K} \geq 100$, donc x négligeable :
+$$x = \sqrt{(2,27\times10^{-11})(0,0667)} = 1,23\times10^{-6}\u{M} = [\ce{H3O+}]$$
+$$\text{pH} = -\log(1,23\times10^{-6}) = 5,91$$
+Le pH est plus petit que 7 : au point équivalent, il reste l'acide conjugué de la base faible.
 
 === ch5-ndc2 | 5 | Titrage d'une base faible par un ac. fort | supp | Exercice 2 : courbe de titrage base faible par un acide fort
 Q:
@@ -4187,53 +4322,91 @@ e) Calculer le pH après addition de 40,0 mL de HCl.
 A:
 a) 11,59 b) 10,65 c) 10,48 d) 5,98 e) 1,78
 H:
-Mêmes 4 zones qu'un titrage d'acide faible, mais avec une base faible : base seule (I-R-E avec $K_b$) ; tampon ; point d'équivalence (acide conjugué seul, $K_a = \frac{K_e}{K_b}$) ; après (excès de {{H3O+}}). Si $\frac{C}{K_b} < 100$, pas d'approximation.
+Méthode du cours : 1) Dilution ; 2) Neutralisation (I-R-F en M) ; 3) Équilibre acido-basique (I-R-É avec $K_b$, ou $K_a = \frac{K_e}{K_b}$ au point équivalent). Si $\frac{C_i}{K} < 100$, x n'est pas négligeable : équation du 2e degré.
 S:
-Notons B la diéthylamine et {{BH+}} son acide conjugué. $n(\ce{B}) = (0,0500)(0,050) = 2,50\times10^{-3}$ mol ; point d'équivalence à $V = \frac{2,50\times10^{-3}}{0,100} = 25,0$ mL. $\ce{B + H3O+ -> BH+ + H2O}$
-a) Base seule : $\ce{B + H2O <=> BH+ + OH-}$, test $\frac{C_i}{K_b} = \frac{0,0500}{3,09\times10^{-4}} = 162 \geq 100$ : approximation permise.
-$$x = [\ce{OH-}] = \sqrt{(3,09\times10^{-4})(0,0500)} = 3,93\times10^{-3}\u{mol/L} \;\Rightarrow\; \text{pOH} = 2,41 \;\Rightarrow\; \text{pH} = 11,59$$
-b) 10,0 mL : $n(\ce{H3O+}) = (0,100)(0,0100) = 1,00\times10^{-3}$ mol.
-| | B | {{H3O+}} | {{BH+}} |
-| I | 2,50 × 10^{−3} | 1,00 × 10^{−3} | 0 |
-| R | −1,00 × 10^{−3} | −1,00 × 10^{−3} | +1,00 × 10^{−3} |
-| F | 1,50 × 10^{−3} | 0 | 1,00 × 10^{−3} |
-Dans 60,0 mL : [B] = 0,0250 mol/L et [{{BH+}}] = 0,01667 mol/L. Ici $\frac{0,0250}{3,09\times10^{-4}} = 81 < 100$ : la base réagit encore un peu avec l'eau, on fait donc l'équilibre au complet (Henderson-Hasselbalch donnerait 10,67).
-| | [B] | [{{BH+}}] | [{{OH-}}] |
-| I | 0,0250 | 0,01667 | 0 |
+Notons B la diéthylamine et BHCl le sel formé ({{BH+}} = acide conjugué). Volume équivalent :
+$$C_aV_a = C_bV_b \;\Rightarrow\; V_a = \frac{(0,0500\u{M})(50\u{mL})}{0,100\u{M}} = 25,0\u{mL}$$
+**a) 0 mL (pH initial)** : $\ce{B + H2O <=> BH+ + OH-}$
+| | B | {{BH+}} | {{OH-}} |
+| I | 0,0500 | 0 | ≈ 0 |
 | R | −x | +x | +x |
-| E | 0,0250 − x | 0,01667 + x | x |
-$$3,09\times10^{-4} = \frac{(0,01667 + x)\,x}{0,0250 - x} \;\Rightarrow\; x^{2} + 0,01698\,x - 7,725\times10^{-6} = 0$$
-$$x = \frac{-0,01698 + \sqrt{0,01698^{2} + 4(7,725\times10^{-6})}}{2} = 4,43\times10^{-4}\u{mol/L} \;\Rightarrow\; \text{pOH} = 3,35 \;\Rightarrow\; \text{pH} = 10,65$$
-c) 12,5 mL : demi-équivalence, $n(\ce{B}) = n(\ce{BH+}) = 1,25\times10^{-3}$ mol dans 62,5 mL, soit 0,0200 mol/L chacun. Henderson-Hasselbalch donnerait pH = p$K_a$ = 14,00 − 3,51 = 10,49 ; même raisonnement qu'en b) ($\frac{0,0200}{3,09\times10^{-4}} = 65 < 100$) :
-$$3,09\times10^{-4} = \frac{(0,0200 + x)\,x}{0,0200 - x} \;\Rightarrow\; x^{2} + 0,02031\,x - 6,18\times10^{-6} = 0$$
-$$x = 3,00\times10^{-4}\u{mol/L} \;\Rightarrow\; \text{pOH} = 3,52 \;\Rightarrow\; \text{pH} = 10,48$$
-d) 25,0 mL : point d'équivalence, $2,50\times10^{-3}$ mol de {{BH+}} dans 75,0 mL.
-$$[\ce{BH+}] = \frac{2,50\times10^{-3}}{0,0750} = 0,0333\u{mol/L} \qquad K_a = \frac{1,0\times10^{-14}}{3,09\times10^{-4}} = 3,24\times10^{-11}$$
-$$x = [\ce{H3O+}] = \sqrt{(3,24\times10^{-11})(0,0333)} = 1,04\times10^{-6}\u{mol/L} \;\Rightarrow\; \text{pH} = 5,98$$
-e) 40,0 mL : $n(\ce{H3O+}) = 4,00\times10^{-3}$ mol ; excès de $4,00\times10^{-3} - 2,50\times10^{-3} = 1,50\times10^{-3}$ mol dans 90,0 mL.
-$$[\ce{H3O+}] = \frac{1,50\times10^{-3}}{0,0900} = 0,0167\u{mol/L} \;\Rightarrow\; \text{pH} = 1,78$$
+| É | 0,0500 − x | x | x |
+$$3,09\times10^{-4} = \frac{x^{2}}{0,0500 - x}$$
+$\frac{C_i}{K} = \frac{0,0500}{3,09\times10^{-4}} = 162 \geq 100$, donc x négligeable :
+$$x = \sqrt{(3,09\times10^{-4})(0,0500)} = 3,93\times10^{-3}\u{M} = [\ce{OH-}]$$
+$$\text{pOH} = 2,41$$
+$$\text{pH} = 14 - 2,41 = 11,59$$
+**b) 10,0 mL de HCl** ($V_{total} = 60,0\u{mL}$)
+1) Dilution :
+$$[\ce{B}] = \frac{(0,0500)(50)}{60,0} = 0,04167\u{M}$$
+$$[\ce{HCl}] = \frac{(0,100)(10,0)}{60,0} = 0,01667\u{M}$$
+2) Neutralisation : $\ce{B + HCl -> BHCl}$
+| | B | HCl | BHCl |
+| I | 0,04167 | 0,01667 | 0 |
+| R | −0,01667 | −0,01667 | +0,01667 |
+| F | 0,02500 | 0 | 0,01667 |
+3) $\ce{BHCl -> BH+ + Cl-}$, puis l'équilibre acido-basique de la base :
+| | B | {{BH+}} | {{OH-}} |
+| I | 0,02500 | 0,01667 | ≈ 0 |
+| R | −x | +x | +x |
+| É | 0,02500 − x | 0,01667 + x | x |
+$$3,09\times10^{-4} = \frac{(0,01667 + x)\,x}{0,02500 - x}$$
+$\frac{C_i}{K} = \frac{0,02500}{3,09\times10^{-4}} = 81 < 100$ : x n'est pas négligeable, on résout l'équation du 2e degré :
+$$x^{2} + 0,01698\,x - 7,725\times10^{-6} = 0 \;\Rightarrow\; x = \frac{-0,01698 + \sqrt{0,01698^{2} + 4(7,725\times10^{-6})}}{2} = 4,43\times10^{-4}\u{M}$$
+$$\text{pOH} = -\log(4,43\times10^{-4}) = 3,35$$
+$$\text{pH} = 14 - 3,35 = 10,65$$
+**c) 12,5 mL de HCl : demi-équivalence** ($V_{total} = 62,5\u{mL}$)
+1) Dilution : $[\ce{B}] = \frac{(0,0500)(50)}{62,5} = 0,0400\u{M}$ ; $[\ce{HCl}] = \frac{(0,100)(12,5)}{62,5} = 0,0200\u{M}$
+2) Neutralisation : F : 0,0200 M de B ; 0 ; 0,0200 M de BHCl.
+3) Équilibre acido-basique (I : 0,0200 ; 0,0200 ; ≈ 0) :
+$$3,09\times10^{-4} = \frac{(0,0200 + x)\,x}{0,0200 - x}$$
+D'habitude, à $\frac{V_{éq}}{2}$, pH = p$K_a$ = 14 − 3,51 = 10,49. Mais ici $\frac{C_i}{K} = \frac{0,0200}{3,09\times10^{-4}} = 65 < 100$ : x n'est pas négligeable, d'où l'équation du 2e degré :
+$$x^{2} + 0,02031\,x - 6,18\times10^{-6} = 0 \;\Rightarrow\; x = 3,00\times10^{-4}\u{M} = [\ce{OH-}]$$
+$$\text{pOH} = -\log(3,00\times10^{-4}) = 3,52$$
+$$\text{pH} = 14 - 3,52 = 10,48$$
+**d) 25,0 mL de HCl : point équivalent** ($V_{total} = 75,0\u{mL}$)
+1) Dilution : $[\ce{B}] = \frac{(0,0500)(50)}{75,0} = 0,0333\u{M}$ ; $[\ce{HCl}] = \frac{(0,100)(25,0)}{75,0} = 0,0333\u{M}$
+2) Neutralisation : tout réagit ; F : 0 ; 0 ; 0,0333 M de BHCl.
+3) $\ce{BHCl -> BH+ + Cl-}$, puis $\ce{BH+ + H2O <=> B + H3O+}$
+| | {{BH+}} | B | {{H3O+}} |
+| I | 0,0333 | 0 | ≈ 0 |
+| R | −x | +x | +x |
+| É | 0,0333 − x | x | x |
+$$K_a = \frac{K_e}{K_b} = \frac{1,0\times10^{-14}}{3,09\times10^{-4}} = 3,24\times10^{-11} = \frac{x^{2}}{0,0333 - x}$$
+$\frac{C_i}{K} \geq 100$, donc x négligeable :
+$$x = \sqrt{(3,24\times10^{-11})(0,0333)} = 1,04\times10^{-6}\u{M} = [\ce{H3O+}]$$
+$$\text{pH} = -\log(1,04\times10^{-6}) = 5,98$$
+**e) 40,0 mL de HCl** ($V_{total} = 90,0\u{mL}$)
+1) Dilution : $[\ce{B}] = \frac{(0,0500)(50)}{90,0} = 0,02778\u{M}$ ; $[\ce{HCl}] = \frac{(0,100)(40,0)}{90,0} = 0,04444\u{M}$
+2) Neutralisation :
+| | B | HCl | BHCl |
+| I | 0,02778 | 0,04444 | 0 |
+| R | −0,02778 | −0,02778 | +0,02778 |
+| F | 0 | 0,01667 | 0,02778 |
+3) Il reste l'acide fort : $\ce{HCl + H2O -> H3O+ + Cl-}$, donc $[\ce{H3O+}] = 0,01667\u{M}$ (le peu de {{H3O+}} donné par {{BH+}} est négligeable).
+$$\text{pH} = -\log(0,01667) = 1,78$$
 
 === ch5-p30 | 5 | Choix indicateur | probleme | Problème 30 (p. 245)
 Q:
 À l'aide du tableau 5.2 (voir p. 218), dites quel(s) indicateur(s) vous utiliseriez pour les titrages suivants.
 a) HCOOH par NaOH      b) HCl par KOH
 A:
-a) Rouge de crésol et phénolphtaléine b) Tous ceux du tableau 5.2, sauf le bleu de thymol, le bleu de bromophénol et l'orange de méthyle
+a) Rouge de crésol et phénolphtaléine b) Rouge de méthyle, bleu de chlorophénol, bleu de bromothymol et rouge de crésol (phénolphtaléine à la limite ; le manuel l'accepte)
 H:
-Choisir un indicateur dont la zone de virage contient le pH du point d'équivalence, c'est-à-dire qui change de couleur dans la partie verticale de la courbe.
+Règle du cours : on choisit un indicateur pour que le pH au point équivalent soit à ± 2 de pH de la zone de virage pour un acide fort, et à ± 1 de pH pour un acide faible.
 S:
-Zones de virage du tableau 5.2 :
-| Indicateur | Zone de virage (pH) |
-| Bleu de thymol | 1,2 à 2,8 |
-| Bleu de bromophénol | 3,0 à 4,6 |
-| Orange de méthyle | 3,1 à 4,4 |
-| Rouge de méthyle | 4,2 à 6,3 |
-| Bleu de chlorophénol | 4,8 à 6,4 |
-| Bleu de bromothymol | 6,0 à 7,6 |
-| Rouge de crésol | 7,2 à 8,8 |
-| Phénolphtaléine | 8,3 à 10,0 |
-a) Acide faible titré par une base forte : au point d'équivalence, il ne reste que {{HCOO-}}, une base faible, donc pH > 7 (8,23 au problème 24). Il faut un indicateur qui vire vers 8 à 9 : **rouge de crésol** et **phénolphtaléine**.
-b) Acide fort titré par une base forte : pH = 7,00 au point d'équivalence, et le saut vertical est très grand (environ de pH 4 à pH 10). Tous les indicateurs qui virent dans ce saut conviennent. Seuls le bleu de thymol, le bleu de bromophénol et l'orange de méthyle changent de couleur trop tôt (pH inférieur à 4,6), avant le saut.
+1) Trouver le pH au point équivalent, puis 2) garder les indicateurs dont la zone de virage (son milieu) est à ± 1 de ce pH (acide faible) ou à ± 2 (acide fort).
+| Indicateur (tableau 5.2) | Zone de virage | Milieu |
+| Bleu de thymol | 1,2 à 2,8 | 2,0 |
+| Bleu de bromophénol | 3,0 à 4,6 | 3,8 |
+| Orange de méthyle | 3,1 à 4,4 | 3,8 |
+| Rouge de méthyle | 4,2 à 6,3 | 5,3 |
+| Bleu de chlorophénol | 4,8 à 6,4 | 5,6 |
+| Bleu de bromothymol | 6,0 à 7,6 | 6,8 |
+| Rouge de crésol | 7,2 à 8,8 | 8,0 |
+| Phénolphtaléine | 8,3 à 10,0 | 9,2 |
+**a) HCOOH par NaOH** (acide faible) : au point équivalent, il reste {{HCOO-}}, une base faible : pH = 8,23 (problème 24). Il faut un indicateur à ± 1 de 8,23, donc entre 7,2 et 9,2 : **rouge de crésol** (8,0) et **phénolphtaléine** (9,2).
+**b) HCl par KOH** (acide fort) : au point équivalent, il ne reste que KCl, un sel neutre : pH = 7,00. Il faut un indicateur à ± 2 de 7, donc entre 5 et 9 : **rouge de méthyle** (5,3), **bleu de chlorophénol** (5,6), **bleu de bromothymol** (6,8) et **rouge de crésol** (8,0). La phénolphtaléine (9,2) est juste à la limite ; le corrigé du manuel l'accepte, car le saut vertical d'un acide fort va d'environ pH 4 à pH 10.
 
 === ch6-ex6.1 | 6 | Réactions d'oxydoréduction | interne | Exercice 6.1 (p. 257)
 Q:
@@ -9185,65 +9358,84 @@ $$\log\frac{n_{\text{base}}}{n_{\text{acide}}} = \text{pH} - \text{p}K_{a} \;\Ri
 - Volume final : quand on demande des concentrations finales, calcule les moles pour le volume final.
 
 === chimie | Titrage d'un acide fort par une base forte
-> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+> Source : cours filmé du prof (cours 13, Cahier NDC p. 232 à 244).
 ## L'idée
-On ajoute petit à petit une base forte de concentration connue (burette) à un acide fort. La réaction est complète : $\ce{H3O+ + OH- -> 2H2O}$.
-**Point d'équivalence** : moles de {{H+}} données par l'acide = moles de {{OH-}} ajoutées.
+On ajoute la base (burette) à l'acide, petit à petit. Le **volume équivalent** est le volume de base qui apporte autant de moles de base qu'il y avait de moles d'acide.
 ## Formules
-$$n(\ce{H+}) = n(\ce{OH-}) \qquad (\text{nb de H acides})\times C_{a}V_{a} = C_{b}V_{b}$$
-HCl : 1 H acide ; {{H2SO4}} : 2 ; {{H3PO4}} : 3. Masse molaire d'un acide inconnu : $M = \frac{m}{n}$.
-## Le pH pendant le titrage (tableau I-R-F en moles)
-- Avant l'équivalence : excès d'acide, $[\ce{H3O+}] = \frac{n_{a} - n_{b}}{V_{\text{total}}}$.
-- À l'équivalence : sel neutre, **pH = 7,00**.
-- Après : excès de base, $[\ce{OH-}] = \frac{n_{b} - n_{a}}{V_{\text{total}}}$, puis pH = 14,00 − pOH.
+$$C_{a}V_{a} = C_{b}V_{b}$$
+Diacide ({{H2SO4}}) : $2\,C_{a}V_{a} = C_{b}V_{b}$ ; triacide ({{H3PO4}}) : $3\,C_{a}V_{a} = C_{b}V_{b}$. Masse molaire d'un acide inconnu : $M = \frac{m}{n}$.
+## Méthode du prof (pour chaque volume ajouté)
+**1) Dilution** : $C_{1}V_{1} = C_{2}V_{2}$ pour l'acide **et** pour la base, avec $V_{total} = V_{a} + V_{b}$.
+**2) Neutralisation** : tableau I-R-F en M (acide + base → sel + eau).
+**3) Ce qui reste fixe le pH :**
+- acide fort en excès : il réagit au complet avec l'eau, $[\ce{H3O+}]$ = ce qui reste, pH = −log[{{H3O+}}] ;
+- point équivalent : le sel ({{NaNO3}} → {{Na+}} + {{NO3-}}) est neutre, **pH = 7,00** ;
+- base forte en excès : NaOH → {{Na+}} + {{OH-}}, pOH = −log[{{OH-}}], pH = 14 − pOH.
 ## Pièges
-- Toujours diviser par le **volume total** (acide + base ajoutée).
-- mL → L avant de calculer les moles.
-## Exemple
-25,0 mL de HCl 0,100 mol/L + 10,0 mL de NaOH 0,100 mol/L : excès de {{H3O+}} $= 0,00250 - 0,00100 = 0,00150$ mol dans 0,0350 L, donc $[\ce{H3O+}] = 0,0429$ mol/L et pH = 1,37.
+- La dilution se fait avec le **volume total** (acide + base ajoutée).
+- Point équivalent = 7 seulement pour fort/fort.
+## Exemple (du cours)
+100 mL de {{HNO3}} 0,1 M dosé par NaOH 0,2 M : $V_{éq} = \frac{(0,1)(100)}{0,2} = 50$ mL. Après 50 mL ($V_{total}$ = 150 mL) : dilution 0,0667 M pour les deux, tout réagit, {{NaNO3}} est neutre : pH = 7,00.
 
 === chimie | Titrage d'un ac. faible par une base forte
-> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+> Source : cours filmés du prof (cours 13 et 14, Cahier NDC p. 239 à 244).
 ## L'idée
-Réaction complète : $\ce{HA + OH- -> A- + H2O}$. Au point d'équivalence, il ne reste que la base conjuguée {{A-}} : le **pH est supérieur à 7**.
-## Les 4 zones de la courbe
-1. **Départ** (rien ajouté) : acide faible seul → I-R-E avec $K_{a}$.
-2. **Avant l'équivalence** : il y a {{HA}} et {{A-}} → c'est un **tampon**. I-R-F en moles, puis Henderson-Hasselbalch. À la **demi-équivalence**, $n(\ce{HA}) = n(\ce{A-})$, donc **pH = p$K_{a}$**.
-3. **Équivalence** : {{A-}} seul. $[\ce{A-}] = \frac{n}{V_{\text{total}}}$, $K_{b} = \frac{K_{e}}{K_{a}}$, I-R-E de base faible → pOH → pH.
-4. **Après** : excès de {{OH-}} de la base forte (on néglige {{A-}}).
-## Formules utiles
-Volume à l'équivalence : $V_{b} = \frac{n(\text{acide})}{C_{b}}$.
-Sur une courbe : le point d'équivalence est au milieu du saut vertical ; la moitié de ce volume donne p$K_{a}$.
+Au point équivalent, il reste la base conjuguée de l'acide faible : le **pH est plus grand que 7**.
+## Méthode du prof (pour chaque volume ajouté)
+**1) Dilution** : $C_{1}V_{1} = C_{2}V_{2}$ pour l'acide et pour la base ($V_{total}$).
+**2) Neutralisation** : tableau I-R-F en M : HA + NaOH → NaA + {{H2O}}.
+**3) Équilibre acido-basique** : tableau I-R-É avec x, expression de K, test $\frac{C_{i}}{K} \geq 100$ → x négligeable (sinon, équation du 2e degré).
+## Les 4 cas
+**1) Départ (0 mL)** : seulement l'étape 3. HA + {{H2O}} ⇌ {{A-}} + {{H3O+}}, $K_{a} = \frac{x^{2}}{C_{i} - x}$, donc $x = \sqrt{K_{a}C_{i}} = [\ce{H3O+}]$.
+**2) Avant le point équivalent** : il reste HA et il s'est formé {{A-}}. Étape 3 avec I = (reste de HA ; {{A-}} formé ; ≈ 0) : $K_{a} = \frac{[\ce{A-}]\,x}{[\ce{HA}]}$.
+À la **demi-équivalence** ($\frac{V_{éq}}{2}$) : [HA] = [{{A-}}], donc **pH = p$K_{a}$**, car $\text{pH} = \text{p}K_{a} - \log\frac{[\text{acide}]}{[\text{base}]}$.
+**3) Point équivalent** : NaA → {{Na+}} + {{A-}}, puis {{A-}} + {{H2O}} ⇌ HA + {{OH-}} avec $K_{b} = \frac{K_{e}}{K_{a}}$ ; x = [{{OH-}}] → pOH → pH = 14 − pOH.
+**4) Après** : NaOH en excès → [{{OH-}}] → pOH → pH (le {{OH-}} donné par {{A-}} est négligeable).
 ## Pièges
-- À l'équivalence, le volume total a augmenté : recalcule la concentration de {{A-}}.
-- Ne pas dire pH = 7 à l'équivalence : c'est seulement pour fort/fort.
-## Exemple
-25,0 mL de {{CH3COOH}} 0,100 mol/L titré par NaOH 0,100 mol/L : équivalence à 25,0 mL ; $[\ce{A-}] = \frac{0,00250}{0,0500} = 0,0500$ mol/L ; $K_{b} = 5,6\times10^{-10}$ ; $x = 5,3\times10^{-6}$ ; pOH = 5,28 ; pH = 8,72.
+- Faire la dilution **avant** la neutralisation : tout est en M dans les tableaux.
+- Au point équivalent, ce n'est pas pH = 7.
+- $\frac{C_{i}}{K} < 100$ : garder x et résoudre l'équation du 2e degré.
+## Exemple (du cours, Cahier NDC p. 241)
+100 mL de HCOOH 0,1 M dosé par NaOH 0,2 M ($K_{a} = 1,77\times10^{-4}$), après 20 mL : dilution 0,0833 M et 0,0333 M ; neutralisation F : 0,0500 M de HCOOH et 0,0333 M de HCOONa ; $\frac{C_{i}}{K} = 282 \geq 100$ ; $x = 2,66\times10^{-4}$ M ; pH = 3,58.
+Courbe du cours : 0 mL → 2,38 ; 20 mL → 3,58 ; 25 mL ($\frac{V_{éq}}{2}$) → 3,75 = p$K_{a}$ ; 50 mL (équivalent) → 8,29 ; 55 mL → 11,81.
 
 === chimie | Titrage d'une base faible par un ac. fort
-> Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+> Source : cours filmé du prof (cours 14, Cahier NDC p. 245 à 252).
 ## L'idée
-C'est le miroir du titrage d'un acide faible. Réaction complète : $\ce{B + H3O+ -> BH+ + H2O}$. Au point d'équivalence, il ne reste que l'acide conjugué {{BH+}} : le **pH est inférieur à 7**.
-## Les 4 zones de la courbe
-1. **Départ** : base faible seule → I-R-E avec $K_{b}$ → pOH → pH.
-2. **Avant l'équivalence** : tampon {{B}}/{{BH+}}. I-R-F en moles, puis Henderson-Hasselbalch avec $K_{a}(\ce{BH+}) = \frac{K_{e}}{K_{b}}$ (base = B, acide = {{BH+}}). À la demi-équivalence : pH = p$K_{a}$ de {{BH+}}.
-3. **Équivalence** : {{BH+}} seul. $[\ce{BH+}] = \frac{n}{V_{\text{total}}}$, I-R-E d'acide faible avec $K_{a} = \frac{K_{e}}{K_{b}}$.
-4. **Après** : excès de {{H3O+}} de l'acide fort.
+C'est le miroir du titrage d'un acide faible : au point équivalent, il reste l'acide conjugué {{BH+}}, donc le **pH est plus petit que 7**.
+## Méthode du prof
+Mêmes 3 étapes : **1) Dilution** ; **2) Neutralisation** (B + HCl → BHCl, I-R-F en M) ; **3) Équilibre acido-basique** (I-R-É, test $\frac{C_{i}}{K} \geq 100$).
+## Les 4 cas
+**1) Départ** : B + {{H2O}} ⇌ {{BH+}} + {{OH-}}, $K_{b}$ ; x = [{{OH-}}] → pOH → pH.
+**2) Avant le point équivalent** : il reste B et il s'est formé {{BH+}}. I-R-É avec $K_{b}$, ou bien $\text{pH} = \text{p}K_{a} - \log\frac{[\ce{BH+}]}{[\ce{B}]}$ avec p$K_{a}$ = 14 − p$K_{b}$. Demi-équivalence : pH = p$K_{a}$ (si x est négligeable).
+**3) Point équivalent** : BHCl → {{BH+}} + {{Cl-}}, puis {{BH+}} + {{H2O}} ⇌ B + {{H3O+}} avec $K_{a} = \frac{K_{e}}{K_{b}}$.
+**4) Après** : HCl en excès → [{{H3O+}}] → pH.
 ## Pièges
-- Dans Henderson-Hasselbalch, c'est le p$K_{a}$ de l'acide conjugué, pas le p$K_{b}$.
-- Volume total à l'équivalence.
+- On utilise le p$K_{a}$ de l'acide conjugué {{BH+}}, pas le p$K_{b}$.
+- Si $\frac{C_{i}}{K} < 100$, garder x (équation du 2e degré) : c'est le cas de l'Exercice 2 (10,65 et 10,48).
+## Exemple (du cours)
+25 mL de {{CH3NH2}} 0,5 M dosé par HCl 0,5 M ($K_{b} = 4,40\times10^{-4}$), après 15 mL ($V_{total}$ = 40 mL) : dilution [{{CH3NH2}}] = 0,3125 M et [HCl] = 0,1875 M ; neutralisation F : 0,125 M de {{CH3NH2}} et 0,1875 M de {{CH3NH3Cl}} ; p$K_{a}$ = 14 − 3,36 = 10,64 ; $\text{pH} = 10,64 - \log\frac{0,1875}{0,125} = 10,47$.
 
 === chimie | Choix indicateur
-> Source : rappels du Cahier NDC déjà dans l'app et tableau 5.2 du manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
+> Source : cours filmé du prof (cours 14, Cahier NDC p. 251) et tableau 5.2 du manuel Chang.
 ## L'idée
-Un indicateur est un acide faible dont la forme acide et la forme basique ont des couleurs différentes. Il change de couleur dans une petite plage de pH : sa **zone de virage**.
-## Règle
-On choisit un indicateur dont la zone de virage **contient le pH du point d'équivalence**, c'est-à-dire qui change de couleur dans la partie verticale de la courbe.
-## Selon le titrage
-- Fort/fort : pH = 7 et saut très grand (environ 4 à 10) : presque tous conviennent, sauf ceux qui virent avant 4,6.
-- Acide faible par base forte : équivalence au-dessus de 7 → rouge de crésol, phénolphtaléine.
-- Base faible par acide fort : équivalence en dessous de 7 → rouge de méthyle, orange de méthyle selon le pH.
-## Zones de virage (tableau 5.2)
+Un indicateur est un acide (ou une base) organique faible dont la couleur change selon qu'il est ionisé ou non. Il change de couleur dans une petite plage de pH : sa **zone de virage**.
+## Règle du prof
+Le pH au point équivalent doit être à **± 2 unités de pH** de la zone de virage pour un acide fort, et à **± 1 unité** pour un acide faible.
+## Méthode
+**1)** Trouver le pH au point équivalent (fort/fort : 7 ; acide faible : plus grand que 7 ; base faible : plus petit que 7).
+**2)** Garder les indicateurs dont la zone de virage (son milieu) est dans pH$_{éq}$ ± 2 (fort) ou pH$_{éq}$ ± 1 (faible).
+## Zones de virage du Cahier NDC (p. 251)
+| Indicateur | Zone de virage |
+| Thymolphtaléine | 9,4 à 10,6 |
+| Phénolphtaléine | 8,0 à 10,0 |
+| Rouge de crésol | 7,3 à 8,8 |
+| Bleu de bromothymol | 6,0 à 7,6 |
+| Rouge de chlorophénol | 5,2 à 6,8 |
+| Rouge de méthyle | 4,5 à 6,1 |
+| Vert de bromocrésol | 3,7 à 5,5 |
+| Orange de méthyle | 3,0 à 4,4 |
+## Zones de virage du tableau 5.2 du manuel (problème 30)
 | Indicateur | Zone de virage (pH) |
 | Bleu de thymol | 1,2 à 2,8 |
 | Bleu de bromophénol | 3,0 à 4,6 |
@@ -9253,6 +9445,8 @@ On choisit un indicateur dont la zone de virage **contient le pH du point d'équ
 | Bleu de bromothymol | 6,0 à 7,6 |
 | Rouge de crésol | 7,2 à 8,8 |
 | Phénolphtaléine | 8,3 à 10,0 |
+## Exemple
+Acide fort par base forte : pH$_{éq}$ = 7, donc milieu de la zone entre 5 et 9 : phénolphtaléine (9,0), rouge de crésol, bleu de bromothymol, rouge de chlorophénol et rouge de méthyle conviennent ; pas la thymolphtaléine (10,0) ni le vert de bromocrésol (4,6).
 
 === chimie | Réactions d'oxydoréduction
 > Source : rappels du Cahier NDC déjà dans l'app et manuel Chang. Tes diapos de chimie ne sont pas sur ton ordi : donne-les-moi et j'ajusterai ce résumé.
