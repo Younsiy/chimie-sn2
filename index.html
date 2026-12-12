@@ -228,6 +228,14 @@
     .box.indigo { background: #eef2ff; border-color: #c7d2fe; }
     .box.slate { background: #f8fafc; border-color: #e2e8f0; }
     .box-title { font-weight: 800; font-size: 13px; margin-bottom: 6px; }
+    /* Bulles de l'aide-mémoire d'électricité : ▲ ▼ pour changer leur place (version 52) */
+    .bub-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .bub-move { display: inline-flex; gap: 6px; flex: none; }
+    .bub-move button { width: 34px; height: 30px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: 13px; line-height: 1; cursor: pointer; touch-action: manipulation; }
+    .bub-move button:active { background: #e2e8f0; }
+    .bub-move button:disabled { opacity: .3; }
+    .ref-hint { margin: 0 0 10px; font-size: 13px; color: #475569; }
+    .ref-bub.bub-moved { box-shadow: 0 0 0 3px #a5b4fc; transition: box-shadow .2s; }
     .answer { font-family: ui-monospace, Menlo, monospace; font-weight: 700; background: #fff; border: 1px solid #bbf7d0; border-radius: 10px; padding: 10px 12px; font-size: 15px; word-break: break-word; }
     .cp { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
     .cp li { display: flex; gap: 10px; background: #fff; border: 1px solid #fde68a; border-radius: 10px; padding: 9px 10px; }
@@ -1005,39 +1013,48 @@ $$x = \frac{-b + \sqrt{b^2 - 4ac}}{2a}$$
     <div class="modal-card wide">
       <div class="modal-head"><h3>Formules : Électricité et magnétisme (203-SN2-RE)</h3><button class="tb-btn" onclick="closeModal('refModalEm')" aria-label="Fermer"><span data-ic="x"></span></button></div>
       <div class="modal-body selectable">
-        <!-- Version 48 : chap. 8 et 9 refaits avec les diapos du prof (Chapitre8.pdf, Chapter9.pdf, D. Plouffe), dans sa notation (I, ρ, φ, u_θ).
-             Formules du manuel encore utiles aux exercices mais absentes des diapos : marquées « manuel ». Chap. 10 : toujours provisoire (pas de diapos sur le PC).
-             À remplacer par la feuille officielle de l'examen final dès que l'étudiant la donne. -->
-        <div class="box-title">Examen final : formules des diapos du prof (chap. 8 et 9) ; chap. 10 provisoire</div>
-        <div class="box green" data-render>
-<div class="box-title">Chapitre 8 : Le champ magnétique (diapos du prof)</div>
-$B = \frac{\mu_{0}I}{2\pi\rho}$ $\qquad \vec{B} = \frac{\mu_{0}I}{2\pi\rho}\vec{u}_{\theta}$, $\vec{u}_{\theta} = \vec{k}\times\vec{u}_{\rho}$ (fil infini ; $\vec{k}$ : sens du courant, $\rho$ : distance au fil) ; manuel : $\vec{u}_{\ell}\times\vec{u}_{\perp}$
-$\vec{B} = \sum\vec{B}_{n}$ (plusieurs sources) $\qquad 1\u{G} = 10^{-4}\u{T}$
-$B = \frac{\mu_{0}I}{2R}$ (centre d'une boucle ; $\times N$ pour $N$ spires) $\qquad B = \frac{\mu_{0}IR^{2}}{2(R^{2} + z^{2})^{3/2}}$ (sur l'axe ; « pas à l'examen » selon le prof)
-$B = \mu_{0}nI = \mu_{0}\frac{N}{L}I$ (solénoïde idéal, $n = \frac{N}{L}$)
-Manuel (pas dans les diapos) : $\mu = NIA$ $\qquad B = \frac{\mu_{0}\mu}{2\pi z^{3}}$ (dipôle, loin sur son axe)
+        <!-- Version 52 : SEULEMENT l'aide-mémoire officiel de l'examen final (Électricité et magnétisme/03_Formules_et_aide-memoire/formules_A26_final.pdf),
+             recopié tel quel, en 7 bulles. Ne rien ajouter d'autre (demande de l'étudiant).
+             Ordre des bulles : ▲ ▼ (refBubbleMove), gardé par chapitre dans prefs.refOrderEm (sn2v2_prefs). -->
+        <p class="ref-hint">Aide-mémoire officiel de l'examen final. Touche ▲ ▼ pour changer la place d'une bulle : l'ordre est gardé pour chaque chapitre.</p>
+        <div id="refBubblesEm">
+        <div class="box slate ref-bub" data-bub="const" data-render>
+<div class="box-title bub-head"><span>Constantes et valeurs utiles</span><span class="bub-move"><button type="button" data-mv="up" aria-label="Monter la bulle">▲</button><button type="button" data-mv="down" aria-label="Descendre la bulle">▼</button></span></div>
+$g = 9,81\u{N/kg}$ $\qquad N_{A} = 6,022\times10^{-23}$ $\qquad c = 3,00\times10^{8}\u{m/s}$ $\qquad \varepsilon_{0} = 8,854\times10^{-12}\u{F/m}$
+$k = \frac{1}{4\pi\epsilon_{0}} = 8,9876\times10^{9}\u{N·m^{2}/C^{2}}$ $\qquad e = 1,602\times10^{-19}\u{C}$
+$m_{e} = 9,1094\times10^{-31}\u{kg}$ $\qquad m_{p} = 1,6726\times10^{-27}\u{kg}$ $\qquad m_{n} = 1,6749\times10^{-27}\u{kg}$ $\qquad \mu_{0} = 4\pi\times10^{-7}\u{T·m/A}$
         </div>
-        <div class="box green" data-render>
-<div class="box-title">Chapitre 9 : La force magnétique (diapos du prof)</div>
-$\vec{F}_{m} = q\vec{v}\times\vec{B}$ $\qquad F_{m} = |q|vB\sin\phi$ ($\phi$ entre $\vec{v}$ et $\vec{B}$) $\qquad \vec{F} = q\vec{E} + q\vec{v}\times\vec{B}$ (Lorentz)
-$r = \frac{mv}{|q|B} = \frac{p}{|q|B}$ $\qquad T = \frac{2\pi r}{v} = \frac{2\pi m}{|q|B}$ $\qquad f = \frac{1}{T} = \frac{|q|B}{2\pi m}$ (à savoir retrouver)
-Hélice : $\vec{v} = \vec{v}_{\perp} + \vec{v}_{\parallel}$, seule $v_{\perp}$ fait le cercle ; $v_{\parallel}$ constante
-$v = \frac{E}{B}$ (sélecteur de vitesse) $\qquad m = \frac{|q|B_{0}r}{v} = \frac{|q|B_{0}rB_{sv}}{E_{sv}}$ (spectromètre) $\qquad v = \frac{|q|BR}{m}$ (cyclotron)
-$\vec{F}_{m} = I\vec{\ell}\times\vec{B}$ (fil droit) $\qquad F = \frac{\mu_{0}I_{1}I_{2}\ell}{2\pi d}$ (deux fils parallèles : même sens = attraction)
-Manuel (9.4 pas encore dans les diapos) : $\Delta V_{H} = \frac{IB}{net}$ $\qquad E_{H} = v_{d}B$ ($t$ = épaisseur dans le sens de $\vec{B}$)
-$q\Delta V = \frac{1}{2}mv^{2}$ $\qquad 1\u{eV} = 1,602\times10^{-19}\u{J}$ $\qquad 1\u{u} = 1,661\times10^{-27}\u{kg}$
+        <div class="box slate ref-bub" data-bub="meca" data-render>
+<div class="box-title bub-head"><span>Mécanique</span><span class="bub-move"><button type="button" data-mv="up" aria-label="Monter la bulle">▲</button><button type="button" data-mv="down" aria-label="Descendre la bulle">▼</button></span></div>
+$\sum\vec{F} = m\vec{a}$ $\qquad \vec{F}_{12} = -\vec{F}_{21}$ $\qquad \vec{v} = \frac{d\vec{r}}{dt}$ $\qquad \vec{a} = \frac{d\vec{v}}{dt} = \frac{d^{2}\vec{r}}{dt^{2}}$
+$x = x_{0} + v_{0x}t + \frac{1}{2}a_{x}t^{2}$ $\qquad x = x_{0} + \left(\frac{v_{0x} + v_{x}}{2}\right)t$
+$v_{x} = v_{0x} + a_{x}t$ $\qquad v_{x}^{2} = v_{0x}^{2} + 2a_{x}(x - x_{0})$ $\qquad a_{c} = \frac{v^{2}}{r}$
+$E = K + U$ $\qquad \Delta K + \Delta U = W_{nc} + W_{ext}$ $\qquad K = \frac{1}{2}mv^{2}$ $\qquad W_{c} = -\Delta U$
+$W = \int\vec{F}\cdot d\vec{s}$ $\qquad W = \vec{F}\cdot\Delta\vec{s}$ $\qquad P = \frac{dE}{dt}$ $\qquad P_{\text{moy}} = \frac{\Delta E}{\Delta t}$ $\qquad P = \vec{F}\cdot\vec{v}$
         </div>
-        <div class="box green" data-render>
-<div class="box-title">Chapitre 10 : L'induction magnétique (provisoire, manuel)</div>
-$\Phi_{B} = \int\vec{B}\cdot d\vec{A}$ $\qquad \Phi_{B} = BA\cos\theta$ ($\theta$ entre $\vec{B}$ et la perpendiculaire à la surface)
-$ℰ = -N\frac{d\Phi_{B}}{dt}$ (loi de Faraday ; le signe moins traduit la loi de Lenz) $\qquad i = \frac{ℰ}{R}$
-$ℰ = vB\ell$ (conducteur en mouvement) $\qquad ℰ = \int(\vec{v}\times\vec{B})\cdot d\vec{\ell}$
-$ℰ = NBA\omega\sin(\omega t)$ $\qquad ℰ_{m} = NBA\omega$ $\qquad \omega = 2\pi f$ (générateur)
-$∮\vec{E}\cdot d\vec{s} = -\frac{d\Phi_{B}}{dt}$ (champ électrique induit)
+        <div class="box slate ref-bub" data-bub="vect" data-render>
+<div class="box-title bub-head"><span>Vecteurs</span><span class="bub-move"><button type="button" data-mv="up" aria-label="Monter la bulle">▲</button><button type="button" data-mv="down" aria-label="Descendre la bulle">▼</button></span></div>
+$\vec{A}\cdot\vec{B} = A_{x}B_{x} + A_{y}B_{y} + A_{z}B_{z} = |\vec{A}||\vec{B}|\cos\theta$
+$\vec{A}\times\vec{B} = (A_{y}B_{z} - A_{z}B_{y})\vec{i} + (A_{z}B_{x} - A_{x}B_{z})\vec{j} + (A_{x}B_{y} - A_{y}B_{x})\vec{k}$
+$|\vec{A}\times\vec{B}| = |\vec{A}||\vec{B}|\sin\theta$
         </div>
-        <div class="box-title">Aide-mémoire de l'intra 2 (formules_A26_intra2)</div>
-        <div class="box green" data-render>
-<div class="box-title">Circuits</div>
+        <div class="box slate ref-bub" data-bub="integ" data-render>
+<div class="box-title bub-head"><span>Intégrales</span><span class="bub-move"><button type="button" data-mv="up" aria-label="Monter la bulle">▲</button><button type="button" data-mv="down" aria-label="Descendre la bulle">▼</button></span></div>
+$\int ax^{n}\,dx = a\frac{x^{n+1}}{n+1}$ $(n \neq -1)$ $\qquad \int\frac{dx}{x} = \ln|x|$ $\qquad \int\text{e}^{ax}\,dx = \frac{1}{a}\text{e}^{ax}$
+$\int\frac{dx}{(a + bx)^{2}} = -\frac{1}{b(a + bx)}$ $\qquad \int\frac{dx}{(x^{2} + a^{2})^{3/2}} = \frac{x}{a^{2}\sqrt{x^{2} + a^{2}}}$ $\qquad \int\sin(ax) = -\frac{1}{a}\cos(ax)$
+$\int\frac{dx}{\sqrt{x^{2} + a^{2}}} = \ln\left|x + \sqrt{x^{2} + a^{2}}\right|$ $\qquad \int\frac{x\,dx}{(x^{2} + a^{2})^{3/2}} = -\frac{1}{\sqrt{x^{2} + a^{2}}}$ $\qquad \int\cos(ax) = \frac{1}{a}\sin(ax)$
+        </div>
+        <div class="box slate ref-bub" data-bub="elec" data-render>
+<div class="box-title bub-head"><span>Électrostatique</span><span class="bub-move"><button type="button" data-mv="up" aria-label="Monter la bulle">▲</button><button type="button" data-mv="down" aria-label="Descendre la bulle">▼</button></span></div>
+$\lambda = \frac{dq}{dL}$ ou $\lambda = \frac{Q}{L}$ $\qquad \sigma = \frac{dq}{dA}$ ou $\sigma = \frac{Q}{A}$ $\qquad \rho = \frac{dq}{dV}$ ou $\rho = \frac{Q}{V}$
+$\vec{F}_{12} = k\frac{q_{1}q_{2}}{r_{12}^{2}}\vec{u}_{12} = k\frac{q_{1}q_{2}}{r_{12}^{3}}\vec{r}_{12}$ $\qquad \vec{u}_{12} = \frac{\vec{r}_{12}}{r_{12}} = \frac{\vec{r}_{1} - \vec{r}_{2}}{r_{12}}$
+$\vec{E} = \sum_{i=1}^{N}k\frac{q_{i}}{r_{i}^{2}}\vec{u}_{ri}$ $\qquad \vec{E} = \int k\frac{dq}{r^{2}}\vec{u}_{r}$ $\qquad \vec{F}_{e} = q\vec{E}$
+$\vec{E} = \frac{\sigma}{2\varepsilon_{0}}\vec{u}_{n}$ $\qquad \vec{E} = \frac{|\sigma|}{\varepsilon_{0}}\vec{u}_{-+}$ $\qquad U_{e} = \sum_{i&lt;j}^{N}k\frac{q_{i}q_{j}}{r_{ij}}$ $\qquad \Delta U_{e} = q\Delta V$
+$\Delta V = V_{b} - V_{a} = -\int_{a}^{b}\vec{E}\cdot d\vec{s}$ $\qquad V = \sum_{i=1}^{N}\frac{kq_{i}}{r_{i}}$ $\qquad V = k\int\frac{dq}{r}$
+$\vec{E} = -\left(\frac{\partial V}{\partial x}\vec{i} + \frac{\partial V}{\partial y}\vec{j} + \frac{\partial V}{\partial z}\vec{k}\right)$ $\qquad ℰ_{\text{pile}} = \frac{W_{\text{pile}}}{q}$
+        </div>
+        <div class="box green ref-bub" data-bub="circ" data-render>
+<div class="box-title bub-head"><span>Circuits</span><span class="bub-move"><button type="button" data-mv="up" aria-label="Monter la bulle">▲</button><button type="button" data-mv="down" aria-label="Descendre la bulle">▼</button></span></div>
 $C = \frac{Q}{\Delta V_{C}}$ $\qquad C_{vide} = \frac{\varepsilon_{0}A}{d}$ $\qquad C = \kappa C_{vide}$ $\qquad \vec{E} = \frac{\vec{E}_{ext}}{\kappa}$
 $U_{C} = \frac{1}{2}Q\Delta V = \frac{1}{2}C(\Delta V)^{2} = \frac{Q^{2}}{2C}$ $\qquad u = \frac{1}{2}\varepsilon_{0}E^{2}$
 $C_{eq} = \sum_{n=1}^{N}C_{n}$ $\qquad \frac{1}{C_{eq}} = \sum_{n=1}^{N}\frac{1}{C_{n}}$
@@ -1049,44 +1066,13 @@ $R_{eq} = \sum_{n=1}^{N}R_{n}$ $\qquad \frac{1}{R_{eq}} = \sum_{n=1}^{N}\frac{1}
 $Q = Q_{m}(1 - \text{e}^{-t/\tau})$ $\qquad Q = Q_{m}\text{e}^{-t/\tau}$ $\qquad I = I_{m}\text{e}^{-t/\tau} = \frac{Q_{m}}{RC}\text{e}^{-t/\tau}$
 $\tau = RC$ $\qquad t_{1/2} = \tau\ln(2)$
         </div>
-        <div class="box slate" data-render>
-<div class="box-title">Constantes et valeurs utiles</div>
-$g = 9,81\u{N/kg}$ $\qquad N_{A} = 6,022\times10^{-23}$ (écrit ainsi sur la feuille ; la valeur usuelle est $6,022\times10^{23}$) $\qquad c = 3,00\times10^{8}\u{m/s}$
-$\varepsilon_{0} = 8,854\times10^{-12}\u{F/m}$ $\qquad k = \frac{1}{4\pi\epsilon_{0}} = 8,9876\times10^{9}\u{N·m^{2}/C^{2}}$ $\qquad e = 1,602\times10^{-19}\u{C}$
-$m_{e} = 9,1094\times10^{-31}\u{kg}$ $\qquad m_{p} = 1,6726\times10^{-27}\u{kg}$ $\qquad m_{n} = 1,6749\times10^{-27}\u{kg}$ $\qquad \mu_{0} = 4\pi\times10^{-7}\u{T·m/A}$
+        <div class="box green ref-bub" data-bub="magn" data-render>
+<div class="box-title bub-head"><span>Magnétisme</span><span class="bub-move"><button type="button" data-mv="up" aria-label="Monter la bulle">▲</button><button type="button" data-mv="down" aria-label="Descendre la bulle">▼</button></span></div>
+$\vec{B} = \frac{\mu_{0}I}{4\pi}\int_{\text{fil}}\frac{d\vec{\ell}\times\vec{r}}{r^{3}}$ $\qquad \vec{B} = \frac{\mu_{0}I}{2\pi\rho}\vec{u}_{\ell}\times\vec{u}_{\perp}$ $\qquad \vec{B} = \frac{\mu_{0}I}{2R}\vec{k}$ $\qquad B = \mu_{0}nI$ où $n = \frac{N}{L}$
+$\vec{F}_{m} = q\vec{v}\times\vec{B}$ $\qquad \vec{F}_{m} = I\vec{\ell}\times\vec{B}$ $\qquad \vec{F} = q\vec{E} + q\vec{v}\times\vec{B}$
+$\Phi_{B} = \int_{\text{surface}}\vec{B}\cdot d\vec{A}$ $\qquad \Phi_{B} = \vec{B}\cdot\vec{A}$
+$ℰ_{\text{ind}} = -\frac{d\Phi_{B}}{dt}$ $\qquad ℰ_{\text{ind}} = -N\frac{d\Phi_{B}}{dt}$
         </div>
-        <div class="box slate" data-render>
-<div class="box-title">Mécanique</div>
-$\sum\vec{F} = m\vec{a}$ $\qquad \vec{v} = \frac{d\vec{r}}{dt}$ $\qquad \vec{a} = \frac{d\vec{v}}{dt} = \frac{d^{2}\vec{r}}{dt^{2}}$
-$x = x_{0} + v_{0x}t + \frac{1}{2}a_{x}t^{2}$ $\qquad x = x_{0} + \left(\frac{v_{0x} + v_{x}}{2}\right)t$
-$v_{x} = v_{0x} + a_{x}t$ $\qquad v_{x}^{2} = v_{0x}^{2} + 2a_{x}(x - x_{0})$ $\qquad a_{c} = \frac{v^{2}}{r}$
-$E = K + U$ $\qquad \Delta K + \Delta U = W_{nc} + W_{ext}$ $\qquad K = \frac{1}{2}mv^{2}$ $\qquad W_{c} = -\Delta U$
-$W = \int\vec{F}\cdot d\vec{s}$ $\qquad W = \vec{F}\cdot\Delta\vec{s}$ $\qquad P = \frac{dE}{dt}$ $\qquad P_{\text{moy}} = \frac{\Delta E}{\Delta t}$
-        </div>
-        <div class="box slate" data-render>
-<div class="box-title">Vecteurs</div>
-$\vec{A}\cdot\vec{B} = A_{x}B_{x} + A_{y}B_{y} + A_{z}B_{z} = |\vec{A}||\vec{B}|\cos\theta$
-$|\vec{A}\times\vec{B}| = |\vec{A}||\vec{B}|\sin\theta$
-$\vec{A}\times\vec{B} = (A_{y}B_{z} - A_{z}B_{y})\vec{i} + (A_{z}B_{x} - A_{x}B_{z})\vec{j} + (A_{x}B_{y} - A_{y}B_{x})\vec{k}$
-$\vec{i}\times\vec{j} = \vec{k}$ $\qquad \vec{j}\times\vec{k} = \vec{i}$ $\qquad \vec{k}\times\vec{i} = \vec{j}$ (ordre inverse : signe moins ; $\vec{i}\times\vec{i} = 0$) (diapos chap. 8)
-$\vec{u}_{\rho}\times\vec{u}_{\theta} = \vec{k}$ $\qquad \vec{u}_{\theta}\times\vec{k} = \vec{u}_{\rho}$ $\qquad \vec{k}\times\vec{u}_{\rho} = \vec{u}_{\theta}$ (coordonnées cylindriques)
-        </div>
-        <div class="box slate" data-render>
-<div class="box-title">Intégrales</div>
-$\int ax^{n}\,dx = a\frac{x^{n+1}}{n+1}$ $(n \neq -1)$ $\qquad \int\frac{dx}{x} = \ln|x|$ $\qquad \int\text{e}^{ax}\,dx = \frac{1}{a}\text{e}^{ax}$
-$\int\frac{dx}{(a + bx)^{2}} = -\frac{1}{b(a + bx)}$ $\qquad \int\sin(ax) = -\frac{1}{a}\cos(ax)$ $\qquad \int\cos(ax) = \frac{1}{a}\sin(ax)$
-$\int\frac{dx}{\sqrt{x^{2} + a^{2}}} = \ln\left|x + \sqrt{x^{2} + a^{2}}\right|$
-$\int\frac{dx}{(x^{2} + a^{2})^{3/2}} = \frac{x}{a^{2}\sqrt{x^{2} + a^{2}}}$ $\qquad \int\frac{x\,dx}{(x^{2} + a^{2})^{3/2}} = -\frac{1}{\sqrt{x^{2} + a^{2}}}$
-        </div>
-        <div class="box slate" data-render>
-<div class="box-title">Électrostatique</div>
-$\lambda = \frac{dq}{dL}$ ou $\lambda = \frac{Q}{L}$ $\qquad \sigma = \frac{dq}{dA}$ ou $\sigma = \frac{Q}{A}$ $\qquad \rho = \frac{dq}{dV}$ ou $\rho = \frac{Q}{V}$
-$\vec{F}_{12} = k\frac{q_{1}q_{2}}{r_{12}^{2}}\vec{u}_{12} = k\frac{q_{1}q_{2}}{r_{12}^{3}}\vec{r}_{12}$ $\qquad \vec{u}_{12} = \frac{\vec{r}_{12}}{r_{12}} = \frac{\vec{r}_{1} - \vec{r}_{2}}{r_{12}}$
-$\vec{E} = \sum_{i=1}^{N}k\frac{q_{i}}{r_{i}^{2}}\vec{u}_{ri}$ $\qquad \vec{E} = \int k\frac{dq}{r^{2}}\vec{u}_{r}$ $\qquad \vec{F}_{e} = q\vec{E}$
-$\vec{E} = \frac{\sigma}{2\varepsilon_{0}}\vec{u}_{n}$ $\qquad \vec{E} = \frac{|\sigma|}{\varepsilon_{0}}\vec{u}_{-+}$
-$U_{e} = \sum_{i&lt;j}^{N}k\frac{q_{i}q_{j}}{r_{ij}}$ $\qquad \Delta U_{e} = q\Delta V$
-$\Delta V = V_{b} - V_{a} = -\int_{a}^{b}\vec{E}\cdot d\vec{s}$ $\qquad V = \sum_{i=1}^{N}\frac{kq_{i}}{r_{i}}$ $\qquad V = k\int\frac{dq}{r}$
-$\vec{E} = -\left(\frac{\partial V}{\partial x}\vec{i} + \frac{\partial V}{\partial y}\vec{j} + \frac{\partial V}{\partial z}\vec{k}\right)$ $\qquad ℰ = \frac{W_{pile}}{q}$
         </div>
       </div>
     </div>
@@ -12887,7 +12873,64 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       selectChapter(ex.chapter);
       selectExercise(id, true);
     }
-    function openRef() { openModal(currentCourse && currentCourse.id === "em" ? "refModalEm" : currentCourse && currentCourse.id === "proba" ? "refModalProba" : "refModal"); }
+    function openRef() {
+      const em = currentCourse && currentCourse.id === "em";
+      if (em) refBubblesApply();
+      openModal(em ? "refModalEm" : currentCourse && currentCourse.id === "proba" ? "refModalProba" : "refModal");
+    }
+
+    // ---------- Aide-mémoire d'électricité : ordre des bulles, gardé par chapitre (version 52) ----------
+    // prefs.refOrderEm = { "8": ["magn", "circ", …], … } ; clé = chapitre de l'exercice ouvert ("cours" hors exercice).
+    const REF_BUB_SHEET = ["const", "meca", "vect", "integ", "elec", "circ", "magn"];   // ordre de la feuille officielle
+    function refBubbleKey() {
+      const ex = currentExId && EXERCISES.find(e => e.id === currentExId);
+      return ex && ex.course === "em" ? String(ex.chapter) : "cours";
+    }
+    function refBubbleDefault(key) {
+      const n = Number(key), first = n >= 8 ? "magn" : n >= 5 ? "circ" : null;
+      return first ? [first, ...REF_BUB_SHEET.filter(b => b !== first)] : REF_BUB_SHEET.slice();
+    }
+    function refBubbleOrder(key) {
+      const saved = (prefs.refOrderEm || {})[key];
+      if (!Array.isArray(saved)) return refBubbleDefault(key);
+      return [...saved.filter(b => REF_BUB_SHEET.includes(b)), ...REF_BUB_SHEET.filter(b => !saved.includes(b))];
+    }
+    function refBubblesApply() {
+      const box = $("refBubblesEm");
+      if (!box) return;
+      refBubbleOrder(refBubbleKey()).forEach(b => { const el = box.querySelector(`[data-bub="${b}"]`); if (el) box.appendChild(el); });
+      const all = [...box.children];
+      all.forEach((el, i) => {
+        el.querySelector('[data-mv="up"]').disabled = i === 0;
+        el.querySelector('[data-mv="down"]').disabled = i === all.length - 1;
+      });
+    }
+    function refBubbleMove(bub, dir) {
+      const key = refBubbleKey(), order = refBubbleOrder(key), i = order.indexOf(bub), j = i + (dir === "up" ? -1 : 1);
+      if (i < 0 || j < 0 || j >= order.length) return;
+      [order[i], order[j]] = [order[j], order[i]];
+      prefs.refOrderEm = Object.assign({}, prefs.refOrderEm, { [key]: order });
+      savePrefs();
+      refBubblesApply();
+      const el = $("refBubblesEm").querySelector(`[data-bub="${bub}"]`);
+      el.classList.add("bub-moved"); setTimeout(() => el.classList.remove("bub-moved"), 350);
+      el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+    // Au lever du doigt ou du crayon, une seule fois par toucher (le « click » ne vient pas toujours sur iPad)
+    (() => {
+      let last = 0;
+      const run = e => {
+        const b = e.target.closest && e.target.closest(".bub-move button");
+        if (!b) return;
+        e.stopPropagation();
+        if (e.cancelable) e.preventDefault();
+        if (Date.now() - last < 600) return;
+        last = Date.now();
+        refBubbleMove(b.closest(".ref-bub").dataset.bub, b.dataset.mv);
+      };
+      const box = document.getElementById("refBubblesEm");
+      if (box) { box.addEventListener("pointerup", run); box.addEventListener("touchend", run, { passive: false }); box.addEventListener("click", run); }
+    })();
     function leaveToCourse() {
       if (act) cancelStroke();
       saveNow();
