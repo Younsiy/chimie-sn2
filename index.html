@@ -15550,8 +15550,8 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
     const CHEM_FINAL = new Set(["Calcul du pH des bases faibles", "Sels acides et basiques"]);
     const chemFinal = e => e.chapter >= 5 || CHEM_FINAL.has(e.section);
     // Mini-test de chimie : exercices surlignés en rose dans les listes (pas une section à part)
-    // Exercices conseillés des chap. 1, 2 et 3 pour l'examen final de chimie (version 57) ; remplace l'ancien surlignage du mini-test
-    const CHEM_FOCUS = new Set(["ch1-ex1.1", "ch1-p23", "ch1-ex1.5", "ch1-p66", "ch1-p22", "ch1-p73", "ch1-p41", "ch1-p53", "ch1-p45", "ch1-p71", "ch1-p70", "ch1-p67", "ch2-p28", "ch2-p49", "chrev-9", "chrev-10", "ch2-p44", "ch2-p77ef", "ch3-p21", "ch3-p52", "ch3-p47", "ch3-p40", "ch3-ex3.11", "chrev-16"]);
+    // Exercices conseillés des chap. 1 à 6 pour l'examen final de chimie (versions 57-58) ; remplace l'ancien surlignage du mini-test
+    const CHEM_FOCUS = new Set(["ch4-p42", "ch4-p48", "ch5-p26", "ch5-p71", "ch6-p29", "ch6-p34", "chrev-22", "chrev-25", "chrev-26", "ch1-ex1.1", "ch1-p23", "ch1-ex1.5", "ch1-p66", "ch1-p22", "ch1-p73", "ch1-p41", "ch1-p53", "ch1-p45", "ch1-p71", "ch1-p70", "ch1-p67", "ch2-p28", "ch2-p49", "chrev-9", "chrev-10", "ch2-p44", "ch2-p77ef", "ch3-p21", "ch3-p52", "ch3-p47", "ch3-p40", "ch3-ex3.11", "chrev-16"]);
     const isMini = e => e.course === "chimie" && CHEM_FOCUS.has(e.id);
     courseById("chimie").exams = [
       { id: "ex1", name: "Examen 1", has: e => e.chapter === 1 },
