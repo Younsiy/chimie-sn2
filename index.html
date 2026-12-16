@@ -786,6 +786,23 @@
     <div class="modal-card wide">
       <div class="modal-head"><h3>Aide-mémoire NDC (202-SN2-RE) &amp; tableau des K<sub>a</sub></h3><button class="tb-btn" onclick="closeModal('refModal')" aria-label="Fermer"><span data-ic="x"></span></button></div>
       <div class="modal-body selectable">
+        <div class="box green" data-render>
+<div class="box-title">Chapitre 1 — Propriétés des solutions (méthodes du prof)</div>
+**Notations :** slt = soluté, slv = solvant, sln = solution.
+**Unités :** $C = \frac{n_{\text{slt}}}{V_{\text{sln}}\ (\text{L})}$ $\qquad b = \frac{n_{\text{slt}}}{m_{\text{slv}}\ (\text{kg})}$ $\qquad \chi_{\text{slt}} = \frac{n_{\text{slt}}}{n_{\text{slt}} + n_{\text{slv}}}$ $\qquad \%\ m/m = \frac{m_{\text{slt}}}{m_{\text{sln}}}\times100$ $\qquad \text{ppm} = \frac{m_{\text{slt}}\ (\text{mg})}{V_{\text{sln}}\ (\text{L})}$
+**Conversions :** partir de la définition (ex. 0,5 mol pour 1 000 g d'**eau** ; 40 g pour 100 g de solution ; 12 mol pour 1 000 mL de solution), puis schéma soluté → solution → solvant (÷ masse molaire, ÷ ou × masse volumique, $m_{\text{slv}} = m_{\text{sln}} - m_{\text{slt}}$).
+**Dilution :** $C_1V_1 = C_2V_2$ (seulement si les deux sont en mol/L). **Mélange :** $C_fV_f = C_1V_1 + C_2V_2$.
+**Pression de vapeur :** $P_{\text{sln}} = P^{\circ}_{\text{slv}}\cdot\frac{n_{\text{slv}}}{n_{\text{slv}} + i\,n_{\text{slt}}}$ (le i ne touche jamais le solvant).
+**Températures :** $\Delta T_{\text{éb}} = K_{\text{éb}}\cdot i\cdot b$ $\qquad \Delta T_{\text{cong}} = K_{\text{cong}}\cdot i\cdot b$ (ΔT toujours positif). Non-électrolyte : i = 1. Deux solutés : additionner les effets.
+**Électrolyte faible :** bilan en molalité (b ; −x ; +x…) ; $i = \frac{\text{ligne finale}}{b}$ ; $\alpha = \frac{x}{b}$. Dimères : i &lt; 1.
+| Solvant | Éb. normal (°C) | $K_{\text{éb}}$ | Cong. normal (°C) | $K_{\text{cong}}$ (°C·kg/mol) |
+| Eau | 100 | 0,512 | 0 | 1,86 |
+| Benzène | 80,1 | 2,53 | 5,5 | 5,12 |
+| Éthanol | 78,4 | 1,22 | −117,3 | 1,99 |
+| Acide acétique | 117,9 | 2,93 | 16,6 | 3,90 |
+| Cyclohexane | 80,7 | 2,79 | 6,6 | 20,0 |
+Tableaux 1.3 et 1.4 du manuel (à 101,3 kPa).
+        </div>
         <div class="ref-grid">
           <div class="box blue" data-render>
 <div class="box-title">Chapitre 2 — Cinétique chimique</div>
@@ -1328,6 +1345,868 @@ $$n = \frac{z_{\alpha/2}^{2}\,N p(1 - p)}{(N - 1)(ME)^{2} + z_{\alpha/2}^{2}\,p(
   <div id="toast"></div>
 
   <script type="text/plain" id="exData">
+=== ch1-p1 | 1 | Nature des solutions | probleme | Problème 1 (p. 46)
+Q:
+Les diagrammes suivants illustrent chacun une solution aqueuse qui a été préparée avec un composé différent. Identifiez chacun de ces composés comme étant soit un non-électrolyte, soit un électrolyte faible, soit un électrolyte fort.
+[[fig:ch1-p1]]
+A:
+a) Électrolyte fort b) Non-électrolyte c) Électrolyte faible
+H:
+Électrolyte fort : complètement séparé en ions (100 %). Électrolyte faible : seulement une partie est séparée en ions. Non-électrolyte : les molécules restent entières.
+S:
+**a)** On ne voit que des particules séparées (des ions) : tout le composé s'est dissocié. C'est un **électrolyte fort**.
+**b)** On ne voit que des molécules entières (deux atomes collés), aucun ion : c'est un **non-électrolyte**.
+**c)** On voit surtout des molécules entières (paires rouge-vert) et seulement quelques particules séparées : le composé est dissocié en partie seulement (pas à 100 %). C'est un **électrolyte faible**.
+
+=== ch1-p2 | 1 | Nature des solutions | probleme | Problème 2 (p. 46)
+Q:
+Dites si chaque substance est un électrolyte fort, un électrolyte faible ou un non-électrolyte en solution aqueuse.
+a) {{H2O}}
+b) KCl
+c) {{HNO3}}
+d) {{CH3COOH}} (acide faible)
+e) {{C12H22O11}}
+A:
+a) Électrolyte très faible b) Électrolyte fort c) Électrolyte fort d) Électrolyte faible e) Non-électrolyte
+H:
+Composés ioniques, acides forts et bases fortes : électrolytes forts (100 % en ions). Acides et bases faibles : électrolytes faibles. Composés covalents qui ne sont ni acides ni bases : non-électrolytes.
+S:
+**a)** {{H2O}} s'ionise très peu ($\ce{2H2O <=> H3O+ + OH-}$) : **électrolyte très faible**.
+**b)** KCl est un composé ionique : il se sépare complètement en {{K+}} et {{Cl-}}. **Électrolyte fort**.
+**c)** {{HNO3}} est un des acides forts : ionisation à 100 %. **Électrolyte fort**.
+**d)** {{CH3COOH}} est un acide faible : il s'ionise seulement en partie. **Électrolyte faible**.
+**e)** {{C12H22O11}} (saccharose) est un composé covalent, ni acide ni base : il se dissout, mais les molécules restent entières. **Non-électrolyte**.
+
+=== ch1-p3 | 1 | Nature des solutions | probleme | Problème 3 (p. 46)
+Q:
+Dites si chaque substance est un électrolyte fort, un électrolyte faible ou un non-électrolyte en solution aqueuse.
+a) {{Ba(NO3)2}}
+b) Ne
+c) {{NH3}}
+d) NaOH
+A:
+a) Électrolyte fort b) Non-électrolyte c) Électrolyte faible d) Électrolyte fort
+H:
+Composés ioniques et bases fortes (hydroxydes de métal) : électrolytes forts. Bases faibles : électrolytes faibles. Atome ou molécule qui ne donne pas d'ions : non-électrolyte.
+S:
+**a)** {{Ba(NO3)2}} est un composé ionique : $\ce{Ba(NO3)2 -> Ba^{2+} + 2NO3-}$ à 100 %. **Électrolyte fort**.
+**b)** Ne est un atome (gaz noble) : il ne forme pas d'ions. **Non-électrolyte**.
+**c)** {{NH3}} est une base faible : $\ce{NH3 + H2O <=> NH4+ + OH-}$, seulement en partie. **Électrolyte faible**.
+**d)** NaOH est une base forte (hydroxyde de métal) : $\ce{NaOH -> Na+ + OH-}$ à 100 %. **Électrolyte fort**.
+
+=== ch1-ex1.1 | 1 | Dissolution et solubilité | interne | Exercice 1.1 (p. 10)
+Q:
+L'iode ({{I2}}) est-il plus soluble dans l'eau ou dans le disulfure de carbone ({{CS2}}) ?
+A:
+Dans le disulfure de carbone
+H:
+« Qui se ressemble s'assemble » : un soluté non polaire se dissout mieux dans un solvant non polaire ; un soluté polaire ou ionique, dans un solvant polaire.
+S:
+{{I2}} est une molécule non polaire (deux atomes identiques). L'eau est polaire, tandis que {{CS2}} est non polaire (molécule linéaire et symétrique). « Qui se ressemble s'assemble » : les forces entre {{I2}} et {{CS2}} sont du même type (forces de dispersion). {{I2}} est donc **plus soluble dans le disulfure de carbone**.
+
+=== ch1-p7 | 1 | Dissolution et solubilité | probleme | Problème 7 (p. 46)
+Q:
+Pourquoi {{C10H8}} (naphtalène) est-il plus soluble que CsF dans le benzène ({{C6H6}}) ?
+A:
+Le naphtalène est non polaire comme le benzène (mêmes forces de dispersion) ; CsF est ionique : ses attractions ion-ion sont trop fortes pour être brisées par le benzène.
+H:
+« Qui se ressemble s'assemble ». Comparer le type de forces dans le soluté et dans le solvant.
+S:
+- CsF est un composé ionique : les attractions ion-ion sont très fortes. Le benzène est non polaire : les interactions ion-dipôle induit qu'il peut faire sont trop faibles pour stabiliser les ions. CsF se dissout donc très peu dans le benzène.
+- Le naphtalène est non polaire : entre ses molécules, il n'y a que de faibles forces de dispersion, les mêmes que dans le benzène liquide. « Qui se ressemble s'assemble » : le naphtalène se dissout facilement dans le benzène.
+
+=== ch1-p8 | 1 | Dissolution et solubilité | probleme | Problème 8 (p. 46)
+Q:
+Expliquez la variation de la solubilité des alcools suivants dans l'eau :
+| Composé | Solubilité dans l'eau (g/100 g, 20 °C) |
+| {{CH3OH}} | ∞ |
+| {{CH3CH2OH}} | ∞ |
+| {{CH3CH2CH2OH}} | ∞ |
+| {{CH3CH2CH2CH2OH}} | 9 |
+| {{CH3CH2CH2CH2CH2OH}} | 2,7 |
+Note : Le symbole ∞ signifie que l'eau et l'alcool sont miscibles.
+A:
+Plus la chaîne de carbones est longue, moins la molécule est polaire : le groupe —OH fait des liaisons hydrogène avec l'eau, mais pas la chaîne. La solubilité diminue.
+H:
+Le groupe —OH est polaire et fait des liaisons hydrogène avec l'eau ; la chaîne C—C—C… est non polaire. Quelle partie prend le plus de place quand la chaîne s'allonge ?
+S:
+Chaque alcool a deux parties :
+- le groupe **—OH**, polaire, qui fait des liaisons hydrogène avec l'eau (il favorise la solubilité) ;
+- la **chaîne de carbones**, non polaire, qui ressemble à un hydrocarbure (elle nuit à la solubilité).
+Quand la chaîne s'allonge, la partie non polaire prend de plus en plus de place et le —OH compte de moins en moins : la molécule devient moins polaire. « Qui se ressemble s'assemble » : elle se dissout de moins en moins dans l'eau, un solvant polaire. Les trois petits alcools sont miscibles ; à 4 et 5 carbones, la solubilité baisse (9 puis 2,7 g/100 g).
+
+=== ch1-p56 | 1 | Dissolution et solubilité | probleme | Problème 56 (p. 49)
+Q:
+L'eau et le méthanol sont deux liquides miscibles entre eux, mais non miscibles avec l'octane ({{C8H18}}). Lequel des diagrammes suivants illustre correctement le mélange de volumes égaux de ces trois liquides à 20 °C ? On peut, dans ce cas-ci, faire l'approximation que les volumes s'additionnent (les masses volumiques des liquides à cette température sont de 0,792 g/mL pour le méthanol, de 0,703 g/mL pour l'octane et de 0,998 g/mL pour l'eau).
+[[fig:ch1-p56]]
+A:
+c)
+H:
+Deux liquides miscibles forment une seule phase ; un liquide non miscible forme une couche à part. Le liquide le moins dense flotte au-dessus.
+S:
+- L'eau et le méthanol sont miscibles : ils forment **une seule couche**, qui contient 2 volumes sur 3.
+- L'octane n'est pas miscible avec eux : il forme **une autre couche**, de 1 volume sur 3.
+- L'octane est le moins dense (0,703 g/mL, plus petit que l'eau et le méthanol) : sa couche est **en haut**.
+Il faut donc deux couches : une petite en haut (octane, 1/3) et une grosse en bas (eau + méthanol, 2/3). C'est le diagramme **c)**.
+
+=== ch1-ex1.3 | 1 | Molarité | interne | Exercice 1.3 (p. 16)
+Q:
+Quelle est la concentration molaire volumique d'une solution aqueuse contenant 1,77 g d'éthanol ({{C2H5OH}}) dans un volume de 85,0 mL ?
+A:
+0,452 mol/L
+H:
+Molarité : $C = \frac{n_{\text{slt}}}{V_{\text{sln}}\ (\text{L})}$ ; $n = \frac{m}{M}$.
+S:
+Masse molaire de {{C2H5OH}} : 2(12,01) + 6(1,008) + 16,00 = 46,07 g/mol.
+$$n_{\text{slt}} = \frac{1,77\u{g}}{46,07\u{g/mol}} = 0,03842\u{mol}$$
+$$C = \frac{n_{\text{slt}}}{V_{\text{sln}}} = \frac{0,03842\u{mol}}{0,0850\u{L}} = 0,452\u{mol/L}$$
+
+=== ch1-ex1.4 | 1 | Molarité | interne | Exercice 1.4 (p. 17)
+Q:
+Calculez le volume, en millilitres, d'une solution de NaOH 0,315 mol/L qui contiendrait 6,22 g de NaOH.
+A:
+494 mL
+H:
+$n = \frac{m}{M}$, puis $C = \frac{n}{V}$ donne $V = \frac{n}{C}$ (ou règle de 3 : 0,315 mol pour 1 000 mL).
+S:
+Masse molaire de NaOH : 22,99 + 16,00 + 1,008 = 40,00 g/mol.
+$$n = \frac{6,22\u{g}}{40,00\u{g/mol}} = 0,1555\u{mol}$$
+0,315 mol/L veut dire : 0,315 mol de NaOH pour 1 000 mL de solution. Règle de 3 :
+$$V = \frac{0,1555\u{mol}\times1\,000\u{mL}}{0,315\u{mol}} = 494\u{mL}$$
+
+=== ch1-p26 | 1 | Molarité | probleme | Problème 26 (p. 47)
+Q:
+Calculez la concentration molaire de chacune des solutions suivantes.
+a) 6,57 g de méthanol ({{CH3OH}}) dans 1,50 × 10^{2} mL de solution aqueuse
+b) 10,4 g de chlorure de calcium ({{CaCl2}}) dans 2,20 × 10^{2} mL de solution aqueuse
+c) 7,82 g de naphtalène ({{C10H8}}) dans 85,2 mL de solution de benzène
+A:
+a) 1,37 mol/L b) 0,426 mol/L c) 0,716 mol/L
+H:
+$C = \frac{n_{\text{slt}}}{V_{\text{sln}}\ (\text{L})}$ avec $n = \frac{m}{M}$.
+S:
+**a)** {{CH3OH}} : 32,04 g/mol.
+$$C = \frac{6,57\u{g}\div32,04\u{g/mol}}{0,150\u{L}} = \frac{0,2051\u{mol}}{0,150\u{L}} = 1,37\u{mol/L}$$
+**b)** {{CaCl2}} : 40,08 + 2(35,45) = 110,98 g/mol.
+$$C = \frac{10,4\u{g}\div110,98\u{g/mol}}{0,220\u{L}} = \frac{0,09371\u{mol}}{0,220\u{L}} = 0,426\u{mol/L}$$
+**c)** {{C10H8}} : 10(12,01) + 8(1,008) = 128,16 g/mol.
+$$C = \frac{7,82\u{g}\div128,16\u{g/mol}}{0,0852\u{L}} = \frac{0,06102\u{mol}}{0,0852\u{L}} = 0,716\u{mol/L}$$
+
+=== ch1-p27 | 1 | Molarité | probleme | Problème 27 (p. 47)
+Q:
+Dans chacun des cas suivants, calculez le volume (en millilitres) qu'il faut prélever pour obtenir la masse de soluté indiquée.
+a) 2,14 g de chlorure de sodium dans une solution à 0,270 mol/L
+b) 4,30 g d'éthanol ({{C2H5OH}}) dans une solution à 1,50 mol/L
+c) 0,85 g d'acide acétique ({{CH3COOH}}) dans une solution à 0,30 mol/L
+A:
+a) 136 mL b) 62,2 mL c) 47 mL
+H:
+$n = \frac{m}{M}$, puis règle de 3 avec la définition de la concentration (C mol pour 1 000 mL de solution).
+S:
+**a)** NaCl : 58,44 g/mol. $n = \frac{2,14}{58,44} = 0,03662\u{mol}$. On a 0,270 mol pour 1 000 mL :
+$$V = \frac{0,03662\u{mol}\times1\,000\u{mL}}{0,270\u{mol}} = 136\u{mL}$$
+**b)** {{C2H5OH}} : 46,07 g/mol. $n = \frac{4,30}{46,07} = 0,09334\u{mol}$. On a 1,50 mol pour 1 000 mL :
+$$V = \frac{0,09334\u{mol}\times1\,000\u{mL}}{1,50\u{mol}} = 62,2\u{mL}$$
+**c)** {{CH3COOH}} : 60,05 g/mol. $n = \frac{0,85}{60,05} = 0,01415\u{mol}$. On a 0,30 mol pour 1 000 mL :
+$$V = \frac{0,01415\u{mol}\times1\,000\u{mL}}{0,30\u{mol}} = 47\u{mL}$$
+
+=== ch1-ex1.5 | 1 | Dilution et mélange | interne | Exercice 1.5 (p. 18)
+Q:
+Décrivez la préparation de 2,00 × 10^{2} mL d'une solution de NaOH à 0,866 mol/L à partir d'une solution à 5,07 mol/L.
+A:
+Prélever 34,2 mL de la solution à 5,07 mol/L et diluer avec de l'eau jusqu'à 200 mL.
+H:
+Dilution : le nombre de moles de soluté ne change pas ($n_i = n_f$), donc $C_1V_1 = C_2V_2$ (1 = solution concentrée, 2 = solution diluée).
+S:
+Lors d'une dilution, le nombre de moles de NaOH ne change pas : $C_1V_1 = C_2V_2$ (1 = concentrée, 2 = diluée).
+$$V_1 = \frac{C_2V_2}{C_1} = \frac{(0,866\u{mol/L})(200\u{mL})}{5,07\u{mol/L}} = 34,2\u{mL}$$
+On prélève **34,2 mL** de la solution à 5,07 mol/L, on les met dans une fiole jaugée de 200 mL, puis on ajoute de l'eau jusqu'au trait de jauge (200 mL) et on agite.
+
+=== ch1-p30 | 1 | Dilution et mélange | probleme | Problème 30 (p. 48)
+Q:
+Quel volume d'une solution de {{Mg(NO3)2}} à 0,416 mol/L doit être ajouté à 255 mL d'une solution de {{KNO3}} à 0,102 mol/L pour obtenir une solution finale ayant une concentration en ions {{NO3-}} de 0,278 mol/L ? On suppose que les volumes sont additifs.
+A:
+81,0 mL
+H:
+Mélange : $C_fV_f = C_1V_1 + C_2V_2$, écrit pour les ions {{NO3-}}. Attention : $\ce{Mg(NO3)2 -> Mg^{2+} + 2NO3-}$ donne 2 {{NO3-}}, donc $[\ce{NO3-}] = 2\times0,416$.
+S:
+Concentration des ions {{NO3-}} dans chaque solution :
+- $\ce{Mg(NO3)2 -> Mg^{2+} + 2NO3-}$ : $[\ce{NO3-}] = 2\times0,416 = 0,832\u{mol/L}$
+- $\ce{KNO3 -> K+ + NO3-}$ : $[\ce{NO3-}] = 0,102\u{mol/L}$
+Soit x le volume (en mL) de {{Mg(NO3)2}}. Volumes additifs : $V_f = x + 255$.
+$$C_fV_f = C_1V_1 + C_2V_2$$
+$$0,278\,(x + 255) = 0,832\,x + 0,102\,(255)$$
+$$0,278\,x + 70,89 = 0,832\,x + 26,01 \;\Rightarrow\; 44,88 = 0,554\,x \;\Rightarrow\; x = 81,0\u{mL}$$
+
+=== ch1-p31 | 1 | Dilution et mélange | probleme | Problème 31 (p. 48)
+Q:
+Vous voulez diluer 505 mL d'une solution de HCl à 0,125 mol/L à exactement 0,100 mol/L. En présumant que les volumes sont additifs, quelle quantité d'eau devez-vous ajouter ?
+A:
+126 mL d'eau
+H:
+Dilution : $C_1V_1 = C_2V_2$ donne le volume final ; eau à ajouter = $V_2 - V_1$.
+S:
+$$V_2 = \frac{C_1V_1}{C_2} = \frac{(0,125\u{mol/L})(505\u{mL})}{0,100\u{mol/L}} = 631\u{mL}$$
+$$V_{\text{eau}} = V_2 - V_1 = 631\u{mL} - 505\u{mL} = 126\u{mL}$$
+
+=== ch1-p32 | 1 | Dilution et mélange | probleme | Problème 32 (p. 48)
+Q:
+On mélange 35,2 mL d'une solution de {{KMnO4}} à 1,66 mol/L avec 16,7 mL d'une solution de {{KMnO4}} à 0,892 mol/L. Calculez la concentration de la solution finale. (On suppose que les volumes sont additifs.)
+A:
+1,41 mol/L
+H:
+Mélange : $C_fV_f = C_1V_1 + C_2V_2$ avec $V_f = V_1 + V_2$.
+S:
+Volumes additifs : $V_f = 35,2 + 16,7 = 51,9\u{mL}$.
+$$C_fV_f = C_1V_1 + C_2V_2$$
+$$C_f(51,9\u{mL}) = (1,66\u{mol/L})(35,2\u{mL}) + (0,892\u{mol/L})(16,7\u{mL}) = 58,43 + 14,90$$
+$$C_f = \frac{73,33}{51,9} = 1,41\u{mol/L}$$
+
+=== ch1-ex1.6 | 1 | Molalité | interne | Exercice 1.6 (p. 19)
+Q:
+Quelle est la molalité d'une solution formée de 7,78 g d'urée [{{(NH2)2CO}}] dans 203 g d'eau ?
+A:
+0,638 mol/kg
+H:
+Molalité : $b = \frac{n_{\text{slt}}}{m_{\text{slv}}\ (\text{kg})}$ (kilogrammes de **solvant**, pas de solution).
+S:
+Masse molaire de l'urée : 2(14,01) + 4(1,008) + 12,01 + 16,00 = 60,06 g/mol.
+$$n_{\text{slt}} = \frac{7,78\u{g}}{60,06\u{g/mol}} = 0,1295\u{mol}$$
+$$b = \frac{n_{\text{slt}}}{m_{\text{slv}}} = \frac{0,1295\u{mol}}{0,203\u{kg}} = 0,638\u{mol/kg}$$
+
+=== ch1-p18 | 1 | Molalité | probleme | Problème 18 (p. 47)
+Q:
+Calculez la molalité de chacune des solutions aqueuses suivantes.
+a) 14,3 g de saccharose ({{C12H22O11}}) dans 676 g d'eau
+b) 7,20 mol d'éthylène glycol ({{C2H6O2}}) dans 3546 g d'eau
+A:
+a) 0,0618 mol/kg b) 2,03 mol/kg
+H:
+$b = \frac{n_{\text{slt}}}{m_{\text{slv}}\ (\text{kg})}$.
+S:
+**a)** Saccharose : 342,30 g/mol.
+$$b = \frac{14,3\u{g}\div342,30\u{g/mol}}{0,676\u{kg}} = \frac{0,04178\u{mol}}{0,676\u{kg}} = 0,0618\u{mol/kg}$$
+**b)** Les moles sont déjà données :
+$$b = \frac{7,20\u{mol}}{3,546\u{kg}} = 2,03\u{mol/kg}$$
+
+=== ch1-ex1.7 | 1 | Pourcentages | interne | Exercice 1.7 (p. 20)
+Q:
+On dissout 6,44 g de naphtalène ({{C10H8}}) dans 80,1 g de benzène ({{C6H6}}). Calculez le pourcentage massique du naphtalène dans cette solution.
+A:
+7,44 %
+H:
+$\%\ m/m = \frac{m_{\text{slt}}}{m_{\text{sln}}}\times100$, avec $m_{\text{sln}} = m_{\text{slt}} + m_{\text{slv}}$.
+S:
+$$m_{\text{sln}} = 6,44\u{g} + 80,1\u{g} = 86,5\u{g}$$
+$$\%\ m/m = \frac{m_{\text{slt}}}{m_{\text{sln}}}\times100 = \frac{6,44\u{g}}{86,5\u{g}}\times100 = 7,44\ \%$$
+
+=== ch1-p17 | 1 | Pourcentages | probleme | Problème 17 (p. 47)
+Q:
+Calculez la quantité d'eau (en grammes) qu'il faut ajouter :
+a) à 5,00 g d'urée [{{(NH2)2CO}}] pour préparer une solution dont le pourcentage massique est de 16,2 % ;
+b) à 26,2 g de {{MgCl2}} pour préparer une solution dont le pourcentage massique est de 1,50 %.
+A:
+a) 25,9 g b) 1,72 × 10^{3} g
+H:
+16,2 % m/m veut dire 16,2 g de soluté pour 100 g de solution : règle de 3 pour trouver la masse de solution, puis $m_{\text{slv}} = m_{\text{sln}} - m_{\text{slt}}$.
+S:
+**a)** 16,2 g d'urée pour 100 g de solution. Pour 5,00 g d'urée (règle de 3) :
+$$m_{\text{sln}} = \frac{5,00\u{g}\times100\u{g}}{16,2\u{g}} = 30,9\u{g}$$
+$$m_{\text{eau}} = m_{\text{sln}} - m_{\text{slt}} = 30,9\u{g} - 5,00\u{g} = 25,9\u{g}$$
+**b)** 1,50 g de {{MgCl2}} pour 100 g de solution. Pour 26,2 g :
+$$m_{\text{sln}} = \frac{26,2\u{g}\times100\u{g}}{1,50\u{g}} = 1\,747\u{g}$$
+$$m_{\text{eau}} = 1\,747\u{g} - 26,2\u{g} = 1\,720\u{g} = 1,72\times10^{3}\u{g}$$
+
+=== ch1-p73 | 1 | Parties par million (ppm) | probleme | Problème 73 (p. 50)
+Q:
+Un échantillon de 2,6 L d'eau contient 192 µg de plomb. La concentration de cette solution excède-t-elle la limite sécuritaire de 0,050 ppm de plomb par litre d'eau potable ?
+A:
+Oui : 0,074 ppm > 0,050 ppm
+H:
+Définition du prof : $\text{ppm} = \frac{m_{\text{slt}}\ (\text{mg})}{V_{\text{sln}}\ (\text{L})}$ (des mg/L).
+S:
+On met la masse de plomb en milligrammes : 192 µg = 0,192 mg.
+$$\text{ppm} = \frac{m_{\text{slt}}\ (\text{mg})}{V_{\text{sln}}\ (\text{L})} = \frac{0,192\u{mg}}{2,6\u{L}} = 0,074\u{mg/L} = 0,074\ \text{ppm}$$
+0,074 ppm > 0,050 ppm : **oui**, la limite sécuritaire est dépassée. Ne buvez pas cette eau !
+
+=== ch1-ex1.8 | 1 | Conversion des unités de concentration | interne | Exercice 1.8 (p. 23)
+Q:
+Calculez la concentration molaire volumique d'une solution de saccharose ({{C12H22O11}}) à 1,74 mol/kg, dont la masse volumique est de 1,12 g/mL.
+A:
+1,22 mol/L
+H:
+Schéma du prof (soluté → solution → solvant). Partir de la définition : 1,74 mol de saccharose pour 1 000 g d'**eau**. Masse de solution = masse de soluté + 1 000 g ; volume de solution = masse ÷ masse volumique.
+S:
+1,74 mol/kg veut dire : **1,74 mol de saccharose pour 1 000 g d'eau**. On remplit le schéma :
+| | Soluté (saccharose) | Solution | Solvant (eau) |
+| Départ | 1,74 mol | | 1 000 g |
+| Conversion | × 342,30 g/mol | masse slt + masse slv ; ÷ 1,12 g/mL | |
+| Résultat | 595,6 g | 1 595,6 g → 1 425 mL | |
+$$m_{\text{slt}} = 1,74\u{mol}\times342,30\u{g/mol} = 595,6\u{g}$$
+$$m_{\text{sln}} = 595,6\u{g} + 1\,000\u{g} = 1\,595,6\u{g} \qquad V_{\text{sln}} = \frac{1\,595,6\u{g}}{1,12\u{g/mL}} = 1\,425\u{mL}$$
+$$C = \frac{n_{\text{slt}}}{V_{\text{sln}}} = \frac{1,74\u{mol}}{1,425\u{L}} = 1,22\u{mol/L}$$
+
+=== ch1-ex1.9 | 1 | Conversion des unités de concentration | interne | Exercice 1.9 (p. 24)
+Q:
+Calculez la molalité d'une solution d'éthanol ({{C2H5OH}}) 5,86 mol/L, dont la masse volumique est de 0,927 g/mL.
+A:
+8,92 mol/kg
+H:
+Schéma du prof. Partir de la définition : 5,86 mol d'éthanol pour 1 000 mL de solution ; masse de solution avec la masse volumique ; masse d'eau = masse sln − masse slt.
+S:
+5,86 mol/L veut dire : **5,86 mol d'éthanol pour 1 000 mL de solution**.
+| | Soluté (éthanol) | Solution | Solvant (eau) |
+| Départ | 5,86 mol | 1 000 mL | |
+| Conversion | × 46,07 g/mol | × 0,927 g/mL | masse sln − masse slt |
+| Résultat | 270,0 g | 927 g | 927 − 270,0 = 657,0 g |
+$$m_{\text{slt}} = 5,86\u{mol}\times46,07\u{g/mol} = 270,0\u{g} \qquad m_{\text{sln}} = 1\,000\u{mL}\times0,927\u{g/mL} = 927\u{g}$$
+$$m_{\text{slv}} = 927\u{g} - 270,0\u{g} = 657,0\u{g} = 0,6570\u{kg}$$
+$$b = \frac{n_{\text{slt}}}{m_{\text{slv}}} = \frac{5,86\u{mol}}{0,6570\u{kg}} = 8,92\u{mol/kg}$$
+
+=== ch1-ex1.10 | 1 | Conversion des unités de concentration | interne | Exercice 1.10 (p. 25)
+Q:
+Calculez la molalité d'une solution aqueuse de chlorure de sodium (NaCl) à 44,6 % (pourcentage massique).
+A:
+13,8 mol/kg
+H:
+Schéma du prof. 44,6 % m/m veut dire 44,6 g de NaCl pour 100 g de solution ; masse d'eau = 100 − 44,6.
+S:
+44,6 % m/m veut dire : **44,6 g de NaCl pour 100 g de solution**.
+| | Soluté (NaCl) | Solution | Solvant (eau) |
+| Départ | 44,6 g | 100 g | |
+| Conversion | ÷ 58,44 g/mol | | masse sln − masse slt |
+| Résultat | 0,7632 mol | | 100 − 44,6 = 55,4 g |
+$$n_{\text{slt}} = \frac{44,6\u{g}}{58,44\u{g/mol}} = 0,7632\u{mol} \qquad m_{\text{slv}} = 100\u{g} - 44,6\u{g} = 55,4\u{g} = 0,0554\u{kg}$$
+$$b = \frac{0,7632\u{mol}}{0,0554\u{kg}} = 13,8\u{mol/kg}$$
+
+=== ch1-p19 | 1 | Conversion des unités de concentration | probleme | Problème 19 (p. 47)
+Q:
+Calculez la molalité de chacune des solutions aqueuses suivantes.
+a) Une solution de saccharose ({{C12H22O11}}) à 1,22 mol/L (masse volumique de la solution : 1,12 g/mL)
+b) Une solution de NaOH à 0,87 mol/L (masse volumique de la solution : 1,04 g/mL)
+c) Une solution de {{NaHCO3}} à 5,24 mol/L (masse volumique de la solution : 1,19 g/mL)
+A:
+a) 1,74 mol/kg b) 0,87 mol/kg c) 6,99 mol/kg
+H:
+Schéma du prof : C mol de soluté pour 1 000 mL de solution → masse de solution (× masse volumique) ; masse de soluté (× masse molaire) ; masse d'eau = masse sln − masse slt ; $b = \frac{n_{\text{slt}}}{m_{\text{slv}}\ (\text{kg})}$.
+S:
+Dans chaque cas, on part de 1 000 mL de solution.
+| | Soluté (mol → g) | Solution (1 000 mL → g) | Solvant (g) | b (mol/kg) |
+| a) saccharose (342,30 g/mol) | 1,22 mol → 417,6 g | × 1,12 → 1 120 g | 1 120 − 417,6 = 702,4 g | $\frac{1,22}{0,7024} = 1,74$ |
+| b) NaOH (40,00 g/mol) | 0,87 mol → 34,8 g | × 1,04 → 1 040 g | 1 040 − 34,8 = 1 005 g | $\frac{0,87}{1,005} = 0,87$ |
+| c) {{NaHCO3}} (84,01 g/mol) | 5,24 mol → 440,2 g | × 1,19 → 1 190 g | 1 190 − 440,2 = 749,8 g | $\frac{5,24}{0,7498} = 6,99$ |
+Exemple du calcul en a) :
+$$m_{\text{slt}} = 1,22\u{mol}\times342,30\u{g/mol} = 417,6\u{g} \qquad m_{\text{sln}} = 1\,000\u{mL}\times1,12\u{g/mL} = 1\,120\u{g}$$
+$$b = \frac{1,22\u{mol}}{(1\,120 - 417,6)\u{g}\times\frac{1\u{kg}}{1\,000\u{g}}} = \frac{1,22\u{mol}}{0,7024\u{kg}} = 1,74\u{mol/kg}$$
+
+=== ch1-p21 | 1 | Conversion des unités de concentration | probleme | Problème 21 (p. 47)
+Q:
+Calculez la concentration molaire volumique et la molalité d'une solution de 30,0 g de {{NH3}} dans 70,0 g d'eau. La masse volumique de la solution est de 0,982 g/mL.
+A:
+17,3 mol/L ; 25,2 mol/kg
+H:
+Schéma du prof : 30,0 g de soluté, 70,0 g de solvant, donc 100,0 g de solution → volume avec la masse volumique.
+S:
+| | Soluté ({{NH3}}) | Solution | Solvant (eau) |
+| Départ | 30,0 g | 30,0 + 70,0 = 100,0 g | 70,0 g |
+| Conversion | ÷ 17,03 g/mol | ÷ 0,982 g/mL | |
+| Résultat | 1,762 mol | 101,8 mL | 0,0700 kg |
+$$n_{\text{slt}} = \frac{30,0\u{g}}{17,03\u{g/mol}} = 1,762\u{mol} \qquad V_{\text{sln}} = \frac{100,0\u{g}}{0,982\u{g/mL}} = 101,8\u{mL}$$
+Molarité :
+$$C = \frac{1,762\u{mol}}{0,1018\u{L}} = 17,3\u{mol/L}$$
+Molalité :
+$$b = \frac{1,762\u{mol}}{0,0700\u{kg}} = 25,2\u{mol/kg}$$
+
+=== ch1-p22 | 1 | Conversion des unités de concentration | probleme | Problème 22 (p. 47)
+Q:
+La masse volumique d'une solution aqueuse d'éthanol ({{C2H5OH}}) est de 0,984 g/mL ; son pourcentage massique est de 10,0 %.
+a) Calculez la molalité de cette solution.
+b) Calculez sa concentration molaire volumique.
+c) Quel volume de cette solution contiendrait 0,125 mol d'éthanol ?
+A:
+a) 2,41 mol/kg b) 2,14 mol/L c) 58,5 mL (le manuel donne 2,13 mol/L et 58,7 mL : arrondis)
+H:
+Schéma du prof : 10,0 g d'éthanol pour 100 g de solution → moles de soluté, masse d'eau, volume de solution. c) Règle de 3 avec la molarité.
+S:
+10,0 % m/m veut dire : **10,0 g d'éthanol pour 100 g de solution**.
+| | Soluté (éthanol) | Solution | Solvant (eau) |
+| Départ | 10,0 g | 100 g | |
+| Conversion | ÷ 46,07 g/mol | ÷ 0,984 g/mL | 100 − 10,0 |
+| Résultat | 0,2171 mol | 101,6 mL | 90,0 g |
+**a)** $$b = \frac{0,2171\u{mol}}{0,0900\u{kg}} = 2,41\u{mol/kg}$$
+**b)** $$C = \frac{0,2171\u{mol}}{0,1016\u{L}} = 2,14\u{mol/L}$$
+**c)** On a 0,2171 mol d'éthanol dans 101,6 mL de solution. Règle de 3 pour 0,125 mol :
+$$V = \frac{0,125\u{mol}\times101,6\u{mL}}{0,2171\u{mol}} = 58,5\u{mL}$$
+(Le manuel arrondit C à 2,13 mol/L, d'où 58,7 mL.)
+
+=== ch1-p25 | 1 | Conversion des unités de concentration | probleme | Problème 25 (p. 47)
+Q:
+La concentration de l'acide sulfurique ({{H2SO4}}) commercial est de 98,0 % en masse, soit l'équivalent de 18,0 mol/L.
+a) Calculez la molalité de la solution.
+b) Calculez sa masse volumique.
+A:
+a) 5,0 × 10^{2} mol/kg b) 1,80 g/mL (le manuel donne 1,81 g/mL : arrondi)
+H:
+a) 98,0 g de {{H2SO4}} pour 100 g de solution, donc 2,0 g d'eau. b) 18,0 mol pour 1 000 mL : masse de {{H2SO4}}, qui représente 98,0 % de la masse de la solution ; puis $\rho = \frac{m}{V}$.
+S:
+{{H2SO4}} : 2(1,008) + 32,07 + 4(16,00) = 98,09 g/mol.
+**a)** 98,0 % m/m : 98,0 g de {{H2SO4}} pour 100 g de solution, donc 100 − 98,0 = 2,0 g d'eau.
+$$n_{\text{slt}} = \frac{98,0\u{g}}{98,09\u{g/mol}} = 0,9991\u{mol} \qquad b = \frac{0,9991\u{mol}}{0,0020\u{kg}} = 5,0\times10^{2}\u{mol/kg}$$
+**b)** 18,0 mol/L : 18,0 mol de {{H2SO4}} pour 1 000 mL de solution.
+$$m_{\text{slt}} = 18,0\u{mol}\times98,09\u{g/mol} = 1\,766\u{g}$$
+Cette masse est 98,0 % de la masse de la solution (règle de 3 : 98,0 g pour 100 g) :
+$$m_{\text{sln}} = \frac{1\,766\u{g}\times100}{98,0} = 1\,802\u{g} \qquad \rho = \frac{1\,802\u{g}}{1\,000\u{mL}} = 1,80\u{g/mL}$$
+
+=== ch1-p64 | 1 | Conversion des unités de concentration | probleme | Problème 64 (p. 50)
+Q:
+L'acide chlorhydrique concentré commercial a un pourcentage massique de 37,7 %.
+a) Quelle est sa concentration molaire volumique ? (La masse volumique de la solution est de 1,19 g/mL.)
+b) Quelle est sa molalité ?
+c) Calculez la fraction molaire de HCl.
+A:
+a) 12,3 mol/L b) 16,6 mol/kg (le manuel donne 16,5) c) 0,230
+H:
+Schéma du prof avec les 6 informations : 37,7 g de HCl → mol ; 100 g de solution → mL ; 62,3 g d'eau → mol. Ensuite : $C = \frac{n_{\text{slt}}}{V_{\text{sln}}}$, $b = \frac{n_{\text{slt}}}{m_{\text{slv}}}$, $\chi = \frac{n_{\text{slt}}}{n_{\text{slt}} + n_{\text{slv}}}$.
+S:
+37,7 % m/m : **37,7 g de HCl pour 100 g de solution**. Le schéma du prof donne les 6 informations :
+| | Soluté (HCl) | Solution | Solvant (eau) |
+| Masse | 37,7 g | 100 g | 100 − 37,7 = 62,3 g |
+| Conversion | ÷ 36,46 g/mol | ÷ 1,19 g/mL | ÷ 18,02 g/mol |
+| Résultat | 1,034 mol | 84,03 mL | 3,457 mol |
+**a)** $$C = \frac{1,034\u{mol}}{0,08403\u{L}} = 12,3\u{mol/L}$$
+**b)** $$b = \frac{1,034\u{mol}}{0,0623\u{kg}} = 16,6\u{mol/kg}$$
+(Le manuel arrondit $n$ à 1,03 mol et obtient 16,5 mol/kg.)
+**c)** $$\chi_{\ce{HCl}} = \frac{n_{\text{slt}}}{n_{\text{slt}} + n_{\text{slv}}} = \frac{1,034}{1,034 + 3,457} = 0,230$$
+
+=== ch1-p66 | 1 | Conversion des unités de concentration | probleme | Problème 66 (p. 50)
+Q:
+Calculez la concentration molaire volumique, la molalité et la fraction molaire de {{NH3}} pour une solution contenant 30,0 g de {{NH3}} dans 70,0 g d'eau. La masse volumique de la solution est de 0,982 g/mL.
+A:
+17,3 mol/L ; 25,2 mol/kg (le manuel donne 25,1) ; 0,312
+H:
+Schéma du prof : 30,0 g de soluté → mol ; 100,0 g de solution → mL ; 70,0 g d'eau → mol.
+S:
+| | Soluté ({{NH3}}) | Solution | Solvant (eau) |
+| Masse | 30,0 g | 100,0 g | 70,0 g |
+| Conversion | ÷ 17,03 g/mol | ÷ 0,982 g/mL | ÷ 18,02 g/mol |
+| Résultat | 1,762 mol | 101,8 mL | 3,885 mol |
+$$C = \frac{1,762\u{mol}}{0,1018\u{L}} = 17,3\u{mol/L}$$
+$$b = \frac{1,762\u{mol}}{0,0700\u{kg}} = 25,2\u{mol/kg}$$
+(Le manuel arrondit $n$ à 1,76 mol et obtient 25,1 mol/kg.)
+$$\chi_{\ce{NH3}} = \frac{1,762}{1,762 + 3,885} = 0,312$$
+
+=== ch1-p78 | 1 | Conversion des unités de concentration | probleme | Problème 78 (p. 51)
+Q:
+Sous la hotte du laboratoire, vous voyez une bouteille d'acide chlorhydrique avec ces renseignements :
+- Masse volumique : 1,19 g/mL
+- Pourcentage massique : 37,0 %
+a) Calculez la concentration molaire volumique de l'acide chlorhydrique.
+b) Calculez sa fraction molaire.
+c) Calculez la molalité.
+d) Expliquez comment procéder pour préparer 250,0 mL de cette solution à une concentration molaire volumique de 0,100 mol/L.
+e) Calculez la concentration en ppm de la solution obtenue quand on transvide 1,00 mL de la solution préparée en d) (HCl 0,100 mol/L) dans une fiole jaugée de 500,0 mL que l'on complète avec de l'eau.
+A:
+a) 12,1 mol/L b) 0,225 c) 16,1 mol/kg d) Prélever 2,07 mL de la solution concentrée, les mettre dans une fiole jaugée de 250,0 mL contenant un peu d'eau, compléter avec de l'eau jusqu'au trait de jauge et agiter. e) 7,29 ppm
+H:
+Schéma du prof avec 37,0 g de HCl pour 100 g de solution. d) Dilution : $C_1V_1 = C_2V_2$ (les deux en mol/L). e) Dilution, puis ppm = mg de soluté par litre de solution.
+S:
+37,0 % m/m : **37,0 g de HCl pour 100 g de solution**.
+| | Soluté (HCl) | Solution | Solvant (eau) |
+| Masse | 37,0 g | 100 g | 100 − 37,0 = 63,0 g |
+| Conversion | ÷ 36,46 g/mol | ÷ 1,19 g/mL | ÷ 18,02 g/mol |
+| Résultat | 1,015 mol | 84,03 mL | 3,496 mol |
+**a)** $$C = \frac{1,015\u{mol}}{0,08403\u{L}} = 12,1\u{mol/L}$$
+**b)** $$\chi_{\ce{HCl}} = \frac{1,015}{1,015 + 3,496} = 0,225$$
+**c)** $$b = \frac{1,015\u{mol}}{0,0630\u{kg}} = 16,1\u{mol/kg}$$
+**d)** Les deux concentrations sont en mol/L : on peut utiliser $C_1V_1 = C_2V_2$ (1 = concentrée).
+$$V_1 = \frac{C_2V_2}{C_1} = \frac{(0,100\u{mol/L})(250,0\u{mL})}{12,1\u{mol/L}} = 2,07\u{mL}$$
+Avec une pipette graduée, on prélève 2,07 mL de solution concentrée, on les met dans une fiole jaugée de 250,0 mL contenant un peu d'eau distillée, on complète avec de l'eau jusqu'au trait de jauge et on agite par inversion.
+**e)** Dilution de 1,00 mL à 500,0 mL :
+$$C_2 = \frac{C_1V_1}{V_2} = \frac{(0,100\u{mol/L})(1,00\u{mL})}{500,0\u{mL}} = 2,00\times10^{-4}\u{mol/L}$$
+Dans 1 L : $2,00\times10^{-4}\u{mol}\times36,46\u{g/mol} = 7,29\times10^{-3}\u{g} = 7,29\u{mg}$.
+$$\text{ppm} = \frac{m_{\text{slt}}\ (\text{mg})}{V_{\text{sln}}\ (\text{L})} = \frac{7,29\u{mg}}{1\u{L}} = 7,29\ \text{ppm}$$
+
+=== ch1-p23 | 1 | Préparation de solutions | probleme | Problème 23 (p. 47)
+Q:
+Calculez la masse en grammes de NaOH requise pour préparer 500 mL d'une solution à une concentration de 2,80 mol/L.
+A:
+56,0 g de NaOH
+H:
+Méthode du prof : écrire la concentration comme « 2,80 mol pour 1 000 mL de solution », la mettre en grammes avec la masse molaire, puis règle de 3 pour 500 mL.
+S:
+2,80 mol/L veut dire : 2,80 mol de NaOH pour 1 000 mL de solution. Avec la masse molaire (40,00 g/mol) :
+$$2,80\u{mol}\times40,00\u{g/mol} = 112,0\u{g}\ \text{de NaOH pour 1 000 mL}$$
+Règle de 3 pour 500 mL :
+$$m = \frac{112,0\u{g}\times500\u{mL}}{1\,000\u{mL}} = 56,0\u{g}$$
+On dissout 56,0 g de NaOH dans assez d'eau pour obtenir 500 mL de solution.
+
+=== ch1-p24 | 1 | Préparation de solutions | probleme | Problème 24 (p. 47)
+Q:
+Combien de grammes de KOH contiennent 35,0 mL d'une solution à 5,50 mol/L ?
+A:
+10,8 g de KOH
+H:
+5,50 mol pour 1 000 mL de solution : règle de 3 pour 35,0 mL, puis × masse molaire (KOH : 56,11 g/mol).
+S:
+5,50 mol/L : 5,50 mol de KOH pour 1 000 mL. Règle de 3 pour 35,0 mL :
+$$n = \frac{5,50\u{mol}\times35,0\u{mL}}{1\,000\u{mL}} = 0,1925\u{mol}$$
+$$m = 0,1925\u{mol}\times56,11\u{g/mol} = 10,8\u{g}$$
+
+=== ch1-ex1.12 | 1 | Abaissement de la pression de vapeur | interne | Exercice 1.12 (p. 32)
+Q:
+Calculez la pression de vapeur d'une solution contenant 82,4 g d'urée [{{(NH2)2CO}}] dans 212 mL d'eau à 35 °C. Quel est l'abaissement de la pression de vapeur ? La pression de la vapeur d'eau à 35 °C est de 42,18 mm Hg et la masse volumique de l'eau est de 0,994.
+A:
+37,8 mm Hg ; 4,4 mm Hg
+H:
+Formule du prof : $P_{\text{sln}} = P^{\circ}_{\text{slv}}\cdot\chi_{\text{slv}}$, avec $\chi_{\text{slv}} = \frac{n_{\text{slv}}}{n_{\text{slv}} + n_{\text{slt}}}$. Abaissement : $\Delta P = P^{\circ}_{\text{slv}} - P_{\text{sln}}$.
+S:
+Masse d'eau : $212\u{mL}\times0,994\u{g/mL} = 210,7\u{g}$.
+$$n_{\text{slv}} = \frac{210,7\u{g}}{18,02\u{g/mol}} = 11,69\u{mol} \qquad n_{\text{slt}} = \frac{82,4\u{g}}{60,06\u{g/mol}} = 1,372\u{mol}$$
+$$\chi_{\text{slv}} = \frac{n_{\text{slv}}}{n_{\text{slv}} + n_{\text{slt}}} = \frac{11,69}{11,69 + 1,372} = 0,8950$$
+$$P_{\text{sln}} = P^{\circ}_{\text{slv}}\cdot\chi_{\text{slv}} = 42,18\ \text{mm Hg}\times0,8950 = 37,8\ \text{mm Hg}$$
+$$\Delta P = 42,18 - 37,8 = 4,4\ \text{mm Hg}$$
+
+=== ch1-p38 | 1 | Abaissement de la pression de vapeur | probleme | Problème 38 (p. 48)
+Q:
+On prépare une solution en dissolvant 396 g de saccharose ({{C12H22O11}}) dans 624 g d'eau. Quelle est la pression de vapeur de cette solution à 30 °C ? (La pression de vapeur de l'eau est de 31,8 mm Hg à 30 °C.)
+A:
+30,8 mm Hg
+H:
+$P_{\text{sln}} = P^{\circ}_{\text{slv}}\cdot\chi_{\text{slv}}$ ; saccharose : 342,30 g/mol ; eau : 18,02 g/mol.
+S:
+$$n_{\text{slt}} = \frac{396\u{g}}{342,30\u{g/mol}} = 1,157\u{mol} \qquad n_{\text{slv}} = \frac{624\u{g}}{18,02\u{g/mol}} = 34,63\u{mol}$$
+$$\chi_{\text{slv}} = \frac{34,63}{34,63 + 1,157} = 0,9677$$
+$$P_{\text{sln}} = 31,8\ \text{mm Hg}\times0,9677 = 30,8\ \text{mm Hg}$$
+
+=== ch1-p39 | 1 | Abaissement de la pression de vapeur | probleme | Problème 39 (p. 48)
+Q:
+Combien de grammes de saccharose ({{C12H22O11}}) doit-on ajouter à 552 g d'eau pour obtenir une solution dont la pression de vapeur est de 2,0 mm Hg inférieure à celle de l'eau pure à 20 °C ? (La pression de vapeur de l'eau à 20 °C est de 17,5 mm Hg.)
+A:
+1,4 × 10^{3} g de saccharose (1 353 g ; le manuel donne 1,3 × 10^{3} g en arrondissant χ à 0,11)
+H:
+« Inférieure de 2,0 mm Hg » : $P_{\text{sln}} = 17,5 - 2,0$. Puis $\chi_{\text{slv}} = \frac{P_{\text{sln}}}{P^{\circ}_{\text{slv}}}$ et la définition de $\chi_{\text{slv}}$ pour trouver $n_{\text{slt}}$.
+S:
+Comme le prof, on travaille avec $P_{\text{sln}} = P^{\circ}_{\text{slv}}\cdot\chi_{\text{slv}}$ :
+$$P_{\text{sln}} = 17,5 - 2,0 = 15,5\ \text{mm Hg} \qquad \chi_{\text{slv}} = \frac{15,5}{17,5} = 0,8857$$
+$$n_{\text{slv}} = \frac{552\u{g}}{18,02\u{g/mol}} = 30,63\u{mol}$$
+$$\chi_{\text{slv}} = \frac{n_{\text{slv}}}{n_{\text{slv}} + n_{\text{slt}}} \;\Rightarrow\; 0,8857 = \frac{30,63}{30,63 + n_{\text{slt}}} \;\Rightarrow\; n_{\text{slt}} = \frac{30,63}{0,8857} - 30,63 = 3,953\u{mol}$$
+$$m = 3,953\u{mol}\times342,30\u{g/mol} = 1\,353\u{g} \approx 1,4\times10^{3}\u{g}$$
+
+=== ch1-p40 | 1 | Abaissement de la pression de vapeur | probleme | Problème 40 (p. 48)
+Q:
+La pression de vapeur du benzène ({{C6H6}}) à 26,1 °C est de 100,0 mm Hg. Calculez la pression de vapeur d'une solution contenant 24,6 g de camphre ({{C10H16O}}) dissous dans 98,5 g de benzène. (Le camphre est un solide peu volatil.)
+A:
+88,6 mm Hg
+H:
+Le solvant est le benzène : $P_{\text{sln}} = P^{\circ}_{\text{benzène}}\cdot\chi_{\text{benzène}}$.
+S:
+Masses molaires : camphre 152,23 g/mol ; benzène 78,11 g/mol.
+$$n_{\text{slt}} = \frac{24,6}{152,23} = 0,1616\u{mol} \qquad n_{\text{slv}} = \frac{98,5}{78,11} = 1,261\u{mol}$$
+$$\chi_{\text{slv}} = \frac{1,261}{1,261 + 0,1616} = 0,8864$$
+$$P_{\text{sln}} = 100,0\ \text{mm Hg}\times0,8864 = 88,6\ \text{mm Hg}$$
+
+=== ch1-p41 | 1 | Abaissement de la pression de vapeur | probleme | Problème 41 (p. 48)
+Q:
+Combien de grammes d'urée [{{(NH2)2CO}}] doit-on ajouter à 450 g d'eau pour obtenir une solution dont la pression de vapeur est de 2,50 mm Hg inférieure à celle de l'eau pure à 30 °C ? (La pression de vapeur de l'eau à 30 °C est de 31,8 mm Hg.)
+A:
+128 g d'urée
+H:
+$P_{\text{sln}} = 31,8 - 2,50$ ; $\chi_{\text{slv}} = \frac{P_{\text{sln}}}{P^{\circ}_{\text{slv}}}$ ; puis la définition de $\chi_{\text{slv}}$ donne $n_{\text{slt}}$.
+S:
+$$P_{\text{sln}} = 31,8 - 2,50 = 29,3\ \text{mm Hg} \qquad \chi_{\text{slv}} = \frac{29,3}{31,8} = 0,9214$$
+$$n_{\text{slv}} = \frac{450\u{g}}{18,02\u{g/mol}} = 24,97\u{mol}$$
+$$0,9214 = \frac{24,97}{24,97 + n_{\text{slt}}} \;\Rightarrow\; n_{\text{slt}} = \frac{24,97}{0,9214} - 24,97 = 2,131\u{mol}$$
+$$m = 2,131\u{mol}\times60,06\u{g/mol} = 128\u{g}$$
+
+=== ch1-ex1.13 | 1 | Élévation du point d'ébullition | interne | Exercice 1.13 (p. 35)
+Q:
+Calculez les points d'ébullition et de congélation d'une solution formée de 478 g d'éthylène glycol dans 3202 g d'eau.
+A:
+101,23 °C et −4,47 °C (le manuel donne −4,48 °C en arrondissant b à 2,41)
+H:
+Non-électrolyte (i = 1) : $\Delta T = K\cdot i\cdot b$. Eau : $K_{\text{éb}}$ = 0,512 et $K_{\text{cong}}$ = 1,86 °C·kg/mol. $T_{\text{éb}} = 100 + \Delta T_{\text{éb}}$ ; $T_{\text{cong}} = 0 - \Delta T_{\text{cong}}$.
+S:
+Éthylène glycol ({{C2H6O2}}) : 62,07 g/mol.
+$$n_{\text{slt}} = \frac{478\u{g}}{62,07\u{g/mol}} = 7,701\u{mol} \qquad b = \frac{7,701\u{mol}}{3,202\u{kg}} = 2,405\u{mol/kg}$$
+Non-électrolyte : i = 1.
+$$\Delta T_{\text{éb}} = K_{\text{éb}}\cdot i\cdot b = (0,512)(1)(2,405) = 1,23\u{°C} \;\Rightarrow\; T_{\text{éb}} = 100 + 1,23 = 101,23\u{°C}$$
+$$\Delta T_{\text{cong}} = K_{\text{cong}}\cdot i\cdot b = (1,86)(1)(2,405) = 4,47\u{°C} \;\Rightarrow\; T_{\text{cong}} = 0 - 4,47 = -4,47\u{°C}$$
+
+=== ch1-p42 | 1 | Élévation du point d'ébullition | probleme | Problème 42 (p. 48)
+Q:
+Quels sont les points d'ébullition et de congélation d'une solution de naphtalène de molalité 2,47 mol/kg dans du benzène ? (Les points d'ébullition et de congélation du benzène sont respectivement de 80,1 °C et de 5,5 °C.)
+A:
+Point d'ébullition = 86,4 °C ; point de congélation = −7,1 °C
+H:
+Constantes du benzène (tableaux 1.3 et 1.4, dans les Formules) : $K_{\text{éb}}$ = 2,53 ; $K_{\text{cong}}$ = 5,12 °C·kg/mol. Naphtalène : non-électrolyte (i = 1).
+S:
+Benzène : $K_{\text{éb}} = 2,53$ et $K_{\text{cong}} = 5,12$ °C·kg/mol (tableaux 1.3 et 1.4).
+$$\Delta T_{\text{éb}} = K_{\text{éb}}\cdot i\cdot b = (2,53)(1)(2,47) = 6,25\u{°C} \;\Rightarrow\; T_{\text{éb}} = 80,1 + 6,25 = 86,4\u{°C}$$
+$$\Delta T_{\text{cong}} = K_{\text{cong}}\cdot i\cdot b = (5,12)(1)(2,47) = 12,6\u{°C} \;\Rightarrow\; T_{\text{cong}} = 5,5 - 12,6 = -7,1\u{°C}$$
+
+=== ch1-ex1.14 | 1 | Masse molaire | interne | Exercice 1.14 (p. 37)
+Q:
+Le point de congélation d'une solution formée de 0,85 g d'un composé organique nommé « mésitol » dans 100,0 g de benzène est de 5,16 °C. Déterminez la molalité de la solution et la masse molaire du mésitol.
+A:
+0,066 mol/kg et 1,3 × 10^{2} g/mol
+H:
+Méthode du prof : ΔT → b → n (= b × kg de solvant) → $M = \frac{m}{n}$. Benzène : point de congélation 5,5 °C ; $K_{\text{cong}}$ = 5,12 °C·kg/mol.
+S:
+$$\Delta T_{\text{cong}} = 5,5 - 5,16 = 0,34\u{°C}$$
+$$b = \frac{\Delta T_{\text{cong}}}{K_{\text{cong}}\cdot i} = \frac{0,34}{(5,12)(1)} = 0,066\u{mol/kg}$$
+$$n_{\text{slt}} = b\times m_{\text{slv}} = 0,0664\u{mol/kg}\times0,1000\u{kg} = 6,64\times10^{-3}\u{mol}$$
+$$M = \frac{m}{n} = \frac{0,85\u{g}}{6,64\times10^{-3}\u{mol}} = 1,3\times10^{2}\u{g/mol}$$
+
+=== ch1-p47 | 1 | Masse molaire | probleme | Problème 47 (p. 49)
+Q:
+On observe qu'une solution formée de 2,50 g d'un composé, dont la formule empirique est {{C6H5P}}, dans 25,0 g de benzène gèle à 4,3 °C. Calculez la masse molaire du soluté et déterminez sa formule moléculaire.
+A:
+4,3 × 10^{2} g/mol ; {{C24H20P4}}
+H:
+ΔT → b → n → $M = \frac{m}{n}$ ; ensuite, M ÷ masse de la formule empirique (108,07 g/mol) donne le multiple.
+S:
+$$\Delta T_{\text{cong}} = 5,5 - 4,3 = 1,2\u{°C} \qquad b = \frac{1,2}{(5,12)(1)} = 0,234\u{mol/kg}$$
+$$n_{\text{slt}} = 0,234\u{mol/kg}\times0,0250\u{kg} = 5,86\times10^{-3}\u{mol}$$
+$$M = \frac{2,50\u{g}}{5,86\times10^{-3}\u{mol}} = 4,3\times10^{2}\u{g/mol}$$
+Masse de la formule empirique {{C6H5P}} : 6(12,01) + 5(1,008) + 30,97 = 108,07 g/mol.
+$$\frac{427}{108,07} = 3,95 \approx 4$$
+Formule moléculaire : ({{C6H5P}})_{4} = {{C24H20P4}}.
+
+=== ch1-p44 | 1 | Abaissement du point de congélation | probleme | Problème 44 (p. 48)
+Q:
+Calculez le nombre de litres d'éthylène glycol [{{CH2(OH)CH2(OH)}}] que vous devez ajouter au radiateur de votre automobile qui contient 6,50 L d'eau si la température descend jusqu'à −20 °C en hiver. Calculez aussi le point d'ébullition de ce mélange. La masse volumique de l'éthylène glycol est de 1,11 g/mL et on peut considérer que celle de l'eau est égale à 1,00 g/mL.
+A:
+3,93 L ; 105,53 °C
+H:
+$\Delta T_{\text{cong}} = 20,0$ °C → b ; 6,50 L d'eau = 6,50 kg → n → masse → volume ($V = \frac{m}{\rho}$). Puis $\Delta T_{\text{éb}} = K_{\text{éb}}\cdot b$.
+S:
+Le mélange doit geler à −20 °C : $\Delta T_{\text{cong}} = 0 - (-20) = 20,0$ °C. Non-électrolyte (i = 1).
+$$b = \frac{\Delta T_{\text{cong}}}{K_{\text{cong}}\cdot i} = \frac{20,0}{(1,86)(1)} = 10,8\u{mol/kg}$$
+6,50 L d'eau (1,00 g/mL) = 6,50 kg :
+$$n = 10,8\u{mol/kg}\times6,50\u{kg} = 70,2\u{mol}$$
+$$m = 70,2\u{mol}\times62,07\u{g/mol} = 4,36\times10^{3}\u{g} \qquad V = \frac{4\,360\u{g}}{1,11\u{g/mL}} = 3\,930\u{mL} = 3,93\u{L}$$
+Point d'ébullition :
+$$\Delta T_{\text{éb}} = K_{\text{éb}}\cdot i\cdot b = (0,512)(1)(10,8) = 5,53\u{°C} \;\Rightarrow\; T_{\text{éb}} = 100 + 5,53 = 105,53\u{°C}$$
+
+=== ch1-p45 | 1 | Abaissement du point de congélation | probleme | Problème 45 (p. 49)
+Q:
+On prépare une solution en condensant 4,00 L d'un gaz, mesuré à 27 °C et à une pression de 748 mm Hg, dans 58,0 g de benzène. Calculez le point de congélation de cette solution.
+A:
+−8,6 °C
+H:
+Moles de gaz : $n = \frac{PV}{RT}$ (P en atm avec R = 0,0821, T = °C + 273 ; 760 mm Hg = 1 atm). Puis b, puis $\Delta T_{\text{cong}} = K_{\text{cong}}\cdot b$ (benzène : 5,12 ; point de congélation 5,5 °C).
+S:
+$$P = \frac{748}{760} = 0,9842\u{atm} \qquad T = 27 + 273 = 300\u{K}$$
+$$n = \frac{PV}{RT} = \frac{(0,9842\u{atm})(4,00\u{L})}{(0,0821\u{L·atm·mol^{-1}·K^{-1}})(300\u{K})} = 0,1598\u{mol}$$
+$$b = \frac{0,1598\u{mol}}{0,0580\u{kg}} = 2,756\u{mol/kg}$$
+$$\Delta T_{\text{cong}} = K_{\text{cong}}\cdot i\cdot b = (5,12)(1)(2,756) = 14,1\u{°C}$$
+$$T_{\text{cong}} = 5,5 - 14,1 = -8,6\u{°C}$$
+
+=== ch1-p63 | 1 | Abaissement du point de congélation | probleme | Problème 63 (p. 50)
+Q:
+On demande à une chimiste de la police judiciaire d'analyser une poudre blanche. Elle dissout 0,50 g de la substance dans 8,0 g de benzène. La solution gèle à 3,9 °C. La chimiste peut-elle conclure que le composé est de la cocaïne ({{C17H21NO4}}) ? Quelle supposition fait-on dans cette analyse ?
+A:
+Non : M = 2,0 × 10^{2} g/mol, alors que la cocaïne a 303 g/mol. On suppose que le composé est pur, que c'est un non-électrolyte et qu'il est sous forme de monomère (pas de dimère).
+H:
+ΔT → b → n → $M = \frac{m}{n}$, puis comparer à la masse molaire de la cocaïne. Benzène : 5,5 °C et $K_{\text{cong}}$ = 5,12.
+S:
+$$\Delta T_{\text{cong}} = 5,5 - 3,9 = 1,6\u{°C} \qquad b = \frac{1,6}{(5,12)(1)} = 0,31\u{mol/kg}$$
+$$n = 0,3125\u{mol/kg}\times0,0080\u{kg} = 2,5\times10^{-3}\u{mol} \qquad M = \frac{0,50\u{g}}{2,5\times10^{-3}\u{mol}} = 2,0\times10^{2}\u{g/mol}$$
+Cocaïne {{C17H21NO4}} : 17(12,01) + 21(1,008) + 14,01 + 4(16,00) = 303 g/mol. 200 ≠ 303 : **ce n'est pas de la cocaïne**.
+Suppositions : la poudre est **pure**, c'est un **non-électrolyte** (i = 1) et elle reste en **monomères** (pas de dimères) dans le benzène.
+
+=== ch1-p49 | 1 | Électrolytes forts | probleme | Problème 49 (p. 49)
+Q:
+Soit une solution de {{CaCl2}} à 0,35 mol/kg et une solution d'urée (un non-électrolyte) à 0,90 mol/kg. Laquelle de ces deux solutions aqueuses :
+a) a le point d'ébullition le plus élevé ?
+b) a le point de congélation le plus élevé ?
+c) a la pression de vapeur la plus basse ?
+Justifiez votre choix.
+A:
+a) {{CaCl2}} b) L'urée c) {{CaCl2}}
+H:
+Les propriétés colligatives dépendent du nombre de particules : comparer $i\cdot b$. {{CaCl2}} (électrolyte fort) : i = 3 ; urée : i = 1.
+S:
+$\ce{CaCl2 -> Ca^{2+} + 2Cl-}$ : électrolyte fort, i = 3. Molalité des particules :
+- {{CaCl2}} : $i\cdot b = 3\times0,35 = 1,05$ mol/kg
+- urée : $i\cdot b = 1\times0,90 = 0,90$ mol/kg
+La solution de {{CaCl2}} a plus de particules dissoutes, donc un effet colligatif plus grand.
+**a)** Plus grande élévation du point d'ébullition : **{{CaCl2}}**.
+**b)** Le point de congélation le plus élevé, c'est celui qui baisse le moins : **l'urée**.
+**c)** La pression de vapeur baisse le plus avec le plus de particules : **{{CaCl2}}**.
+
+=== ch1-p50 | 1 | Électrolytes forts | probleme | Problème 50 (p. 49)
+Q:
+Soit deux solutions aqueuses, l'une de saccharose ({{C12H22O11}}) et l'autre, d'acide nitrique ({{HNO3}}), qui est un acide fort ; toutes deux gèlent à −1,5 °C. Quelles autres propriétés ces solutions ont-elles en commun ?
+A:
+La même élévation du point d'ébullition, la même diminution de la pression de vapeur (et la même pression osmotique)
+H:
+Même ΔT de congélation = même concentration de particules ($i\cdot b$) : toutes les propriétés colligatives sont donc les mêmes.
+S:
+$\Delta T_{\text{cong}} = K_{\text{cong}}\cdot i\cdot b$ est le même pour les deux solutions (même solvant, même $K_{\text{cong}}$) : elles ont donc le même nombre de particules dissoutes ($i\cdot b$). Les propriétés colligatives ne dépendent que du nombre de particules. Elles ont donc aussi :
+- la même **élévation du point d'ébullition** ;
+- le même **abaissement de la pression de vapeur** ;
+- (et la même pression osmotique, matière rayée dans le Cahier NDC).
+
+=== ch1-p52 | 1 | Électrolytes forts | probleme | Problème 52 (p. 49)
+Q:
+Calculez les points de congélation et d'ébullition normaux des solutions suivantes. Considérez que i correspond à sa valeur théorique et que la masse volumique de l'eau à ces températures vaut exactement 1 g/mL.
+a) 21,2 g de NaCl dans 135 mL d'eau
+b) 15,4 g d'urée [{{CO(NH2)2}}] dans 66,7 mL d'eau
+A:
+a) Point d'ébullition : 102,75 °C ; point de congélation : −10,0 °C b) Point d'ébullition : 101,97 °C ; point de congélation : −7,15 °C
+H:
+$\Delta T = K\cdot i\cdot b$. NaCl (électrolyte fort) : i = 2 ; urée (non-électrolyte) : i = 1. 135 mL d'eau = 135 g.
+S:
+**a)** NaCl → {{Na+}} + {{Cl-}} : i = 2. Eau : 135 mL = 135 g = 0,135 kg.
+$$b = \frac{21,2\u{g}\div58,44\u{g/mol}}{0,135\u{kg}} = \frac{0,3628\u{mol}}{0,135\u{kg}} = 2,687\u{mol/kg}$$
+$$\Delta T_{\text{éb}} = (0,512)(2)(2,687) = 2,75\u{°C} \;\Rightarrow\; T_{\text{éb}} = 102,75\u{°C}$$
+$$\Delta T_{\text{cong}} = (1,86)(2)(2,687) = 10,0\u{°C} \;\Rightarrow\; T_{\text{cong}} = -10,0\u{°C}$$
+**b)** Urée : non-électrolyte, i = 1. Eau : 66,7 g = 0,0667 kg.
+$$b = \frac{15,4\u{g}\div60,06\u{g/mol}}{0,0667\u{kg}} = \frac{0,2564\u{mol}}{0,0667\u{kg}} = 3,844\u{mol/kg}$$
+$$\Delta T_{\text{éb}} = (0,512)(1)(3,844) = 1,97\u{°C} \;\Rightarrow\; T_{\text{éb}} = 101,97\u{°C}$$
+$$\Delta T_{\text{cong}} = (1,86)(1)(3,844) = 7,15\u{°C} \;\Rightarrow\; T_{\text{cong}} = -7,15\u{°C}$$
+
+=== ch1-p53 | 1 | Électrolytes forts | probleme | Problème 53 (p. 49)
+Q:
+À 25 °C, la pression de vapeur de l'eau pure est de 23,76 mm Hg, et celle de l'eau de mer est de 22,98 mm Hg. En supposant que l'eau de mer ne contient que du NaCl, évaluez sa molalité. Considérez que i correspond à sa valeur théorique.
+A:
+0,94 mol/kg (le manuel donne 0,95 mol/kg en arrondissant χ à 0,033)
+H:
+Formule du prof avec un électrolyte : $P_{\text{sln}} = P^{\circ}_{\text{slv}}\cdot\frac{n_{\text{slv}}}{n_{\text{slv}} + i\,n_{\text{slt}}}$ (i = 2 pour NaCl). Prendre 1 000 g d'eau : n trouvé = molalité.
+S:
+On prend 1 000 g d'eau : $n_{\text{slv}} = \frac{1\,000}{18,02} = 55,49$ mol. NaCl est un électrolyte fort : i = 2. Le i touche seulement le soluté :
+$$P_{\text{sln}} = P^{\circ}_{\text{slv}}\cdot\frac{n_{\text{slv}}}{n_{\text{slv}} + i\,n_{\text{slt}}} \;\Rightarrow\; 22,98 = 23,76\times\frac{55,49}{55,49 + 2\,n_{\text{slt}}}$$
+$$55,49 + 2\,n_{\text{slt}} = \frac{23,76\times55,49}{22,98} = 57,37 \;\Rightarrow\; n_{\text{slt}} = \frac{57,37 - 55,49}{2} = 0,942\u{mol}$$
+Ces 0,942 mol de NaCl sont dans 1,000 kg d'eau :
+$$b = \frac{0,942\u{mol}}{1,000\u{kg}} = 0,94\u{mol/kg}$$
+
+=== ch1-p54 | 1 | Électrolytes forts | probleme | Problème 54 (p. 49)
+Q:
+En hiver, on utilise du NaCl et du {{CaCl2}} pour faire fondre la glace sur les routes. Quels avantages ces substances ont-elles par rapport au saccharose ({{C6H12O6}}) ou à l'urée [{{CO(NH2)2}}] pour abaisser le point de congélation de l'eau ?
+A:
+Ce sont des électrolytes forts : chaque mole libère plus de particules (i = 2 et 3), donc le point de congélation baisse plus.
+H:
+$\Delta T_{\text{cong}} = K_{\text{cong}}\cdot i\cdot b$ : comparer les valeurs de i.
+S:
+$\Delta T_{\text{cong}} = K_{\text{cong}}\cdot i\cdot b$. NaCl (i = 2) et {{CaCl2}} (i = 3) sont des électrolytes forts : une mole libère 2 ou 3 moles d'ions. Le saccharose et l'urée sont des non-électrolytes (i = 1). Pour la même quantité de moles, NaCl et {{CaCl2}} abaissent donc le point de congélation 2 à 3 fois plus. (En pratique, ils sont aussi bon marché.)
+
+=== ch1-ex1.15 | 1 | Électrolytes faibles | interne | Exercice 1.15 (p. 41)
+Q:
+La diminution du point de congélation d'une solution de {{MgSO4}} 0,100 mol/kg est de 0,225 °C. Calculez le facteur de Van't Hoff pour {{MgSO4}} à cette concentration.
+A:
+1,21
+H:
+« Diminution de… » : c'est directement ΔT. $\Delta T_{\text{cong}} = K_{\text{cong}}\cdot i\cdot b$, donc $i = \frac{\Delta T_{\text{cong}}}{K_{\text{cong}}\cdot b}$.
+S:
+$$i = \frac{\Delta T_{\text{cong}}}{K_{\text{cong}}\cdot b} = \frac{0,225\u{°C}}{(1,86\u{°C·kg/mol})(0,100\u{mol/kg})} = 1,21$$
+i est plus petit que la valeur théorique (2 pour $\ce{MgSO4 -> Mg^{2+} + SO4^{2-}}$) : les ions ne sont pas tous séparés (paires d'ions) à cette concentration.
+
+=== ch1-p51 | 1 | Électrolytes faibles | probleme | Problème 51 (p. 49)
+Q:
+Classez les solutions suivantes par ordre décroissant de leur point de congélation :
+a) {{Na3PO4}} à 0,10 mol/kg
+b) NaCl à 0,35 mol/kg
+c) {{MgCl2}} à 0,20 mol/kg
+d) {{C6H12O6}} à 0,15 mol/kg
+e) {{CH3COOH}} à 0,15 mol/kg
+A:
+d) > e) > a) > c) > b)
+H:
+Le point de congélation baisse avec le nombre de particules $i\cdot b$. Le plus élevé = le moins de particules. Acide faible : i un peu plus grand que 1.
+S:
+Molalité des particules ($i\cdot b$), en supposant les sels complètement dissociés :
+| Solution | i | $i\cdot b$ (mol/kg) |
+| a) {{Na3PO4}} → 3 {{Na+}} + {{PO4^{3-}}} | 4 | 0,40 |
+| b) NaCl → {{Na+}} + {{Cl-}} | 2 | 0,70 |
+| c) {{MgCl2}} → {{Mg^{2+}}} + 2 {{Cl-}} | 3 | 0,60 |
+| d) {{C6H12O6}} (non-électrolyte) | 1 | 0,15 |
+| e) {{CH3COOH}} (électrolyte faible) | un peu plus que 1 | un peu plus que 0,15 |
+Moins il y a de particules, moins le point de congélation baisse : il est donc le plus élevé pour d), puis e), a), c) et b).
+$$\text{d)} > \text{e)} > \text{a)} > \text{c)} > \text{b)}$$
+
+=== ch1-p61 | 1 | Électrolytes faibles | probleme | Problème 61 (p. 50)
+Q:
+Calculez le facteur de Van't Hoff pour {{Na3PO4}} dans une solution aqueuse à 0,40 mol/kg dont le point d'ébullition est de 100,78 °C.
+A:
+3,8
+H:
+$\Delta T_{\text{éb}} = K_{\text{éb}}\cdot i\cdot b$, donc $i = \frac{\Delta T_{\text{éb}}}{K_{\text{éb}}\cdot b}$ (eau : $K_{\text{éb}}$ = 0,512).
+S:
+$$\Delta T_{\text{éb}} = 100,78 - 100 = 0,78\u{°C}$$
+$$i = \frac{\Delta T_{\text{éb}}}{K_{\text{éb}}\cdot b} = \frac{0,78}{(0,512)(0,40)} = 3,8$$
+i mesuré (3,8) est un peu plus petit que i théorique (4, pour $\ce{Na3PO4 -> 3Na+ + PO4^{3-}}$).
+
+=== ch1-p70 | 1 | Électrolytes faibles | probleme | Problème 70 (p. 50)
+Q:
+L'acide acétique est un acide faible qui s'ionise en solution selon l'équation suivante :
+$$\ce{CH3COOH(aq) <=> CH3COO-(aq) + H+(aq)}$$
+Une solution à 0,106 mol/kg de {{CH3COOH}} gèle à −0,203 °C. Quel est le pourcentage d'ionisation de cet acide, c'est-à-dire le pourcentage des molécules qui se sont ionisées ?
+A:
+3 % (2,96 %)
+H:
+Méthode du prof : i avec $\Delta T_{\text{cong}} = K_{\text{cong}}\cdot i\cdot b$ ; bilan en molalité (b ; −x ; +x ; +x) ; $i = \frac{\text{ligne finale}}{b}$, puis $\alpha = \frac{x}{b}$.
+S:
+**1) Coefficient de Van't Hoff** ($\Delta T_{\text{cong}} = 0 - (-0,203) = 0,203$ °C) :
+$$i = \frac{\Delta T_{\text{cong}}}{K_{\text{cong}}\cdot b} = \frac{0,203}{(1,86)(0,106)} = 1,0296$$
+**2) Bilan en molalité** :
+| | {{CH3COOH}} | {{CH3COO-}} | {{H+}} |
+| I | 0,106 | 0 | 0 |
+| R | −x | +x | +x |
+| F | 0,106 − x | x | x |
+$$i = \frac{(0,106 - x) + x + x}{0,106} = \frac{0,106 + x}{0,106}$$
+$$1,0296 = \frac{0,106 + x}{0,106} \;\Rightarrow\; x = (1,0296)(0,106) - 0,106 = 3,14\times10^{-3}\u{mol/kg}$$
+**3) Pourcentage d'ionisation** :
+$$\alpha = \frac{x}{b} = \frac{3,14\times10^{-3}}{0,106} = 0,030 \;\Rightarrow\; 3\ \%$$
+
+=== ch1-p65 | 1 | Dimères | probleme | Problème 65 (p. 50)
+Q:
+On prépare deux solutions différentes avec un composé organique non volatil Z. La solution A contient 5,00 g de Z dissous dans 100 g d'eau, et la solution B contient 2,31 g de Z dissous dans 100 g de benzène. La solution A a une pression de vapeur de 754,5 mm Hg au point d'ébullition normal de l'eau, et la solution B a la même pression de vapeur au point d'ébullition normal du benzène. Calculez la masse molaire de Z à partir des données dans le cas des deux solutions A et B. Expliquez les différences obtenues.
+A:
+Dans l'eau : 124 g/mol ; dans le benzène : 248 g/mol. Dans le benzène, Z forme des dimères (2 molécules collées par des liaisons hydrogène).
+H:
+Au point d'ébullition normal, le solvant pur a une pression de vapeur de 760 mm Hg. $P_{\text{sln}} = P^{\circ}_{\text{slv}}\cdot\chi_{\text{slv}}$ → $n_{\text{slt}}$ → $M = \frac{m}{n}$, pour chaque solution.
+S:
+Au point d'ébullition normal d'un liquide, sa pression de vapeur est 760 mm Hg : $P^{\circ}_{\text{slv}} = 760$ mm Hg pour l'eau (à 100 °C) comme pour le benzène (à 80,1 °C).
+$$\chi_{\text{slv}} = \frac{P_{\text{sln}}}{P^{\circ}_{\text{slv}}} = \frac{754,5}{760} = 0,99276$$
+**Solution A (eau)** : $n_{\text{slv}} = \frac{100}{18,02} = 5,549$ mol.
+$$0,99276 = \frac{5,549}{5,549 + n_{\text{slt}}} \;\Rightarrow\; n_{\text{slt}} = \frac{5,549}{0,99276} - 5,549 = 0,04045\u{mol} \qquad M = \frac{5,00\u{g}}{0,04045\u{mol}} = 124\u{g/mol}$$
+**Solution B (benzène)** : $n_{\text{slv}} = \frac{100}{78,11} = 1,280$ mol.
+$$0,99276 = \frac{1,280}{1,280 + n_{\text{slt}}} \;\Rightarrow\; n_{\text{slt}} = \frac{1,280}{0,99276} - 1,280 = 0,009333\u{mol} \qquad M = \frac{2,31\u{g}}{0,009333\u{mol}} = 248\u{g/mol}$$
+**Explication** : la masse molaire trouvée dans le benzène est le double (248 ≈ 2 × 124). Dans un solvant non polaire comme le benzène, qui ne peut pas faire de liaisons hydrogène avec Z, deux molécules de Z se collent ensemble : il y a **dimérisation** ($\ce{2Z -> Z2}$). Il y a donc deux fois moins de particules, et la masse molaire calculée paraît deux fois plus grande.
+
+=== ch1-p71 | 1 | Dimères | probleme | Problème 71 (p. 50)
+Q:
+L'acide acétique est une molécule polaire qui peut former des liaisons hydrogène avec des molécules d'eau. Elle est donc très soluble dans l'eau. Elle est aussi soluble dans le benzène, {{C6H6}}, un solvant non polaire qui n'a pas la possibilité de faire des ponts hydrogène. Une solution contenant 3,8 g de {{CH3COOH}} dans 80,0 g de {{C6H6}} a un point de congélation de 3,5 °C. Calculez la masse molaire du soluté, puis émettez une hypothèse quant à sa structure.
+A:
+1,2 × 10^{2} g/mol : le double de la masse molaire de l'acide acétique (60,05 g/mol). Il forme un dimère : deux molécules retenues ensemble par des liaisons hydrogène.
+H:
+ΔT → b → n → $M = \frac{m}{n}$ (benzène : 5,5 °C ; $K_{\text{cong}}$ = 5,12). Comparer à 60,05 g/mol. Avec le prof : un i plus petit que 1 veut dire dimérisation.
+S:
+$$\Delta T_{\text{cong}} = 5,5 - 3,5 = 2,0\u{°C} \qquad b = \frac{2,0}{(5,12)(1)} = 0,39\u{mol/kg}$$
+$$n = 0,3906\u{mol/kg}\times0,0800\u{kg} = 0,03125\u{mol} \qquad M = \frac{3,8\u{g}}{0,03125\u{mol}} = 1,2\times10^{2}\u{g/mol}$$
+La masse molaire de {{CH3COOH}} est 60,05 g/mol : on trouve le double. Autrement dit, il y a deux fois moins de particules que prévu (i ≈ 0,5 < 1). Dans le benzène, qui ne peut pas faire de liaisons hydrogène, deux molécules d'acide acétique se collent par deux liaisons hydrogène : c'est un **dimère**.
+$$\ce{2CH3COOH -> (CH3COOH)2}$$
+
+=== ch1-p67 | 1 | Deux solutés | probleme | Problème 67 (p. 50)
+Q:
+On dissout un échantillon pesant 1,32 g constitué d'un mélange de cyclohexane ({{C6H12}}) et de naphtalène ({{C10H8}}) dans 18,9 g de benzène ({{C6H6}}). La solution gèle à 2,2 °C. Calculez les proportions du mélange initial en pourcentage massique. (Voir le tableau 1.4 pour les constantes, p. 34.)
+A:
+{{C6H12}} : 35 % ; {{C10H8}} : 65 %
+H:
+Deux solutés non-électrolytes : leurs effets s'additionnent, $\Delta T = K(1)b_1 + K(1)b_2$, donc on trouve le nombre total de moles. Soit x la masse de {{C6H12}} : $\frac{x}{84,16} + \frac{1,32 - x}{128,16} = n_{\text{total}}$.
+S:
+Benzène : point de congélation 5,5 °C, $K_{\text{cong}} = 5,12$ °C·kg/mol (tableau 1.4).
+**1) Moles totales de soluté.** Les deux solutés sont des non-électrolytes (i = 1) ; leurs effets s'additionnent :
+$$\Delta T_{\text{cong}} = K_{\text{cong}}(1)\,b_{\ce{C6H12}} + K_{\text{cong}}(1)\,b_{\ce{C10H8}} = K_{\text{cong}}\,(b_{\ce{C6H12}} + b_{\ce{C10H8}})$$
+$$5,5 - 2,2 = 3,3 = 5,12\,(b_{\ce{C6H12}} + b_{\ce{C10H8}}) \;\Rightarrow\; b_{\ce{C6H12}} + b_{\ce{C10H8}} = 0,645\u{mol/kg}$$
+$$n_{\ce{C6H12}} + n_{\ce{C10H8}} = 0,645\u{mol/kg}\times0,0189\u{kg} = 0,01218\u{mol}$$
+**2) Masse de chaque soluté.** Soit x la masse de {{C6H12}} (84,16 g/mol) ; la masse de {{C10H8}} (128,16 g/mol) est 1,32 − x :
+$$\frac{x}{84,16} + \frac{1,32 - x}{128,16} = 0,01218$$
+$$0,011882\,x + 0,010300 - 0,007803\,x = 0,01218 \;\Rightarrow\; 0,004079\,x = 0,001882 \;\Rightarrow\; x = 0,46\u{g}$$
+**3) Pourcentages** :
+$$\%\ \ce{C6H12} = \frac{0,46}{1,32}\times100 = 35\ \% \qquad \%\ \ce{C10H8} = 100 - 35 = 65\ \%$$
+
 === ch2-ex2.1 | 2 | Vitesse de réaction | interne | Exercice 2.1 (p. 57)
 Q:
 Écrivez l'expression de la vitesse de réaction en fonction des réactifs et des produits pour :
@@ -10853,6 +11732,8 @@ $$\nu = (\text{nb de modalités de la 1re variable} - 1)(\text{nb de modalités 
     FIG_TEXT["em-tab-8-q35"] = "Tableau — solénoïde | longueur | spires | courant : 1 | L | N | i ; 2 | 2L | N | 2i ; 3 | L | 2N | 2i ; 4 | L | N | 2i";
     // --- Figures recopiées du manuel (dessinées en SVG pour rester nettes et hors ligne)
     const FIGURES = {
+      "ch1-p1": `<svg viewBox="0 0 640 210" role="img" aria-label="Trois diagrammes de solutions aqueuses. a) 4 sphères orange et 4 sphères turquoise, toutes séparées (ions). b) 4 molécules formées de deux sphères collées, une grise et une bleue, aucune particule séparée. c) 3 paires rouge-vert collées, plus une sphère rouge seule et une sphère verte seule."><text x="8" y="28" font-size="20" font-weight="700" font-family="Georgia,serif">a)</text><circle cx="70" cy="45" r="13" fill="#c8682a" stroke="#222" stroke-width="1"/><circle cx="150" cy="35" r="13" fill="#1f9ea3" stroke="#222" stroke-width="1"/><circle cx="115" cy="85" r="13" fill="#c8682a" stroke="#222" stroke-width="1"/><circle cx="55" cy="120" r="13" fill="#1f9ea3" stroke="#222" stroke-width="1"/><circle cx="105" cy="125" r="13" fill="#1f9ea3" stroke="#222" stroke-width="1"/><circle cx="165" cy="125" r="13" fill="#c8682a" stroke="#222" stroke-width="1"/><circle cx="70" cy="175" r="13" fill="#c8682a" stroke="#222" stroke-width="1"/><circle cx="140" cy="180" r="13" fill="#1f9ea3" stroke="#222" stroke-width="1"/><text x="222" y="28" font-size="20" font-weight="700" font-family="Georgia,serif">b)</text><circle cx="270" cy="60" r="13" fill="#4b4f55" stroke="#222" stroke-width="1"/><circle cx="285" cy="72" r="13" fill="#5b6ea8" stroke="#222" stroke-width="1"/><circle cx="345" cy="55" r="13" fill="#4b4f55" stroke="#222" stroke-width="1"/><circle cx="355" cy="71" r="13" fill="#5b6ea8" stroke="#222" stroke-width="1"/><circle cx="265" cy="145" r="13" fill="#5b6ea8" stroke="#222" stroke-width="1"/><circle cx="281" cy="139" r="13" fill="#4b4f55" stroke="#222" stroke-width="1"/><circle cx="345" cy="155" r="13" fill="#4b4f55" stroke="#222" stroke-width="1"/><circle cx="333" cy="169" r="13" fill="#5b6ea8" stroke="#222" stroke-width="1"/><text x="436" y="28" font-size="20" font-weight="700" font-family="Georgia,serif">c)</text><circle cx="485" cy="55" r="13" fill="#43a34a" stroke="#222" stroke-width="1"/><circle cx="491" cy="69" r="13" fill="#d7262b" stroke="#222" stroke-width="1"/><circle cx="590" cy="45" r="13" fill="#d7262b" stroke="#222" stroke-width="1"/><circle cx="545" cy="110" r="13" fill="#43a34a" stroke="#222" stroke-width="1"/><circle cx="490" cy="165" r="13" fill="#d7262b" stroke="#222" stroke-width="1"/><circle cx="506" cy="165" r="13" fill="#43a34a" stroke="#222" stroke-width="1"/><circle cx="590" cy="150" r="13" fill="#43a34a" stroke="#222" stroke-width="1"/><circle cx="600" cy="138" r="13" fill="#d7262b" stroke="#222" stroke-width="1"/></svg>`,
+      "ch1-p56": `<svg viewBox="0 0 440 220" role="img" aria-label="Quatre éprouvettes remplies à la même hauteur. a) une seule couche. b) deux couches : grande couche en haut (2/3), petite en bas (1/3). c) deux couches : petite couche en haut (1/3), grande en bas (2/3). d) trois couches égales."><text x="5" y="30" font-size="20" font-weight="700" font-family="Georgia,serif">a)</text><path d="M35 22 L35 188 A22 22 0 0 0 79 188 L79 22" fill="#e9eef2" stroke="#8a949c" stroke-width="2"/><line x1="31" y1="22" x2="83" y2="22" stroke="#8a949c" stroke-width="3"/><line x1="37" y1="35" x2="77" y2="35" stroke="#8a949c" stroke-width="3"/><text x="115" y="30" font-size="20" font-weight="700" font-family="Georgia,serif">b)</text><path d="M145 22 L145 188 A22 22 0 0 0 189 188 L189 22" fill="#e9eef2" stroke="#8a949c" stroke-width="2"/><line x1="141" y1="22" x2="193" y2="22" stroke="#8a949c" stroke-width="3"/><line x1="147" y1="35" x2="187" y2="35" stroke="#8a949c" stroke-width="3"/><line x1="146" y1="152" x2="188" y2="152" stroke="#3b4248" stroke-width="2"/><text x="225" y="30" font-size="20" font-weight="700" font-family="Georgia,serif">c)</text><path d="M255 22 L255 188 A22 22 0 0 0 299 188 L299 22" fill="#e9eef2" stroke="#8a949c" stroke-width="2"/><line x1="251" y1="22" x2="303" y2="22" stroke="#8a949c" stroke-width="3"/><line x1="257" y1="35" x2="297" y2="35" stroke="#8a949c" stroke-width="3"/><line x1="256" y1="95" x2="298" y2="95" stroke="#3b4248" stroke-width="2"/><text x="335" y="30" font-size="20" font-weight="700" font-family="Georgia,serif">d)</text><path d="M365 22 L365 188 A22 22 0 0 0 409 188 L409 22" fill="#e9eef2" stroke="#8a949c" stroke-width="2"/><line x1="361" y1="22" x2="413" y2="22" stroke="#8a949c" stroke-width="3"/><line x1="367" y1="35" x2="407" y2="35" stroke="#8a949c" stroke-width="3"/><line x1="366" y1="95" x2="408" y2="95" stroke="#3b4248" stroke-width="2"/><line x1="366" y1="152" x2="408" y2="152" stroke="#3b4248" stroke-width="2"/></svg>`,
       "ch2-p28": `<svg viewBox="0 0 520 300" role="img" aria-label="Concentration en fonction du temps : A diminue de 3 carreaux, B augmente de 1 carreau">
         <g stroke="#cbd5e1" stroke-width="1">${[1,2,3,4,5,6].map(k => `<line x1="${110 + k * 62}" y1="20" x2="${110 + k * 62}" y2="250"/>`).join("")}${[1,2,3,4].map(k => `<line x1="110" y1="${250 - k * 55}" x2="482" y2="${250 - k * 55}"/>`).join("")}</g>
         <path d="M110 20 V250 H490" fill="none" stroke="#0f172a" stroke-width="2"/>
@@ -13349,7 +14230,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
     const COURSES = [
       { id: "anat", name: "Anatomie et physiologie humaines", icon: "🫀", color: "#be123c", chapters: [] },
       { id: "em", name: "Électricité et magnétisme", icon: "⚡", color: "#b45309", chapters: [[5, "Condensateurs"], [6, "Courant"], [7, "Circuits"], [8, "Champ magnétique"], [9, "Force magnétique"], [10, "Induction"]], search: "Rechercher (E13, P7, RC…)" },
-      { id: "chimie", name: "Chimie des solutions", icon: "🧪", color: "#0f766e", chapters: [[2, "Cinétique"], [3, "Équilibre"], [4, "Acides/bases"], [5, "Tampons et titrages"], [6, "Oxydoréduction"], [7, "Guide de révision", "Révision"]], search: "Rechercher (2.4, pH, Kp…)" },
+      { id: "chimie", name: "Chimie des solutions", icon: "🧪", color: "#0f766e", chapters: [[1, "Solutions"], [2, "Cinétique"], [3, "Équilibre"], [4, "Acides/bases"], [5, "Tampons et titrages"], [6, "Oxydoréduction"], [7, "Guide de révision", "Révision"]], search: "Rechercher (2.4, pH, Kp…)" },
       { id: "proba", name: "Probabilité et statistique", icon: "📊", color: "#4338ca", chapters: [[3, "Lois discrètes"], [4, "Lois continues"], [5, "Estimation"], [6, "Exercices supp. examen 3", "Révision"], [7, "Tests d'hypothèses", "Chap. 6"]], search: "Rechercher (E28, binomiale…)" }
     ];
     const courseById = id => COURSES.find(c => c.id === id);
@@ -13365,7 +14246,8 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
     const CHEM_MINI = new Set(["Calcul pH A/B forts", "Calcul du pH des acides faibles", "Calcul du pH des bases faibles", "Sels acides et basiques", "Solutions tampon"]);
     const isMini = e => e.course === "chimie" && CHEM_MINI.has(e.section);
     courseById("chimie").exams = [
-      { id: "ex2", name: "Examen 2", has: e => !chemFinal(e) },
+      { id: "ex1", name: "Examen 1", has: e => e.chapter === 1 },
+      { id: "ex2", name: "Examen 2", has: e => e.chapter >= 2 && !chemFinal(e) },
       { id: "final", name: "Examen final", has: chemFinal }
     ];
     // Électricité : Examen 2 = chapitres 5 à 7 ; Examen final = chapitres 8 à 10 (version 39)
