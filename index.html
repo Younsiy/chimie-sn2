@@ -121,6 +121,12 @@
     .ex-item.on { background: #eff6ff; color: #1e3a8a; font-weight: 700; box-shadow: inset 0 0 0 2px #93c5fd; }
     .ex-item.mini { background: #fce7f3; margin-bottom: 2px; }
     .ex-item.mini:active { background: #fbcfe8; }
+    /* Électricité : liste pour le final (version 59). Bleu = priorité 1, vert = si j'ai le temps */
+    .ex-item.prio { background: #cfe2ff; margin-bottom: 2px; }
+    .ex-item.prio:active { background: #b6d3ff; }
+    .ex-item.extra { background: #d1fae5; margin-bottom: 2px; }
+    .ex-item.extra:active { background: #a7f3d0; }
+    .ex-item.prio.on, .ex-item.extra.on { box-shadow: inset 0 0 0 2px #2563eb; }
     .ex-item .tag { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: #f1f5f9; color: #475569; flex-shrink: 0; }
     .ex-item .tag.int { background: #e0e7ff; color: #4338ca; }
     .ex-item .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -15553,6 +15559,24 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
     // Exercices conseillés des chap. 1 à 6 pour l'examen final de chimie (versions 57-58) ; remplace l'ancien surlignage du mini-test
     const CHEM_FOCUS = new Set(["ch4-p42", "ch4-p48", "ch5-p26", "ch5-p71", "ch6-p29", "ch6-p34", "chrev-22", "chrev-25", "chrev-26", "ch1-ex1.1", "ch1-p23", "ch1-ex1.5", "ch1-p66", "ch1-p22", "ch1-p73", "ch1-p41", "ch1-p53", "ch1-p45", "ch1-p71", "ch1-p70", "ch1-p67", "ch2-p28", "ch2-p49", "chrev-9", "chrev-10", "ch2-p44", "ch2-p77ef", "ch3-p21", "ch3-p52", "ch3-p47", "ch3-p40", "ch3-ex3.11", "chrev-16"]);
     const isMini = e => e.course === "chimie" && CHEM_FOCUS.has(e.id);
+    // Électricité : liste « Exercices SN Pro pour le final » du 20 décembre 2026 (version 59), numéros sans le préfixe « em- »
+    const emIds = s => new Set(s.trim().split(/\s+/).map(x => "em-" + x));
+    const EM_PRIO = emIds(`ch1-q6 ch1-p28 ch1-p24 ch2-q46 ch2-q49 ch2-p15 ch2-e43 ch3-p40 ch4-e6 ch4-e28 ch4-e23 ch4-p57 ch4-q18
+      ch5-q5 ch5-e7 ch5-p30 ch6-p7 ch6-p27 ch7-sup6 ch7-p34 ch7-e29 ch7-e12 ch7-e44 ch7-p49
+      ch8-e12 ch8-q18 ch8-q19 ch8-e37 ch9-e7 ch9-p17 ch9-p24 ch9-q31 ch9-e35 ch9-p40 ch9-p41
+      ch10-p7 ch10-e9 ch10-e10 ch10-e11 ch10-r15 ch10-p14 ch10-q16 ch10-r21 ch10-q23 ch10-e27 ch10-p32 ch10-p33 ch10-e34 ch10-e35 ch10-e36`);
+    const EM_EXTRA = emIds(`ch1-q8 ch1-e19 ch1-p31 ch2-e11 ch2-p13 ch2-q48 ch3-q35 ch3-e37 ch4-p13 ch4-p31 ch4-p56 ch4-e24 ch4-q51
+      ch5-e13 ch5-p20 ch5-p33 ch5-sup6 ch6-p26 ch6-e37 ch6-e39 ch7-sup4 ch7-p36 ch7-p37 ch7-q28 ch7-e47 ch7-q42
+      ch8-p16 ch8-p17 ch8-p38 ch9-e13 ch9-e21 ch9-p23 ch10-p13`);
+    const focusClass = e => isMini(e) ? " mini" : EM_PRIO.has(e.id) ? " prio" : EM_EXTRA.has(e.id) ? " extra" : "";
+    function emFocusLegend(list) {
+      const line = (set, color, txt) => {
+        const n = list.filter(e => set.has(e.id)).length;
+        return n ? `<div><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:${color};vertical-align:-2px;margin-right:6px"></span>${txt} (${n} ici, ${set.size} en tout avec les autres examens)</div>` : "";
+      };
+      const h = line(EM_PRIO, "#93c5fd", "En bleu : à faire en priorité") + line(EM_EXTRA, "#6ee7b7", "En vert : si tu as le temps");
+      return h ? `<div style="margin:0 4px 12px;font-size:14px;line-height:1.6;color:#475569">${h}</div>` : "";
+    }
     courseById("chimie").exams = [
       { id: "ex1", name: "Examen 1", has: e => e.chapter === 1 },
       { id: "ex2", name: "Examen 2", has: e => e.chapter >= 2 && !chemFinal(e) },
@@ -15664,6 +15688,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
           <span>✅ ${doneN} &nbsp;🟡 ${cnt("almost")} &nbsp;❌ ${cnt("review")} &nbsp;🟣 ${counted.filter(e => revisitMap[e.id]).length} &nbsp;🔵 ${counted.filter(e => repassMap[e.id]).length}</span></div>
           <div style="height:10px;border-radius:5px;background:#e2e8f0;overflow:hidden"><div style="height:100%;border-radius:5px;background:#16a34a;width:${Math.round(doneN / Math.max(1, counted.length) * 100)}%"></div></div></div>`;
       }
+      html += emFocusLegend(list);
       if (list.some(isMini)) html += `<div style="margin:0 4px 12px;font-size:14px;color:#475569"><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#fbcfe8;vertical-align:-2px;margin-right:6px"></span>En rose : exercices conseillés pour l'examen final (${list.filter(isMini).length})</div>`;
       if (last) html += `<div class="cs-actions"><button class="btn primary" onclick="openExercise('${last.id}')">Reprendre : ${last.title}</button></div>`;
       // Filtres de révision : n'afficher que ce qu'il reste à faire, à refaire, à revoir…
@@ -15717,7 +15742,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       const st = exStatusMap[ex.id];
       const icon = (STATUS_ICON[st] || (hasInk(ex.id) ? "✏️" : "")) + (revisitMap[ex.id] ? REVISIT_ICON : "") + (repassMap[ex.id] ? REPASS_ICON : "");
       const info = TYPE_INFO[ex.type] || TYPE_INFO.probleme;
-      return `<button class="ex-item${isMini(ex) ? " mini" : ""}${fn === "selectExercise" && ex.id === currentExId ? " on" : ""}" onclick="${fn}('${ex.id}')">
+      return `<button class="ex-item${focusClass(ex)}${fn === "selectExercise" && ex.id === currentExId ? " on" : ""}" onclick="${fn}('${ex.id}')">
           <span class="tag${info[2]}">${info[1]}</span>
           <span class="t">${ex.title}</span><span>${icon}</span></button>`;
     }
