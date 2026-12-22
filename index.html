@@ -11939,7 +11939,639 @@ $$P(-z_{\alpha/2} < Z < z_{\alpha}) = 1 - \frac{\alpha}{2} - \alpha = \frac{2 - 
 **(k)** Faux. Le TCL porte sur la distribution des moyennes échantillonnales $\bar{X}$, pas sur la distribution de la population.
 **(l)** Vrai. L'écart-type de la distribution de $\bar{X}$ est $\frac{\sigma}{\sqrt{n}}$, qui diminue quand $n$ augmente.
 **(m)** Faux. Le centre ($\bar{x}$ ou $p$) et la marge d'erreur ($s$ ou $p$) dépendent de l'échantillon tiré.
-   </script>
+
+=== proba-revf-q1 | 8 | Exercices supplémentaires examen final | exercice | Q1 (révision finale)
+Q:
+Un cinéma réalise un sondage auprès de 120 personnes afin de connaître leurs habitudes de consommation pendant un film. On s'intéresse à trois produits vendus au comptoir : le popcorn, les boissons gazeuses et les bonbons. Les résultats du sondage révèlent que :
+- 68 personnes ont acheté du popcorn, 75 ont acheté une boisson gazeuse et 52 ont acheté des bonbons.
+- 35 personnes ont acheté à la fois du popcorn et une boisson gazeuse, 28 ont acheté à la fois du popcorn et des bonbons et 30 ont acheté à la fois une boisson gazeuse et des bonbons.
+- 15 personnes ont acheté les trois produits.
+On sélectionne une personne au hasard et on considère les événements suivants :
+- $P$ : Elle a acheté du popcorn.
+- $G$ : Elle a acheté une boisson.
+- $B$ : Elle a acheté des bonbons.
+**(a)** Représentez cette situation à l'aide d'un diagramme de Venn. Déterminez le nombre de personnes dans chacune des régions du diagramme, en incluant celles qui n'ont acheté aucun des trois produits.
+**(b)** Déterminez les probabilités suivantes en utilisant la notation ensembliste appropriée :
+(i) $P(P \cap B)$      (ii) $P(P \cup G)$      (iii) $P(G \mid P)$
+(iv) $P(G' \cap B)$      (v) $P(P \cap B \cap G)$      (vi) $P(P' \cap B' \cap G')$
+**(c)** Les événements $P$ et $B$ sont-ils indépendants? Justifiez votre réponse à l'aide d'un calcul.
+**(d)** Sachant qu'une personne a acheté des bonbons, quelle est la probabilité qu'elle ait aussi acheté du popcorn?
+A:
+(a) Centre 15 ; P∩G seulement 20 ; P∩B seulement 13 ; G∩B seulement 15 ; P seulement 20 ; G seulement 25 ; B seulement 9 ; aucun 3 (b) (i) 7/30 ≈ 0,2333 (ii) 0,9 (iii) 35/68 ≈ 0,5147 (iv) 11/60 ≈ 0,1833 (v) 0,125 (vi) 0,025 (c) Non : $P(P)P(B) \approx 0,2456 \neq 0,2333 = P(P \cap B)$ (d) 7/13 ≈ 0,5385
+H:
+Remplir le diagramme de Venn **du centre vers l'extérieur** : d'abord les 3 produits, puis les régions « deux produits seulement », puis « un seul produit », puis « aucun ». Ensuite $P(A) = \frac{n(A)}{n(S)}$ et $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$.
+S:
+**(a)** On part du centre (les trois produits), puis on soustrait :
+- $P \cap G \cap B$ : 15
+- $P \cap G$ seulement : $35 - 15 = 20$ ; $P \cap B$ seulement : $28 - 15 = 13$ ; $G \cap B$ seulement : $30 - 15 = 15$
+- $P$ seulement : $68 - 20 - 13 - 15 = 20$ ; $G$ seulement : $75 - 20 - 15 - 15 = 25$ ; $B$ seulement : $52 - 13 - 15 - 15 = 9$
+- Aucun : $120 - (20 + 20 + 25 + 13 + 15 + 15 + 9) = 120 - 117 = 3$
+[[fig:proba-revf-c1]]
+**(b)** On utilise $P(A) = \frac{n(A)}{n(S)}$ avec $n(S) = 120$.
+(i) $P(P \cap B) = \frac{28}{120} = \frac{7}{30} \approx 0,2333$
+(ii) $n(P \cup G) = n(P) + n(G) - n(P \cap G) = 68 + 75 - 35 = 108$, donc $P(P \cup G) = \frac{108}{120} = 0,9$
+(iii) $P(G \mid P) = \frac{P(G \cap P)}{P(P)} = \frac{35/120}{68/120} = \frac{35}{68} \approx 0,5147$
+(iv) $G' \cap B$ : bonbons mais pas de boisson, soit $13 + 9 = 22$ personnes : $P(G' \cap B) = \frac{22}{120} = \frac{11}{60} \approx 0,1833$
+(v) $P(P \cap B \cap G) = \frac{15}{120} = 0,125$
+(vi) $P(P' \cap B' \cap G') = \frac{3}{120} = 0,025$ (aucun des trois produits)
+**(c)** On compare $P(P)P(B)$ et $P(P \cap B)$ :
+$$P(P)P(B) = \frac{68}{120} \cdot \frac{52}{120} \approx 0,2456 \neq 0,2333 = P(P \cap B)$$
+Les événements $P$ et $B$ sont donc **dépendants**.
+**(d)** $$P(P \mid B) = \frac{P(P \cap B)}{P(B)} = \frac{28/120}{52/120} = \frac{28}{52} = \frac{7}{13} \approx 0,5385$$
+
+=== proba-revf-q2 | 8 | Exercices supplémentaires examen final | exercice | Q2 (révision finale)
+Q:
+Lors d'un festival de musique, on interroge un groupe de festivaliers afin de connaître leurs préférences musicales. On choisit au hasard un festivalier parmi les personnes interrogées et on définit les événements suivants :
+- R : le festivalier a assisté à au moins un spectacle de rock.
+- E : le festivalier a assisté à au moins un spectacle de musique électronique.
+Une étude révèle que :
+- 65 % des festivaliers ont assisté à un spectacle de rock.
+- 48 % des festivaliers ont assisté à un spectacle de musique électronique.
+- 30 % des festivaliers ont assisté à des spectacles des deux genres.
+Quelle est la probabilité qu'un festivalier choisi au hasard n'ait assisté à aucun spectacle de ces genres musicaux?
+A:
+$P(R' \cap E') = 0,17$ (17 %)
+H:
+« Aucun des deux » est le contraire de « au moins un des deux » : $P(R' \cap E') = 1 - P(R \cup E)$, avec $P(R \cup E) = P(R) + P(E) - P(R \cap E)$.
+S:
+« N'avoir assisté à aucun des deux genres » est le contraire de « avoir assisté à au moins un des deux » :
+$$P(R' \cap E') = 1 - P(R \cup E)$$
+Règle d'addition :
+$$P(R \cup E) = P(R) + P(E) - P(R \cap E) = 0,65 + 0,48 - 0,30 = 0,83$$
+$$P(R' \cap E') = 1 - 0,83 = 0,17 \text{ ou } 17\,\%$$
+
+=== proba-revf-q3 | 8 | Exercices supplémentaires examen final | exercice | Q3 (révision finale)
+Q:
+Steven souhaite refaire le plancher de son salon. Pour ce faire, il doit choisir parmi les options suivantes :
+- Couleur : 4 couleurs différentes;
+- Matériau : 3 matériaux différents (bois, céramique ou vinyle);
+- Chauffage : avec ou sans plancher chauffant.
+Combien de combinaisons différentes de plancher Steven peut-il choisir?
+A:
+24 combinaisons
+H:
+Principe de multiplication : on multiplie le nombre de choix de chaque étape.
+S:
+Trois choix successifs et indépendants : couleur (4), matériau (3), chauffage (2). Par le principe de multiplication :
+$$4 \times 3 \times 2 = 24 \text{ combinaisons}$$
+
+=== proba-revf-q4 | 8 | Exercices supplémentaires examen final | exercice | Q4 (révision finale)
+Q:
+Comme refaire ses planchers lui a coûté une fortune, Steven doit couper les dépenses ailleurs. Plutôt que de payer pour sa propre connexion Internet, il décide d'utiliser le Wi-Fi de ses voisins du dessus, comme un vrai parasite. Au moment d'entrer le code, il constate qu'un code doit être formé à partir de 7 caractères pouvant être des lettres (a à z), des chiffres (0 à 9) ou des caractères spéciaux (\$, #, %, ou @).
+**(a)** Si les répétitions sont permises, combien de codes différents sont possibles?
+**(b)** Visiblement, Steven doit recueillir des informations pour avoir une chance de trouver le code. À force d'écouter les discussions de ses voisins, Steven acquiert les informations suivantes :
+- Le code est formé de 7 caractères **différents**.
+- Le premier caractère est un caractère spécial : \$, #, % ou @. C'est le seul caractère spécial.
+- Les 6 caractères suivants alternent entre lettre et chiffre, en commençant par une lettre.
+- Il est certain qu'il n'y a aucun 5, 7 ou 9 dans le code.
+Combien existe-t-il de codes différents respectant ces conditions?
+A:
+(a) $40^{7} = 163\,840\,000\,000$ codes (b) 13 104 000 codes
+H:
+(a) L'ordre est important et chaque position a les mêmes 40 choix (26 + 10 + 4). (b) Une case par position : spécial, lettre, chiffre, lettre, chiffre, lettre, chiffre ; caractères tous différents, donc le nombre de choix diminue de 1 chaque fois qu'on réutilise le même type.
+S:
+**(a)** Il y a $26 + 10 + 4 = 40$ caractères possibles. L'ordre est important et les répétitions sont permises : 40 choix pour chacune des 7 positions.
+$$40^{7} = 163\,840\,000\,000 \text{ codes}$$
+**(b)** Positions : spécial, lettre, chiffre, lettre, chiffre, lettre, chiffre.
+- 1re position : 4 caractères spéciaux.
+- Lettres (positions 2, 4, 6), toutes différentes : 26, puis 25, puis 24.
+- Chiffres (positions 3, 5, 7) sans 5, 7 ni 9 : il reste 7 chiffres (0, 1, 2, 3, 4, 6, 8), tous différents : 7, puis 6, puis 5.
+$$4 \times 26 \times 7 \times 25 \times 6 \times 24 \times 5 = 13\,104\,000 \text{ codes}$$
+
+=== proba-revf-q5 | 8 | Exercices supplémentaires examen final | exercice | Q5 (révision finale)
+Q:
+David décide enfin de retourner au gym. Il veut s'entraîner 3 jours par semaine, du lundi au dimanche.
+**(a)** Si David fait le même entraînement lors de ses trois séances, de combien de façons différentes peut-il choisir les trois jours de la semaine où il s'entraînera? Justifiez brièvement votre raisonnement.
+**(b)** David décide plutôt de faire une Journée du dos, une Journée des bras et une Journée des pectoraux, chacune lors d'un jour différent. De combien de façons différentes peut-il répartir ces trois entraînements parmi les sept jours de la semaine? Justifiez brièvement votre raisonnement.
+A:
+(a) $\binom{7}{3} = 35$ (l'ordre n'a pas d'importance) (b) $A_{3}^{7} = 210$ (l'ordre a de l'importance)
+H:
+L'ordre compte-t-il? Même entraînement les 3 jours : non → combinaison. Trois entraînements différents : oui → arrangement.
+S:
+**(a)** On choisit 3 jours parmi 7. L'ordre n'a pas d'importance (lundi-mardi-mercredi est la même chose que mercredi-mardi-lundi), donc combinaison :
+$$\binom{7}{3} = \frac{7!}{3!\,4!} = 35 \text{ possibilités}$$
+**(b)** Chaque jour choisi reçoit un rôle différent (dos, bras, pectoraux) : l'ordre importe, donc arrangement :
+$$A_{3}^{7} = \frac{7!}{(7 - 3)!} = 7 \times 6 \times 5 = 210 \text{ possibilités}$$
+
+=== proba-revf-q6 | 8 | Exercices supplémentaires examen final | exercice | Q6 (révision finale)
+Q:
+Le département de mathématique du collège compte 20 enseignants et on doit en choisir 8 pour aller assister à un symposium sur la pédagogie.
+**(a)** Combien de groupes différents de 8 enseignants peut-on former?
+**(b)** De combien de manières peut-on choisir ces 8 enseignants si on envoie chacun assister à une conférence différente (chacun des enseignant va à l'une de 8 conférences distinctes)?
+A:
+(a) $\binom{20}{8} = 125\,970$ (b) $A_{8}^{20} = 5\,079\,110\,400$
+H:
+(a) Un groupe : l'ordre ne compte pas → combinaison. (b) Chaque enseignant reçoit une conférence différente : l'ordre compte → arrangement.
+S:
+**(a)** Un groupe de 8 parmi 20, sans ordre : combinaison.
+$$\binom{20}{8} = \frac{20!}{8!\,12!} = 125\,970 \text{ groupes}$$
+**(b)** Les 8 conférences sont distinctes : qui va où compte, donc l'ordre importe. Arrangement :
+$$A_{8}^{20} = \frac{20!}{12!} = 5\,079\,110\,400$$
+(Même résultat en choisissant le groupe, puis en répartissant les 8 conférences : $\binom{20}{8} \cdot 8!$.)
+
+=== proba-revf-q7 | 8 | Exercices supplémentaires examen final | exercice | Q7 (révision finale)
+Q:
+Un laboratoire de physique nucléaire doit former des équipes de recherche à partir d'un bassin de 10 assistants de recherche : 6 étudiants à la maîtrise et 4 étudiants au doctorat.
+**(a)** De combien de façons peut-on former une équipe de 6 personnes parmi les 10?
+**(b)** On veut une équipe de 6 personnes composée d'exactement 3 étudiants à la maîtrise et 3 étudiants au doctorat. Combien d'équipes sont possibles?
+**(c)** On veut maintenant une équipe de 6 personnes comptant au moins 3 étudiants au doctorat. Combien d'équipes sont possibles?
+**(d)** Parmi les 10 assistants, Sophie et Myriam ne s'entendent pas du tout et ne peuvent pas faire partie de la même équipe. Combien d'équipes de 6 personnes sont possibles (sans autre contrainte)?
+**(e)** Pour un autre projet, un comité de 5 personnes doit être formé parmi 12 professionnels : 5 chimistes, 4 physiciens et 3 biologistes. Le comité doit compter au moins un représentant de chaque profession. Combien de comités sont possibles?
+A:
+(a) 210 (b) 80 (c) 95 (d) 140 (e) 590
+H:
+Une équipe n'a pas d'ordre : combinaisons. « Au moins » : additionner les cas possibles. (d) Séparer les cas (ni l'une ni l'autre, Sophie seule, Myriam seule). (e) Total moins les comités où une profession manque.
+S:
+Une équipe ou un comité n'a pas d'ordre : on utilise des combinaisons.
+**(a)** $$\binom{10}{6} = 210$$
+**(b)** 3 parmi les 6 à la maîtrise **et** 3 parmi les 4 au doctorat (principe de multiplication) :
+$$\binom{6}{3}\binom{4}{3} = 20 \times 4 = 80$$
+**(c)** « Au moins 3 au doctorat » : 3 ou 4 au doctorat (il n'y en a que 4).
+$$\binom{4}{3}\binom{6}{3} + \binom{4}{4}\binom{6}{2} = 4 \times 20 + 1 \times 15 = 95$$
+**(d)** Trois cas permis :
+- ni Sophie ni Myriam : 6 parmi les 8 autres, $\binom{8}{6} = 28$ ;
+- Sophie sans Myriam : 5 autres parmi 8, $\binom{8}{5} = 56$ ;
+- Myriam sans Sophie : $\binom{8}{5} = 56$.
+$$\binom{8}{6} + 2\binom{8}{5} = 28 + 112 = 140$$
+**(e)** On part de tous les comités, puis on enlève ceux où une profession manque :
+- tous : $\binom{12}{5} = 792$ ;
+- sans chimiste (7 personnes) : $\binom{7}{5} = 21$ ; sans physicien (8) : $\binom{8}{5} = 56$ ; sans biologiste (9) : $\binom{9}{5} = 126$ ;
+- le comité formé seulement de chimistes ($\binom{5}{5} = 1$) a été enlevé deux fois (sans physicien et sans biologiste) : on le rajoute une fois. Seulement des physiciens ou seulement des biologistes est impossible (moins de 5 personnes).
+$$\binom{12}{5} - \binom{7}{5} - \binom{8}{5} - \binom{9}{5} + \binom{5}{5} = 792 - 21 - 56 - 126 + 1 = 590$$
+
+=== proba-revf-q8 | 8 | Exercices supplémentaires examen final | exercice | Q8 (révision finale)
+Q:
+Steven veut faire un long câble sur lequel il attachera des lumières de Noël pour l'enrouler autour de son sapin. Il possède 7 lumières vertes, 11 lumières rouges, 5 lumières bleues et 11 lumières blanches. Combien de séquences de lumières différentes peut-il créer?
+A:
+$\frac{34!}{7!\,11!\,5!\,11!} \approx 3,06 \times 10^{17}$ séquences
+H:
+Permutations avec répétition : $\frac{n!}{n_{1}!\,n_{2}!\cdots n_{k}!}$.
+S:
+Il y a $7 + 11 + 5 + 11 = 34$ lumières, donc $34!$ permutations. Mais échanger deux lumières de même couleur ne crée pas une nouvelle séquence : on divise par les permutations à l'intérieur de chaque couleur (permutations avec répétition).
+$$\frac{34!}{7!\,11!\,5!\,11!} \approx 3,06 \times 10^{17} \text{ séquences différentes}$$
+
+=== proba-revf-q9 | 8 | Exercices supplémentaires examen final | exercice | Q9 (révision finale)
+Q:
+Une grand-mère souhaite décorer un long mur de sa maison avec des photos de ses 9 petits-enfants, soit 6 garçons et 3 filles. Elle possède exactement 3 photos différentes de chacun de ses petits-enfants et dispose de 27 emplacements côte à côte sur son mur. Elle souhaite utiliser toutes ses photos.
+De combien de façons différentes peut-elle disposer les 27 photos si...
+**(a)** Elle ne souhaite imposer aucune restriction sur la disposition des photos?
+**(b)** Elle souhaite que toutes les photos des garçons soient regroupées entre elles et que toutes les photos des filles soient regroupées entre elles?
+**(c)** Elle souhaite que les photos de chacun de ses petits-enfants soient regroupées?
+**(d)** Elle souhaite que toutes les photos des garçons soient regroupées entre elles et que toutes les photos des filles soient regroupées entre elles. Elle souhaite aussi que les 3 photos d'un même enfant soient côte à côte?
+**(e)** Elle souhaite que les photos suivent un motif périodique de deux garçons suivis d'une fille, qui se répète tout au long du mur?
+**(f)** Une tornade se manifeste dans la maison et vient mélanger aléatoirement toutes les photos sur le mur! Quelle est la probabilité que les photos des garçons soient regroupées entre elles et que toutes les photos des filles soient regroupées entre elles?
+A:
+(a) $27! \approx 1,09 \times 10^{28}$ (b) $2 \cdot 18! \cdot 9! \approx 4,65 \times 10^{21}$ (c) $9!\,(3!)^{9} \approx 3,66 \times 10^{12}$ (d) $2 \cdot 6! \cdot 3! \cdot (3!)^{9} = 87\,071\,293\,440$ (e) $18! \cdot 9! \approx 2,32 \times 10^{21}$ (f) $\frac{2 \cdot 18! \cdot 9!}{27!} \approx 4,27 \times 10^{-7}$
+H:
+Les 27 photos sont toutes différentes. Pour « regroupées », traiter chaque groupe comme un bloc : on place les blocs, puis on place les photos à l'intérieur de chaque bloc (principe de multiplication).
+S:
+Les 27 photos sont toutes différentes (3 photos différentes par enfant).
+**(a)** Aucune restriction : permutations de 27 objets distincts.
+$$27! \approx 1,09 \times 10^{28}$$
+**(b)** Deux blocs : les 18 photos des garçons et les 9 photos des filles. 2 façons d'ordonner les blocs (garçons-filles ou filles-garçons), puis $18!$ dans le bloc des garçons et $9!$ dans celui des filles.
+$$2 \cdot 18! \cdot 9! \approx 4,65 \times 10^{21}$$
+**(c)** 9 blocs (un par enfant) : $9!$ façons de placer les blocs, et $3!$ façons d'ordonner les 3 photos dans chaque bloc.
+$$9! \cdot (3!)^{9} \approx 3,66 \times 10^{12}$$
+**(d)** Bloc garçons et bloc filles (2 ordres) ; dans le bloc garçons, $6!$ ordres des 6 enfants ; dans le bloc filles, $3!$ ordres des 3 enfants ; puis $3!$ ordres des photos de chacun des 9 enfants.
+$$2 \cdot 6! \cdot 3! \cdot (3!)^{9} = 87\,071\,293\,440$$
+**(e)** Le motif G, G, F répété 9 fois fixe les 18 places des garçons et les 9 places des filles : $18!$ façons de placer les photos des garçons et $9!$ celles des filles.
+$$18! \cdot 9! \approx 2,32 \times 10^{21}$$
+**(f)** Toutes les dispositions sont équiprobables : $P = \frac{n(\text{favorables})}{n(S)}$, avec les cas favorables de (b) et le total de (a).
+$$P = \frac{2 \cdot 18! \cdot 9!}{27!} \approx 4,27 \times 10^{-7}$$
+
+=== proba-revf-q10 | 8 | Exercices supplémentaires examen final | exercice | Q10 (révision finale)
+Q:
+Dans une classe de 23 étudiants, on s'intéresse aux dates d'anniversaire. On suppose que l'année compte 365 jours (on ignore le 29 février) et que chaque date est équiprobable et indépendante d'une personne à l'autre.
+**(a)** Combien de séquences de dates d'anniversaire sont possibles pour ces 23 personnes? (Une séquence associe une date à chaque personne, **dans l'ordre** de la liste de classe.)
+**(b)** Parmi ces séquences, combien sont telles qu'aucune date n'est répétée?
+**(c)** Calculer la probabilité que personne n'ait la même date d'anniversaire.
+**(d)** Calculer la probabilité qu'au moins 2 personnes aient la même date d'anniversaire.
+**(e)** Quel est le nombre minimal de personnes pour que la probabilité d'avoir au moins 2 personnes avec la même date soit exactement 1?
+A:
+(a) $365^{23} \approx 8,565 \times 10^{58}$ (b) $A_{23}^{365} \approx 4,220 \times 10^{58}$ (c) ≈ 0,4927 (d) ≈ 0,5073 (e) 366 personnes
+H:
+(a) Ordre important, répétitions permises. (b) Ordre important, sans répétition : arrangement. (c) (b) ÷ (a). (d) Événement contraire de (c).
+S:
+**(a)** Ordre important et 365 dates possibles pour chacune des 23 personnes (répétitions permises) :
+$$365^{23} \approx 8,565 \times 10^{58}$$
+**(b)** Toutes les dates différentes, ordre important : arrangement de 23 parmi 365.
+$$A_{23}^{365} = \frac{365!}{342!} \approx 4,220 \times 10^{58}$$
+**(c)** Séquences équiprobables :
+$$P(\text{aucune date répétée}) = \frac{A_{23}^{365}}{365^{23}} \approx 0,4927 \text{ ou } 49,27\,\%$$
+**(d)** « Au moins 2 personnes ont la même date » est le contraire de (c) :
+$$1 - 0,4927 = 0,5073 \text{ ou } 50,73\,\%$$
+Dans une classe d'à peine 23 personnes, la probabilité dépasse 50 % : c'est le paradoxe des anniversaires.
+**(e)** Il y a 365 dates. Avec 365 personnes, elles pourraient encore toutes être différentes. Avec **366 personnes**, au moins deux partagent forcément une date : la probabilité vaut exactement 1.
+
+=== proba-revf-q11 | 8 | Exercices supplémentaires examen final | exercice | Q11 (révision finale)
+Q:
+Un précieux diamant a été volé lors d'un gala tenu dans un musée. La police a identifié 200 invités qui avaient accès à la salle des joyaux. Après avoir analysé les preuves, les enquêteurs ont établi les informations suivantes :
+- 40 % des invités portent des lunettes.
+- 30 % des invités ont laissé des empreintes digitales près de la vitrine.
+- Parmi les invités qui portent des lunettes, 45 % ont laissé des empreintes près de la vitrine.
+Le voleur est l'un de ces 200 invités. On sélectionne un invité au hasard. On définit L : « l'invité porte des lunettes » et E : « l'invité a laissé des empreintes près de la vitrine ».
+**(a)** Quelle est la probabilité que l'invité porte des lunettes et ait laissé des empreintes?
+**(b)** Quelle est la probabilité que l'invité porte des lunettes ou ait laissé des empreintes?
+**(c)** Sachant que l'invité n'a pas de lunettes, quelle est la probabilité qu'il ait laissé des empreintes?
+**(d)** Les événements L et E sont-ils indépendants? Justifiez à l'aide d'un calcul.
+A:
+(a) 0,18 (b) 0,52 (c) 0,20 (d) Non : $P(L)P(E) = 0,12 \neq 0,18 = P(L \cap E)$
+H:
+« Parmi ceux qui portent des lunettes, 45 % » est une probabilité conditionnelle : $P(E \mid L) = 0,45$. Donc $P(L \cap E) = P(L)\,P(E \mid L)$.
+S:
+Données : $P(L) = 0,40$ ; $P(E) = 0,30$ ; $P(E \mid L) = 0,45$ (« parmi ceux qui portent des lunettes »).
+**(a)** $$P(L \cap E) = P(L)\,P(E \mid L) = 0,40 \times 0,45 = 0,18$$
+**(b)** $$P(L \cup E) = P(L) + P(E) - P(L \cap E) = 0,40 + 0,30 - 0,18 = 0,52$$
+**(c)** $P(L') = 1 - 0,40 = 0,60$ et $P(E \cap L') = P(E) - P(E \cap L) = 0,30 - 0,18 = 0,12$.
+$$P(E \mid L') = \frac{P(E \cap L')}{P(L')} = \frac{0,12}{0,60} = 0,20$$
+**(d)** $$P(L)P(E) = 0,40 \times 0,30 = 0,12 \neq 0,18 = P(L \cap E)$$
+Les événements sont **dépendants**.
+
+=== proba-revf-q12 | 8 | Exercices supplémentaires examen final | exercice | Q12 (révision finale)
+Q:
+Un examen final commun est corrigé par trois enseignants du département de mathématique :
+**Steven** corrige **50 %** des copies, **Bernard** en corrige **30 %** et **Mustapha** en corrige **20 %**. La probabilité qu'une copie contienne une erreur dans le calcul de la note finale est de **2 %** pour Steven, **4 %** pour Bernard et **5 %** pour Mustapha. On choisit une copie au hasard. Soient les événements :
+- $S$ : La copie est corrigée par Steven.
+- $B$ : La copie est corrigée par Bernard.
+- $M$ : La copie est corrigée par Mustapha.
+- $E$ : Il y a une erreur dans la correction.
+**(a)** Construisez l'**arbre de probabilité** de cette situation.
+**(b)** Quelle est la probabilité que la copie ne contienne pas d'erreur dans la correction?
+**(c)** Un étudiant conteste sa note et on constate que sa copie contient une erreur dans la correction. Quelle est la probabilité que cette copie ait été corrigée par Bernard?
+A:
+(a) Voir l'arbre (b) $P(E') = 0,968$ (96,8 %) (c) $P(B \mid E) = 0,375$ (37,5 %, formule de Bayes)
+H:
+Arbre : 1er niveau = correcteur (S, B, M), 2e niveau = erreur ou non. On multiplie le long d'une branche et on additionne les branches qui mènent au même événement. (c) Formule de Bayes.
+S:
+**(a)** Premier niveau : le correcteur ; deuxième niveau : erreur ($E$) ou non ($E'$).
+[[fig:proba-revf-c12]]
+**(b)** On multiplie le long de chaque branche qui finit par $E'$, puis on additionne :
+$$P(E') = 0,50 \cdot 0,98 + 0,30 \cdot 0,96 + 0,20 \cdot 0,95 = 0,49 + 0,288 + 0,19 = 0,968 \text{ ou } 96,8\,\%$$
+**(c)** $P(E) = 1 - 0,968 = 0,032$ (ou $0,50 \cdot 0,02 + 0,30 \cdot 0,04 + 0,20 \cdot 0,05$). Formule de Bayes :
+$$P(B \mid E) = \frac{P(E \mid B)\,P(B)}{P(E)} = \frac{0,04 \cdot 0,30}{0,032} = \frac{0,012}{0,032} = 0,375 \text{ ou } 37,5\,\%$$
+
+=== proba-revf-q13 | 8 | Exercices supplémentaires examen final | exercice | Q13 (révision finale)
+Q:
+Une urne contient 15 boules : 10 boules d'une valeur de 0\$ et 5 boules d'une valeur de 2\$. Un joueur doit payer 5\$ pour participer au jeu. Il pige ensuite 5 boules dans l'urne et reçoit un montant correspondant à la somme des valeurs des boules obtenues.
+**(a)** **Tirage sans remise :** On pige les 5 boules successivement, sans remettre les boules dans l'urne après chaque tirage. Soit X la variable aléatoire représentant le gain net du joueur.
+(i) Déterminez les valeurs possibles de X.
+(ii) Construisez la distribution de probabilité de X.
+(iii) Calculez l'espérance de X et interprétez le résultat dans le contexte du jeu.
+**(b)** **Tirage avec remise :** On reprend maintenant le jeu, mais cette fois, on remet chaque boule dans l'urne après chaque tirage. Ainsi, l'urne contient toujours 15 boules au début de chaque tirage. Soit Y la variable aléatoire représentant le gain net du joueur.
+(i) Déterminez les valeurs possibles de Y.
+(ii) Construisez la distribution de probabilité de Y.
+(iii) Calculez l'espérance de Y et interprétez le résultat dans le contexte du jeu.
+**(c)** Même si les deux jeux ont la même espérance, lequel offre la plus grande probabilité de réaliser un gain net positif? Justifiez votre réponse à l'aide des distributions de probabilité obtenues.
+**(d)** Même si les deux jeux ont la même espérance, lequel présente le plus de dispersion dans sa distribution de probabilité? Justifiez votre réponse à l'aide des distributions de probabilité obtenues.
+A:
+(a) X ∈ {−5, −3, −1, 1, 3, 5} ; probabilités 252, 1050, 1200, 450, 50, 1 sur 3003 ; $E(X) = -\frac{5}{3} \approx -1,67$ \$ (b) Y ∈ {−5, −3, −1, 1, 3, 5} ; probabilités 32, 80, 80, 40, 10, 1 sur 243 ; $E(Y) = -\frac{5}{3} \approx -1,67$ \$ (c) Avec remise : $P(Y > 0) = \frac{51}{243} \approx 0,2099 > P(X > 0) = \frac{501}{3003} \approx 0,1668$ (d) Avec remise : $Var(Y) \approx 4,44 > Var(X) \approx 3,17$
+H:
+Soit K le nombre de boules de 2 \$ pigées : le joueur reçoit 2K \$ et son gain net est 2K − 5. Sans remise : $P(K = k) = \frac{\binom{5}{k}\binom{10}{5-k}}{\binom{15}{5}}$. Avec remise : K suit B(5 ; 1/3). $E(X) = \sum x\,P(X = x)$ et $Var(X) = E(X^{2}) - [E(X)]^{2}$.
+S:
+Soit K le nombre de boules de 2 \$ parmi les 5 pigées ($K = 0, 1, \dots, 5$). Le joueur reçoit $2K$ \$ et a payé 5 \$ : gain net $2K - 5$.
+**(a) Sans remise**
+(i) $K = 0, 1, 2, 3, 4, 5$, donc $X \in \{-5, -3, -1, 1, 3, 5\}$.
+(ii) L'ordre ne compte pas : $\binom{15}{5} = 3003$ tirages équiprobables, et $\binom{5}{k}\binom{10}{5-k}$ tirages favorables (k boules de 2 \$ parmi 5, le reste parmi les 10 boules de 0 \$).
+| x | −5 | −3 | −1 | 1 | 3 | 5 |
+| k | 0 | 1 | 2 | 3 | 4 | 5 |
+| P(X = x) | 252/3003 | 1050/3003 | 1200/3003 | 450/3003 | 50/3003 | 1/3003 |
+Par exemple, $P(X = -1) = P(K = 2) = \frac{\binom{5}{2}\binom{10}{3}}{\binom{15}{5}} = \frac{10 \times 120}{3003} = \frac{1200}{3003}$.
+(iii) $$E(X) = \frac{(-5)(252) + (-3)(1050) + (-1)(1200) + (1)(450) + (3)(50) + (5)(1)}{3003} = \frac{-5005}{3003} = -\frac{5}{3} \approx -1,67$$
+En moyenne, à long terme, le joueur perd environ 1,67 \$ par partie.
+**(b) Avec remise**
+(i) Les mêmes valeurs : $Y \in \{-5, -3, -1, 1, 3, 5\}$.
+(ii) Avec remise, les 5 tirages sont indépendants et la probabilité de piger une boule de 2 \$, $\frac{5}{15} = \frac{1}{3}$, reste constante : K suit la loi binomiale B(5 ; 1/3).
+$$P(K = k) = \binom{5}{k}\left(\frac{1}{3}\right)^{k}\left(\frac{2}{3}\right)^{5-k} = \frac{\binom{5}{k}\,2^{5-k}}{243}$$
+| y | −5 | −3 | −1 | 1 | 3 | 5 |
+| P(Y = y) | 32/243 | 80/243 | 80/243 | 40/243 | 10/243 | 1/243 |
+(iii) $$E(Y) = \frac{(-5)(32) + (-3)(80) + (-1)(80) + (1)(40) + (3)(10) + (5)(1)}{243} = \frac{-405}{243} = -\frac{5}{3} \approx -1,67$$
+Même perte moyenne par partie : environ 1,67 \$.
+**(c)** Gain net positif : valeurs 1, 3 et 5.
+$$P(X > 0) = \frac{450 + 50 + 1}{3003} = \frac{501}{3003} \approx 0,1668 \qquad P(Y > 0) = \frac{40 + 10 + 1}{243} = \frac{51}{243} \approx 0,2099$$
+Le jeu **avec remise** donne la plus grande probabilité de gain positif.
+**(d)** On compare les variances, $Var = E(X^{2}) - [E(X)]^{2}$ :
+$$E(X^{2}) = \frac{25(252) + 9(1050) + 1(1200) + 1(450) + 9(50) + 25(1)}{3003} = \frac{17\,875}{3003} \approx 5,9524$$
+$$Var(X) \approx 5,9524 - \left(\frac{5}{3}\right)^{2} \approx 3,17$$
+(en \$²)
+$$E(Y^{2}) = \frac{25(32) + 9(80) + 1(80) + 1(40) + 9(10) + 25(1)}{243} = \frac{1\,755}{243} \approx 7,2222 \qquad Var(Y) \approx 7,2222 - 2,7778 \approx 4,44$$
+(en \$²)
+Le jeu **avec remise** est plus dispersé : les valeurs extrêmes (−5 et 5) y sont plus probables.
+
+=== proba-revf-q14 | 8 | Exercices supplémentaires examen final | exercice | Q14 (révision finale)
+Q:
+Steven décide de construire sa propre ville. Comme il veut le mieux pour ses citoyens, il cherche une manière de minimiser le nombre de crimes. En analysant les données de plusieurs villes québécoises, il semble observer un lien entre le nombre de lampadaires d'une ville et le nombre moyen de crimes commis par année. Il sélectionne un échantillon aléatoire de 6 villes québécoises, dont les données sont présentées ci-dessous.
+| Ville | Nombre de lampadaires | Nombre de crimes par année |
+| Matane | 1587 | 463 |
+| Joliette | 2143 | 897 |
+| Magog | 3419 | 874 |
+| Rouyn-Noranda | 4586 | 1741 |
+| Saint-Hyacinthe | 6214 | 1987 |
+| Drummondville | 8157 | 2814 |
+Données fictives, créées à des fins pédagogiques.
+**(a)** Quel est le type/nature de la variable Nombre de lampadaires?
+**(b)** Quel est le **nombre de lampadaires médian** au sein de l'échantillon?
+**(c)** Quel est le **nombre de crimes médian** au sein de l'échantillon?
+**(d)** Identifiez la variable indépendante (x) et la variable dépendante (y) dans le contexte.
+**(e)** Calculez le coefficient de corrélation linéaire et le coefficient de détermination, puis interprétez-les.
+NOTE : Vous pouvez utiliser la commande de votre calculatrice pour calculer r. Vous aurez également le droit de l'utiliser à l'examen final. Si vous n'êtes pas sûr de savoir comment faire, vous pouvez donner le numéro de modèle de votre calculatrice à une intelligence artificielle comme ChatGPT ou Claude et elle vous donnera les manipulations à faire!
+**(f)** Déterminez l'équation de la droite de régression et interprétez sa pente.
+**(g)** Estimez le nombre annuel de crimes dans une ville comptant 1800 lampadaires.
+**(h)** Steven conclut qu'il peut réduire le nombre de lampadaires pour réduire la criminalité. Êtes-vous d'accord?
+A:
+(a) Quantitative discrète (b) 4002,5 lampadaires (c) 1319 crimes (d) x : nombre de lampadaires ; y : nombre de crimes par année (e) $r \approx 0,978$ ; $r^{2} \approx 0,957$ (f) $y' = 0,3423x - 26,62$ (g) Environ 590 crimes (589,5) (h) Non : corrélation n'est pas causalité
+H:
+Médiane de 6 données : moyenne des 3e et 4e données en ordre croissant. Formules fournies : $r = \frac{\sum x_{i}y_{i} - n\bar{x}\bar{y}}{(n - 1)s_{x}s_{y}}$, $b = r\frac{s_{y}}{s_{x}}$, $a = \bar{y} - b\bar{x}$ ; coefficient de détermination $r^{2}$.
+S:
+**(a)** On compte des lampadaires (valeurs entières) : variable **quantitative discrète**.
+**(b)** En ordre croissant : 1587, 2143, 3419, 4586, 6214, 8157. Avec $n = 6$ (pair), la médiane est la moyenne des 3e et 4e données :
+$$Md = \frac{3419 + 4586}{2} = 4002,5 \text{ lampadaires}$$
+**(c)** En ordre croissant : 463, 874, 897, 1741, 1987, 2814.
+$$Md = \frac{897 + 1741}{2} = 1319 \text{ crimes}$$
+**(d)** Variable indépendante (x) : nombre de lampadaires. Variable dépendante (y) : nombre de crimes par année.
+**(e)** Calculs (mode statistique de la calculatrice) : $\bar{x} = 4351$ ; $\bar{y} = 1462,67$ ; $s_{x} = 2505,80$ ; $s_{y} = 876,85$ ; $\sum x_{i}y_{i} = 48\,930\,500$.
+$$r = \frac{\sum x_{i}y_{i} - n\bar{x}\bar{y}}{(n - 1)s_{x}s_{y}} = \frac{48\,930\,500 - 6(4351)(1462,67)}{5(2505,80)(876,85)} = \frac{10\,746\,124}{10\,986\,073} \approx 0,978$$
+Très forte corrélation linéaire positive : plus il y a de lampadaires, plus il y a de crimes.
+$$r^{2} \approx 0,957$$
+Environ 95,7 % de la variation du nombre de crimes est expliquée par le modèle linéaire avec le nombre de lampadaires.
+**(f)** $$b = r\frac{s_{y}}{s_{x}} = 0,978 \times \frac{876,85}{2505,80} \approx 0,3423 \qquad a = \bar{y} - b\bar{x} = 1462,67 - 0,3423(4351) \approx -26,62$$
+$$y' = 0,3423x - 26,62$$
+Pente : chaque lampadaire de plus est associé à environ 0,34 crime de plus par année (environ 34 crimes par tranche de 100 lampadaires).
+**(g)** 1800 est entre 1587 et 8157 (interpolation) :
+$$y' = 0,3423(1800) - 26,62 \approx 589,5 \approx 590 \text{ crimes par année}$$
+**(h)** Non. Une corrélation n'implique pas une causalité. La taille de la population est une variable confondante probable : une grande ville a plus de lampadaires **et** plus de crimes.
+
+=== proba-revf-q15 | 8 | Exercices supplémentaires examen final | exercice | Q15 (révision finale)
+Q:
+Dans un parc d'attractions, une montagne russe particulièrement populaire attire des milliers de visiteurs chaque semaine. La durée du parcours varie légèrement d'un départ à l'autre en raison de facteurs comme le poids des passagers, la température et les conditions mécaniques.
+On modélise la durée du parcours, en secondes, par une variable aléatoire normale X de moyenne 92 secondes et d'écart-type 4,5 secondes.
+**(a)** Quelle est la probabilité qu'un parcours dure moins de 85 secondes?
+**(b)** Quelle est la probabilité qu'un parcours dure entre 88 et 98 secondes?
+**(c)** Déterminez le 9^{ème} décile de cette distribution.
+A:
+(a) ≈ 0,0594 avec la table (0,0599 sans arrondir z) (b) ≈ 0,7215 avec la table (0,7218 sans arrondir z) (c) $D_{9} \approx 97,8$ s
+H:
+Centrer-réduire : $z = \frac{x - \mu}{\sigma}$, puis table N(0 ; 1) (aire entre 0 et z). (c) $D_{9}$ : 90 % des durées sont en dessous, donc aire de 0,40 entre 0 et z.
+S:
+$X \sim N(92 ; 4,5^{2})$, $z = \frac{x - \mu}{\sigma}$.
+**(a)** $$z = \frac{85 - 92}{4,5} = -1,56$$
+$$P(X < 85) = P(Z < -1,56) = 0,5 - 0,4406 = 0,0594$$
+(Le corrigé donne 0,0599 en gardant $z = -1,5556$ sans arrondir.)
+**(b)** $$z_{1} = \frac{88 - 92}{4,5} = -0,89 \qquad z_{2} = \frac{98 - 92}{4,5} = 1,33$$
+$$P(88 < X < 98) = P(-0,89 < Z < 1,33) = 0,3133 + 0,4082 = 0,7215$$
+(Le corrigé donne 0,7218 sans arrondir z.)
+**(c)** Le 9^{ème} décile $D_{9}$ laisse 90 % des durées en dessous : $P(X < D_{9}) = 0,90$, donc l'aire entre 0 et z vaut 0,40. Dans la table : $z = 1,28$.
+$$D_{9} = \mu + z\sigma = 92 + 1,28(4,5) = 97,76 \approx 97,8 \text{ s}$$
+
+=== proba-revf-q16 | 8 | Exercices supplémentaires examen final | exercice | Q16 (révision finale)
+Q:
+Un test de détection visuelle est administré à l'ensemble des étudiants du collège de Bois-de-Boulogne.
+Le temps de réaction X (en millisecondes) suit une **loi normale** de moyenne 440 ms et d'écart-type 60 ms.
+**(a)** On choisit un étudiant au hasard. Quelle est la probabilité que son temps de réaction soit compris entre 400 ms et 500 ms?
+**(b)** Si on sélectionne au hasard, avec remise, un échantillon de 12 étudiants du collège de Bois-de-Boulogne, quelle est la probabilité qu'on y retrouve au plus 9 étudiants ayant un temps de réaction compris entre 400 ms et 500 ms?
+**(c)** Le collège forme une équipe de compétition pour un jeu de tir en ligne en recrutant les 5% des étudiants ayant les temps de réaction **les plus courts**. Quel est le temps de réaction maximal permettant d'être recruté?
+A:
+(a) 0,5899 (58,99 %) (b) ≈ 0,9268 (92,68 %) (c) ≈ 341,3 ms
+H:
+(a) Centrer-réduire les deux bornes. (b) Y = nombre d'étudiants entre 400 et 500 ms : loi binomiale B(12 ; 0,5899) ; « au plus 9 » = 1 − P(10) − P(11) − P(12). (c) Les 5 % les plus courts : aire de 0,05 à gauche.
+S:
+**(a)** $$z_{1} = \frac{400 - 440}{60} = -0,67 \qquad z_{2} = \frac{500 - 440}{60} = 1$$
+$$P(400 < X < 500) = P(-0,67 < Z < 1) = 0,2486 + 0,3413 = 0,5899 \text{ ou } 58,99\,\%$$
+**(b)** Soit Y le nombre d'étudiants (sur 12) dont le temps est entre 400 et 500 ms. Les 4 conditions de la loi binomiale sont remplies : 12 essais (tirage avec remise, donc indépendants), deux issues, $p = 0,5899$ constante, Y compte les succès. Donc $Y \sim B(12 ; 0,5899)$.
+$$P(Y \leq 9) = 1 - P(Y = 10) - P(Y = 11) - P(Y = 12)$$
+$$P(Y = 10) = \binom{12}{10}(0,5899)^{10}(0,4101)^{2} \approx 0,0566$$
+$$P(Y = 11) = \binom{12}{11}(0,5899)^{11}(0,4101)^{1} \approx 0,0148$$
+$$P(Y = 12) = \binom{12}{12}(0,5899)^{12} \approx 0,0018$$
+$$P(Y \leq 9) \approx 1 - 0,0566 - 0,0148 - 0,0018 = 0,9268 \text{ ou } 92,68\,\%$$
+**(c)** Les 5 % les plus courts : on cherche k tel que $P(X < k) = 0,05$. Aire de 0,45 entre z et 0 : $z = -1,645$.
+$$k = \mu + z\sigma = 440 - 1,645(60) = 341,3 \text{ ms}$$
+
+=== proba-revf-q17 | 8 | Exercices supplémentaires examen final | exercice | Q17 (révision finale)
+Q:
+La fin de la session approche et la demande pour le tutorat explose! Les notes des étudiants suivent une loi normale de moyenne 70 % et d'écart-type 8 %. La note de passage est de 60 %.
+**(a)** Quelle est la probabilité qu'un étudiant choisi au hasard soit sous la note de passage?
+**(b)** Faute de places, le tutorat ne peut accueillir que 5 % des étudiants. La direction décide de choisir ceux qui se situent **immédiatement sous la note de passage** pour se concentrer sur des étudiants qui ont encore des chances de passer. Quelle est la note minimale pour avoir accès au tutorat?
+A:
+(a) $P(Z < -1,25) \approx 0,1056$ (b) ≈ 57,3 %
+H:
+(b) Les 5 % juste sous 60 % : $P(k < X < 60) = 0,05$, donc $P(X < k) = 0,1056 - 0,05 = 0,0556$.
+S:
+**(a)** $$z = \frac{60 - 70}{8} = -1,25$$
+$$P(X < 60) = P(Z < -1,25) = 0,5 - 0,3944 = 0,1056$$
+**(b)** On cherche la note k telle que $P(k < X < 60) = 0,05$ (les 5 % juste sous la note de passage).
+$$P(X < k) = P(X < 60) - 0,05 = 0,1056 - 0,05 = 0,0556$$
+Aire entre z et 0 : $0,5 - 0,0556 = 0,4444$, donc $z \approx -1,59$ dans la table.
+$$k = \mu + z\sigma = 70 - 1,59(8) = 57,28 \approx 57,3\,\%$$
+
+=== proba-revf-q18 | 8 | Exercices supplémentaires examen final | exercice | Q18 (révision finale)
+Q:
+Une compagnie québécoise vient de concevoir un nouveau jeu de société qu'elle souhaite commercialiser prochainement. Avant de lancer son produit, elle aimerait inscrire sur la boîte une estimation réaliste de la durée moyenne d'une partie à quatre joueurs. Pour ce faire, elle recrute aléatoirement 36 groupes de quatre joueurs et leur demande de jouer une partie complète (on peut supposer que le taux de sondage est inférieur à 5 %).
+La durée de chaque partie est chronométrée. La durée moyenne observée dans l'échantillon est 72 min avec un écart-type de 18 min.
+**(a)** Construisez un intervalle de confiance à 95 % pour estimer la durée moyenne d'une partie.
+**(b)** Votre mère qui n'y connaît rien aux statistiques voit votre intervalle de confiance et vous demande « Niveau de confiance de 95%? Qu'est-ce que ça veut dire? ». Expliquez-lui simplement.
+**(c)** Vous souhaitez améliorer votre niveau de confiance à 99 %, mais voulez conserver la même marge d'erreur qu'en (a). Déterminez la taille d'échantillon qui rendra cela possible si l'écart-type reste le même.
+**(d)** Si l'échantillon avait été de taille n = 7, quelle aurait été la **marge d'erreur**, à un niveau de 99%?
+On peut supposer que la distribution des durées est normale et que l'écart-type reste le même.
+A:
+(a) [66,12 ; 77,88] min (b) Si on refaisait l'échantillonnage une infinité de fois, 95 % des intervalles construits ainsi contiendraient la vraie durée moyenne (c) 63 groupes (d) ME ≈ 25,22 min
+H:
+(a) $n \geq 30$ : $\bar{x} \pm z_{\alpha/2}\frac{s}{\sqrt{n}}$. (c) $n = \left(\frac{z_{\alpha/2}\,\sigma}{ME}\right)^{2}$, arrondi vers le haut. (d) $n < 30$ et population normale : Student à $n - 1$ degrés de liberté.
+S:
+**(a)** $n = 36 \geq 30$ : par le théorème central limite, $\overline{X}$ suit environ une loi normale. Taux de sondage inférieur à 5 % : pas de facteur de correction. À 95 %, $z_{0,025} = 1,96$.
+$$ME = z_{\alpha/2}\frac{s}{\sqrt{n}} = 1,96 \times \frac{18}{\sqrt{36}} = 1,96 \times 3 = 5,88 \text{ min}$$
+$$IC = [72 - 5,88 ; 72 + 5,88] = [66,12 ; 77,88] \text{ min}$$
+**(b)** Intuitivement : on peut être confiant à 95 % que la vraie durée moyenne d'une partie à 4 joueurs est entre 66,12 et 77,88 min. Plus rigoureusement : si on prenait une infinité d'échantillons de 36 groupes et qu'on construisait un intervalle avec chacun, 95 % de ces intervalles contiendraient la vraie moyenne de la population.
+**(c)** À 99 %, $z_{0,005} = 2,576$ ; on garde $ME = 5,88$ min.
+$$n = \left(\frac{z_{\alpha/2}\,\sigma}{ME}\right)^{2} = \left(\frac{2,576 \times 18}{5,88}\right)^{2} \approx 62,2$$
+On arrondit vers le haut : **63 groupes**.
+**(d)** $n = 7 < 30$, mais la population est normale : on utilise la loi de Student avec $\nu = 7 - 1 = 6$ degrés de liberté. À 99 % : $t_{0,005 ;\, 6} = 3,707$.
+$$ME = t_{\alpha/2 ;\, n-1}\frac{s}{\sqrt{n}} = 3,707 \times \frac{18}{\sqrt{7}} \approx 25,22 \text{ min}$$
+
+=== proba-revf-q19 | 8 | Exercices supplémentaires examen final | exercice | Q19 (révision finale)
+Q:
+Le registre de l'état civil d'une région recense 2 347 mariages célébrés en 2019. Pour estimer la proportion de mariages qui se terminent par un divorce dans les 5 ans, on tire un échantillon aléatoire simple sans remise de 612 mariages et on vérifie leur statut à la fin de 2024. Parmi eux, 67 se sont terminés par un divorce.
+**(a)** Calculer la proportion observée et le taux de sondage. Peut-on négliger le facteur de correction? Vérifier aussi que l'approximation normale est valable.
+**(b)** Estimez la proportion des mariages de 2019 s'étant terminés par un divorce avant 2024 avec un intervalle de confiance à 98 %.
+**(c)** Pour chaque changement, dites quel sera l'effet sur l'intervalle de confiance. Un seul de ces changements est actif à la fois.
+(i) Le niveau de confiance passe à 99%.      (ii) La taille de l'échantillon passe à 900 mariages.
+A:
+(a) $p \approx 0,1095$ ; taux de sondage ≈ 26,1 % > 5 % : on ne peut pas négliger la correction ; approximation valable ($np = 67 \geq 5$ et $n(1 - p) = 545 \geq 5$) (b) [0,0842 ; 0,1348], soit [8,42 % ; 13,48 %] (c) (i) Plus large (ii) Plus étroit
+H:
+Taux de sondage $\frac{n}{N}$ : plus de 5 % → facteur de correction $\sqrt{\frac{N - n}{N - 1}}$. IC : $p \pm z_{\alpha/2}\sqrt{\frac{p(1 - p)}{n}}\sqrt{\frac{N - n}{N - 1}}$.
+S:
+**(a)** $$p = \frac{67}{612} \approx 0,1095 \qquad \frac{n}{N} = \frac{612}{2347} \approx 0,261 = 26,1\,\% > 5\,\%$$
+Sans remise avec un taux de sondage plus grand que 5 % : on **ne peut pas** négliger le facteur de correction. Approximation normale : $n = 612 \geq 30$, $np = 67 \geq 5$ et $n(1 - p) = 545 \geq 5$ : valable.
+**(b)** À 98 %, $z_{0,01} = 2,33$.
+$$ME = z_{\alpha/2}\sqrt{\frac{p(1 - p)}{n}}\sqrt{\frac{N - n}{N - 1}} = 2,33\sqrt{\frac{0,1095 \times 0,8905}{612}}\sqrt{\frac{2347 - 612}{2347 - 1}}$$
+$$ME = 2,33 \times 0,01262 \times 0,8600 \approx 0,0253$$
+$$IC = [0,1095 - 0,0253 ; 0,1095 + 0,0253] = [0,0842 ; 0,1348] \text{ ou } [8,42\,\% ; 13,48\,\%]$$
+**(c)** (i) Niveau de confiance plus grand : $z_{\alpha/2}$ augmente (2,575 au lieu de 2,33), la marge d'erreur augmente : l'intervalle devient **plus large**.
+(ii) n plus grand : $\sqrt{\frac{p(1 - p)}{n}}$ diminue, la marge d'erreur diminue : l'intervalle devient **plus étroit**.
+
+=== proba-revf-q20 | 8 | Exercices supplémentaires examen final | exercice | Q20 (révision finale)
+Q:
+Une équipe de recherche tire 100 échantillons aléatoires indépendants de la même population. À partir de chaque échantillon, elle construit un intervalle de confiance à 95% pour la moyenne μ (inconnue, mais fixe).
+**(a)** Soit X le nombre d'intervalles qui contiennent la vraie moyenne μ. Quelle loi suit X? Justifier chaque condition et donner les paramètres.
+**(b)** Quelle est la probabilité qu'**au moins 98** des 100 intervalles contiennent μ?
+**(c)** Combien d'intervalles s'attend-on à voir contenir μ?
+**(d)** Refaire (b) avec des intervalles à 90%, puis à 99%. Que conclure?
+A:
+(a) $X \sim B(100 ; 0,95)$ (b) $P(X \geq 98) \approx 0,1183$ (c) $E(X) = 95$ intervalles (d) À 90 % : ≈ 0,0019 ; à 99 % : ≈ 0,9206. Plus le niveau de confiance est élevé, plus il est probable que presque tous les intervalles contiennent μ
+H:
+Chaque intervalle « contient μ » avec probabilité égale au niveau de confiance. Vérifier les 4 conditions de la loi binomiale. « Au moins 98 » = P(98) + P(99) + P(100). $E(X) = np$.
+S:
+**(a)** Conditions de la loi binomiale :
+- 100 essais (les 100 intervalles), nombre fixe ;
+- deux issues pour chaque intervalle : il contient μ (succès) ou non ;
+- $p = 0,95$ (niveau de confiance), la même pour chaque intervalle ;
+- les échantillons sont indépendants, donc les essais aussi.
+X compte les succès : $X \sim B(100 ; 0,95)$.
+**(b)** $$P(X \geq 98) = P(X = 98) + P(X = 99) + P(X = 100)$$
+$$= \binom{100}{98}(0,95)^{98}(0,05)^{2} + \binom{100}{99}(0,95)^{99}(0,05) + (0,95)^{100}$$
+$$\approx 0,0812 + 0,0312 + 0,0059 = 0,1183$$
+**(c)** $$E(X) = np = 100 \times 0,95 = 95 \text{ intervalles}$$
+**(d)** Même calcul avec $p = 0,90$, puis $p = 0,99$ :
+$$p = 0,90 : P(X \geq 98) \approx 0,0016 + 0,0003 + 0,0000 \approx 0,0019$$
+$$p = 0,99 : P(X \geq 98) \approx 0,1849 + 0,3697 + 0,3660 \approx 0,9206$$
+Plus le niveau de confiance est élevé, plus il est probable que presque tous les intervalles contiennent μ.
+
+=== proba-revf-q21 | 8 | Exercices supplémentaires examen final | exercice | Q21 (révision finale)
+Q:
+On retrouve dans l'histogramme à droite la répartition de toutes les vidéos sur la plateforme YouTube comptabilisant 10 000 vues ou moins, selon le nombre de vues.
+[[fig:proba-revf-21]]
+**(a)** Quel est le type/nature de la variable étudiée?
+**(b)** Décrivez une unité statistique dans ce contexte.
+**(c)** Identifiez la **classe modale** et la **classe médiane**.
+**(d)** Dites dans quelle classe tombent chacun des quantiles suivants : $V_{1}$, $D_{9}$, $Q_{2}$ et $C_{96}$.
+**(e)** Estimez le nombre de vues moyen des vidéos de 10 000 vues ou moins.
+Pour les questions suivantes, on suppose que le nombre de vues moyen de la population des vidéos de 10 000 vues ou moins est 2 300 vues avec un écart-type de 2 000 vues.
+**(f)** On sélectionne un grand nombre d'échantillons de 45 vidéos ayant 10 000 vues ou moins. Pour chacune, on calcule le nombre de vues moyen au sein de l'échantillon. Décrivez la distribution de ces moyennes en discutant de sa forme, sa moyenne et de son écart-type.
+**(g)** Si on choisit une vidéo ayant 10 000 vues ou moins, quelle est la probabilité qu'elle ait au moins 6 000 vues?
+**(h)** Si on sélectionne un échantillon aléatoire de 45 vidéos ayant 10 000 vues ou moins, quelle est la probabilité que le nombre de vues moyen dans l'échantillon soit inférieur à 2200 vues?
+A:
+(a) Quantitative discrète (b) Une vidéo YouTube de 10 000 vues ou moins (en 2026) (c) Classe modale et classe médiane : [0 ; 2000[ (d) $V_{1}$ : [0 ; 2000[ ; $D_{9}$ : [4000 ; 6000[ ; $Q_{2}$ : [0 ; 2000[ ; $C_{96}$ : [6000 ; 8000[ (e) ≈ 2260 vues (f) Environ normale, moyenne 2300 vues, écart-type ≈ 298,1 vues (g) 8 % (h) ≈ 0,3669
+H:
+Quantiles : $V_{k}$ = k × 5 %, $D_{k}$ = k × 10 %, $Q_{k}$ = k × 25 %, $C_{k}$ = k %. Utiliser les pourcentages cumulés. Moyenne estimée avec les milieux de classe. (f) Théorème central limite : $\overline{X} \sim N\left(\mu ; \left(\frac{\sigma}{\sqrt{n}}\right)^{2}\right)$ si $n \geq 30$.
+S:
+**(a)** On compte des vues : variable **quantitative discrète** (regroupée en classes).
+**(b)** Une vidéo YouTube de 10 000 vues ou moins (en 2026).
+**(c)** Classe modale : celle du plus grand pourcentage, [0 ; 2000[ (65 %). Pourcentages cumulés : 65 %, 83 %, 92 %, 97 %, 100 %. Les 50 % sont atteints dans la 1re classe : la classe médiane est aussi [0 ; 2000[.
+**(d)** Avec les pourcentages cumulés (65 ; 83 ; 92 ; 97 ; 100) :
+- $V_{1}$ (5 %) : [0 ; 2000[ ;
+- $D_{9}$ (90 %) : 83 % < 90 % ≤ 92 %, donc [4000 ; 6000[ ;
+- $Q_{2}$ (50 %) : [0 ; 2000[ ;
+- $C_{96}$ (96 %) : 92 % < 96 % ≤ 97 %, donc [6000 ; 8000[.
+**(e)** Avec les milieux de classe (1000, 3000, 5000, 7000, 9000) :
+$$\mu \approx 0,65(1000) + 0,18(3000) + 0,09(5000) + 0,05(7000) + 0,03(9000) = 2260 \text{ vues}$$
+**(f)** Par le théorème central limite ($n = 45 \geq 30$), la distribution des moyennes est approximativement **normale** (en forme de cloche), de moyenne $\mu = 2300$ vues et d'écart-type
+$$\frac{\sigma}{\sqrt{n}} = \frac{2000}{\sqrt{45}} \approx 298,1 \text{ vues}$$
+**(g)** D'après l'histogramme : $5\,\% + 3\,\% = 8\,\%$. On ne doit **pas** utiliser la loi normale ici : la distribution des vues d'une vidéo est très asymétrique (le TCL ne s'applique qu'aux moyennes).
+**(h)** $$P(\overline{X} < 2200) = P\left(Z < \frac{2200 - 2300}{2000/\sqrt{45}}\right) = P(Z < -0,34) = 0,5 - 0,1331 = 0,3669 \text{ ou } 36,69\,\%$$
+
+=== proba-revf-q22 | 8 | Exercices supplémentaires examen final | exercice | Q22 (révision finale)
+Q:
+Lors de son exploration d'une planète inconnue, Steven fait la rencontre d'une communauté extraterrestre. À première vue, il trouve les habitants particulièrement petits. Intrigué, il demande à son guide quelle est la taille moyenne des individus de cette planète.
+Son guide lui répond fièrement que la taille moyenne des extraterrestres est de 1,15 m. Steven, qui trouve cette affirmation plutôt difficile à croire, décide de mener sa propre enquête afin de rejeter cette moyenne en faveur d'une plus petite.
+Il sélectionne aléatoirement 23 extraterrestres et mesure leur taille. L'échantillon est sélectionné sans remise avec un taux de sondage inférieur à 5%. On suppose également que les tailles des extraterrestres sont distribués environ normalement dans la population. Les données recueillies sont présentées ci-dessous :
+**Tailles (en m) des 23 extraterrestres**
+| 0,77 | 0,82 | 0,85 | 0,88 | 0,91 | 1,01 | 1,02 | 1,03 | 1,04 | 1,05 | 1,06 | 1,06 |
+| 1,09 | 1,09 | 1,10 | 1,12 | 1,20 | 1,24 | 1,28 | 1,29 | 1,32 | 1,41 | 1,43 | |
+Déterminez si les données recueillies permettent à Steven de remettre en doute l'affirmation de son guide, au seuil de signification de 5 %.
+Note : Rappelez-vous que votre calculatrice a des commandes pour calculer une moyenne et un écart-type! Vous aurez le droit de les utiliser à l'examen final.
+A:
+$\bar{x} = 1,09$ m ; $s = 0,18$ m ; $t \approx -1,60 > -1,717$ : on ne rejette pas $H_{0}$. Il n'y a pas lieu de croire que la taille moyenne est inférieure à 1,15 m.
+H:
+« Rejeter cette moyenne en faveur d'une plus petite » : $H_{1} : \mu < 1,15$ (unilatéral à gauche). $n = 23 < 30$, population normale : Student avec $\nu = 22$.
+S:
+Calcul de $\bar{x}$ et de $s$ (mode statistique de la calculatrice) : $\sum x = 25,07$ et $\sum x^{2} = 28,0391$.
+$$\bar{x} = \frac{25,07}{23} = 1,09 \text{ m} \qquad s = \sqrt{\frac{\sum x^{2} - \frac{(\sum x)^{2}}{n}}{n - 1}} = \sqrt{\frac{28,0391 - \frac{25,07^{2}}{23}}{22}} = \sqrt{\frac{0,7128}{22}} = 0,18 \text{ m}$$
+**1) Hypothèses :** $H_{0} : \mu = 1,15$ m ; $H_{1} : \mu < 1,15$ m (unilatéral à gauche).
+**2) Seuil :** $\alpha = 0,05$.
+**3) Conditions :** $n = 23 < 30$, mais la population est distribuée normalement ; taux de sondage inférieur à 5 % (pas de correction). On applique la loi de Student à $\nu = 23 - 1 = 22$ degrés de liberté : $\frac{\overline{X} - 1,15}{s/\sqrt{23}} = T \sim T_{22}$.
+**4) Valeur critique :** $-t_{0,05 ;\, 22} = -1,717$ (esquisse : courbe de Student, zone de rejet à gauche de −1,717).
+**5) Règle de décision :** on rejette $H_{0}$ si $t \leq -1,717$.
+**6) Statistique :**
+$$t = \frac{\bar{x} - \mu_{0}}{s/\sqrt{n}} = \frac{1,09 - 1,15}{0,18/\sqrt{23}} = \frac{-0,06}{0,0375} \approx -1,60$$
+**7) Décision :** $-1,60 > -1,717$ : la statistique n'est **pas** dans la zone de rejet. Sur la base de l'échantillon, au seuil de 5 % et en vertu de la règle de décision, on ne rejette pas $H_{0}$. Il n'y a pas lieu de croire que la taille moyenne des extraterrestres de cette planète est inférieure à 1,15 m.
+(Le corrigé écrit « dans la zone de rejet! » à l'étape 6, mais −1,60 est à droite de −1,717 ; sa décision, ne pas rejeter $H_{0}$, est la bonne.)
+
+=== proba-revf-q23 | 8 | Exercices supplémentaires examen final | exercice | Q23 (révision finale)
+Q:
+Après avoir enquêté sur la taille des extraterrestres, Steven remarque une autre particularité assez intrigante : plusieurs individus de cette planète possèdent des cornes, alors que d'autres n'en ont pas.
+Curieux, il demande à son guide quelle proportion des extraterrestres naissent avec des cornes. Celui-ci lui affirme que 12 % des extraterrestres viennent au monde avec des cornes.
+Steven doute de cette affirmation. Toutefois, il ne dispose d'aucune raison de croire que cette proportion est nécessairement plus grande ou plus petite que celle annoncée par son guide. Il décide donc de mener sa propre enquête.
+Il sélectionne aléatoirement 196 extraterrestres et constate que 34 d'entre eux possèdent des cornes. On suppose que le taux de sondage est de 0,5%.
+**(a)** À l'aide d'un test d'hypothèse réalisé au seuil de signification de 3 %, déterminez si les données recueillies permettent à Steven de remettre en doute l'affirmation de son guide.
+**(b)** Dans ce contexte, à quoi correspondrait une erreur de première espèce?
+A:
+(a) $p = 0,1735$ ; $z \approx 2,30 \geq 2,17$ : on rejette $H_{0}$. Il y a lieu de croire que la proportion d'extraterrestres avec des cornes est différente de 12 %. (Le corrigé du prof donne $z \approx 2,15$ et ne rejette pas : le calcul donne 2,30.) (b) Rejeter $H_{0}$ alors qu'elle est vraie : conclure que la proportion n'est pas 12 % alors qu'elle l'est réellement.
+H:
+Aucune raison de croire « plus grande » ou « plus petite » : test **bilatéral**, $H_{1} : \pi \neq 0,12$. À 3 %, $\frac{\alpha}{2} = 0,015$ de chaque côté. $z = \frac{p - \pi_{0}}{\sqrt{\pi_{0}(1 - \pi_{0})/n}}$.
+S:
+**(a)**
+**1) Hypothèses :** $H_{0} : \pi = 0,12$ ; $H_{1} : \pi \neq 0,12$ (test bilatéral).
+**2) Seuil :** $\alpha = 0,03$.
+**3) Conditions :** $n = 196 \geq 30$ ; $n\pi_{0} = 196(0,12) = 23,52 \geq 5$ ; $n(1 - \pi_{0}) = 172,48 \geq 5$ ; taux de sondage inférieur à 5 % (pas de correction). Ainsi $\frac{P - 0,12}{\sqrt{\frac{(0,12)(0,88)}{196}}} = Z \sim N(0 ; 1)$.
+**4) Valeurs critiques :** $\frac{\alpha}{2} = 0,015$ de chaque côté, donc aire de 0,4850 entre 0 et z : $z_{0,015} = 2,17$ et $-z_{0,015} = -2,17$ (esquisse : deux zones de rejet, à gauche de −2,17 et à droite de 2,17).
+**5) Règle de décision :** on rejette $H_{0}$ si $|z| \geq 2,17$.
+**6) Statistique :** $p = \frac{34}{196} \approx 0,1735$.
+$$z = \frac{p - \pi_{0}}{\sqrt{\frac{\pi_{0}(1 - \pi_{0})}{n}}} = \frac{0,1735 - 0,12}{\sqrt{\frac{0,12 \times 0,88}{196}}} = \frac{0,0535}{0,02321} \approx 2,30$$
+**7) Décision :** $|2,30| \geq 2,17$ : la statistique est dans la zone de rejet. Sur la base de l'échantillon, au seuil de 3 % et en vertu de la règle de décision, on rejette $H_{0}$. Il y a lieu de croire que la proportion des extraterrestres avec des cornes est différente de 12 %.
+Attention : le corrigé du prof donne $z \approx 2,15$ et ne rejette pas $H_{0}$. Avec les données de l'énoncé ($p = \frac{34}{196}$), le calcul donne bien $z \approx 2,30$ ; il faudrait 33 extraterrestres à cornes sur 196 pour obtenir $z \approx 2,08$ et ne pas rejeter. Vérifie avec Steven si tu as un doute.
+**(b)** Une erreur de première espèce, c'est rejeter $H_{0}$ alors qu'elle est vraie. Ici : conclure que la proportion d'extraterrestres avec des cornes est différente de 12 % alors qu'elle est réellement de 12 %.
+
+=== proba-revf-q24 | 8 | Exercices supplémentaires examen final | exercice | Q24 (révision finale)
+Q:
+Steven se demande s'il existe un lien entre la place qu'occupent habituellement les élèves en classe et leurs résultats scolaires au collège de Bois-de-Boulogne. Il prélève un échantillon aléatoire de 240 élèves répartis dans plusieurs classes au collège de Bois-de-Boulogne. Pour chacun, il note la place habituelle (avant, milieu ou arrière) et le quartile auquel appartient sa note finale par rapport à l'ensemble des élèves de sa classe, Q1 regroupant les notes les plus faibles et Q4 les plus fortes. Les résultats sont présentés dans le tableau suivant.
+**Quartile dans la classe**
+| Place en classe | Q1 | Q2 | Q3 | Q4 | Total |
+| Avant | 10 | 16 | 23 | 31 | 80 |
+| Milieu | 22 | 26 | 24 | 24 | 96 |
+| Arrière | 22 | 16 | 15 | 11 | 64 |
+| Total | 54 | 58 | 62 | 66 | 240 |
+**(a)** Définissez la population, l'échantillon et une unité statistique dans ce contexte.
+**(b)** Quelle est la nature de la variable Place en classe?
+**(c)** Les quartiles séparent une série statistique en 4 parties environ égales. Ici, les totaux des colonnes sont assez différents. Comment est-ce possible?
+**(d)** Si on sélectionne une personne au hasard dans l'échantillon, quelle est la probabilité...
+(i) ... qu'elle s'assoit au milieu?
+(ii) ... qu'elle se trouve dans le troisième quartile de sa classe?
+(iii) ... qu'elle s'assoit à l'avant **et** est au-dessus de la médiane de sa classe.
+(iv) ... qu'elle fasse partie du quatrième quartile sachant qu'elle s'assoit à l'arrière.
+**(e)** Au seuil de signification de 2 %, peut-on conclure à l'existence d'un lien entre la place en classe et le quartile de la note finale dans la classe?
+**(f)** Peut-on affirmer que s'asseoir à l'avant améliore les résultats? Justifiez.
+**(g)** Dans ce contexte, à quoi correspondrait une erreur de **deuxième espèce**?
+A:
+(a) Population : tous les élèves du collège de Bois-de-Boulogne ; échantillon : les 240 élèves choisis ; unité : un élève du collège (b) Qualitative ordinale (c) Les quartiles sont établis pour toute la classe, l'échantillon n'en contient qu'une partie (d) (i) 0,40 (ii) ≈ 0,2583 (iii) 0,225 (iv) ≈ 0,1719 (e) $\chi^{2} \approx 15,31 \geq 15,033$ : on rejette $H_{0}$, les variables sont liées (f) Non : étude observationnelle, lien n'est pas causalité (g) Ne pas rejeter l'indépendance alors que les variables sont réellement liées
+H:
+(d) $P(A) = \frac{n(A)}{n(S)}$ ; « au-dessus de la médiane » = Q3 ou Q4 ; (iv) on se limite à la ligne « Arrière ». (e) Fréquences théoriques $\frac{(\text{total de la ligne})(\text{total de la colonne})}{240}$, $\nu = (l - 1)(c - 1)$, $\chi^{2} = \sum\frac{(o - t)^{2}}{t}$.
+S:
+**(a)** Population : tous les élèves du collège de Bois-de-Boulogne. Échantillon : les 240 élèves choisis. Unité statistique : un élève du collège.
+**(b)** Les valeurs (avant, milieu, arrière) sont des catégories qui ont un ordre : variable **qualitative ordinale**.
+**(c)** Les quartiles sont établis à partir de **toute** la classe de chaque élève, alors que l'échantillon ne contient qu'une partie des élèves de chaque classe. Le hasard de l'échantillonnage peut donc donner des totaux inégaux.
+**(d)** (i) $P(\text{Milieu}) = \frac{96}{240} = 0,40$ ou 40 %
+(ii) $P(Q3) = \frac{62}{240} \approx 0,2583$ ou 25,83 %
+(iii) Au-dessus de la médiane = Q3 ou Q4 : $P(\text{Avant} \cap (Q3 \cup Q4)) = \frac{23 + 31}{240} = \frac{54}{240} = 0,225$ ou 22,5 %
+(iv) $P(Q4 \mid \text{Arrière}) = \frac{11}{64} \approx 0,1719$ ou 17,19 %
+**(e)** Test d'indépendance du khi carré.
+**1) Hypothèses :** $H_{0}$ : le quartile de la note finale d'un élève est indépendant de sa place en classe. $H_{1}$ : les variables sont liées.
+**2) Seuil :** $\alpha = 0,02$.
+**3) Conditions :** fréquences théoriques $t = \frac{(\text{total de la ligne})(\text{total de la colonne})}{240}$ :
+| t | Q1 | Q2 | Q3 | Q4 |
+| Avant | 18,00 | 19,33 | 20,67 | 22,00 |
+| Milieu | 21,60 | 23,20 | 24,80 | 26,40 |
+| Arrière | 14,40 | 15,47 | 16,53 | 17,60 |
+Toutes plus grandes que 5 : le test s'applique.
+**4) Valeur critique :** $\nu = (3 - 1)(4 - 1) = 6$ ; $\chi^{2}_{6 ;\, 0,02} = 15,033$ (esquisse : zone de rejet à droite).
+**5) Règle de décision :** on rejette $H_{0}$ si $\chi^{2} \geq 15,033$.
+**6) Statistique :** $\chi^{2} = \sum\frac{(o - t)^{2}}{t}$ :
+| (o − t)²/t | Q1 | Q2 | Q3 | Q4 |
+| Avant | 3,556 | 0,575 | 0,263 | 3,682 |
+| Milieu | 0,007 | 0,338 | 0,026 | 0,218 |
+| Arrière | 4,011 | 0,018 | 0,142 | 2,475 |
+$$\chi^{2} \approx 15,31$$
+**7) Décision :** $15,31 \geq 15,033$ : dans la zone de rejet. Sur la base de l'échantillon, au seuil de 2 % et en vertu de la règle de décision, on rejette $H_{0}$. Il y a lieu de penser que la place d'un élève en classe est liée au quartile de sa note finale dans sa classe.
+**(f)** Non. C'est une étude observationnelle : par exemple, les élèves les plus motivés peuvent choisir de s'asseoir à l'avant. Il y a un lien, mais on ne peut pas affirmer que l'un cause l'autre.
+**(g)** Une erreur de deuxième espèce, c'est ne pas rejeter $H_{0}$ alors qu'elle est fausse. Ici : conclure que la place et le quartile sont indépendants alors qu'ils sont réellement liés dans la population.
+</script>
   <!-- Résumés de la matière par section (examens finaux) : « === cours | section exacte », puis ## titres d'encadrés -->
   <script type="text/plain" id="sumData">
 === em | 8.3 Le champ magnétique d'un fil infini
@@ -12646,6 +13278,7 @@ $$\nu = (\text{nb de modalités de la 1re variable} - 1)(\text{nb de modalités 
       int: '<mo>∫</mo>', sum: '<mo>∑</mo>', partial: '<mi>∂</mi>', cos: '<mi>cos</mi><mspace width="0.17em"/>',
       kappa: "<mi>κ</mi>", varepsilon: "<mi>ε</mi>", epsilon: "<mi>ε</mi>", tau: "<mi>τ</mi>", rho: "<mi>ρ</mi>", ell: "<mi>ℓ</mi>",
       Omega: '<mi mathvariant="normal">Ω</mi>', parallel: "<mo>∥</mo>",
+      cap: "<mo>∩</mo>", cup: "<mo>∪</mo>", mid: '<mo lspace="0.25em" rspace="0.25em">|</mo>', emptyset: "<mi>∅</mi>",
       pm: "<mo>±</mo>", dots: "<mo>…</mo>", ln: '<mi>ln</mi><mspace width="0.17em"/>', log: '<mi>log</mi><mspace width="0.17em"/>',
       ",": '<mspace width="0.17em"/>', ";": '<mspace width="0.28em"/>', quad: '<mspace width="1em"/>', qquad: '<mspace width="2em"/>',
       "%": "<mo>%</mo>", " ": '<mspace width="0.25em"/>', "{": '<mo stretchy="false">{</mo>', "}": '<mo stretchy="false">}</mo>',
@@ -12712,6 +13345,8 @@ $$\nu = (\text{nb de modalités de la 1re variable} - 1)(\text{nb de modalités 
           if (/[a-zA-Z]/.test(s[i])) { while (i < s.length && /[a-zA-Z]/.test(s[i])) name += s[i++]; }
           else name = s[i++];
           if (name === "frac" || name === "dfrac" || name === "tfrac") { const a = readGroupRaw(), b = readGroupRaw(); return [`<mfrac><mrow>${sub(a)}</mrow><mrow>${sub(b)}</mrow></mfrac>`]; }
+          // Coefficient binomial (n au-dessus de r, entre parenthèses), version 60
+          if (name === "binom") { const a = readGroupRaw(), b = readGroupRaw(); return [`<mrow><mo>(</mo><mfrac linethickness="0"><mrow>${sub(a)}</mrow><mrow>${sub(b)}</mrow></mfrac><mo>)</mo></mrow>`]; }
           if (name === "overset") { const a = readGroupRaw(), b = readGroupRaw(); return [`<mover><mrow>${sub(b)}</mrow><mrow><mstyle scriptlevel="1">${sub(a)}</mstyle></mrow></mover>`]; }
           if (name === "sqrt") {
             while (s[i] === " ") i++;
@@ -13092,7 +13727,10 @@ $$\nu = (\text{nb de modalités de la 1re variable} - 1)(\text{nb de modalités 
         <text x="315" y="101" text-anchor="end" font-size="15" fill="#1e293b">pH = 8,72</text>
         <text x="22" y="153" font-size="15" font-style="italic" fill="#1e293b" transform="rotate(-90 22 153)" text-anchor="middle">pH</text>
         <text x="283" y="318" text-anchor="middle" font-size="15" fill="#1e293b">Volume (mL)</text>
-      </svg>`
+      </svg>`,
+      "proba-revf-21": `<svg viewBox="0 0 540 350" role="img" aria-label="Histogramme : répartition des vidéos de moins de 10 000 vues sur YouTube selon le nombre de vues (en milliers), 2026. Classes de 2 000 vues : [0 ; 2[ 65 % ; [2 ; 4[ 18 % ; [4 ; 6[ 9 % ; [6 ; 8[ 5 % ; [8 ; 10] 3 %."><text x="290" y="22" font-size="13" text-anchor="middle"   fill="#1e293b">Répartition des vidéos de moins de 10 000 vues sur</text><text x="290" y="39" font-size="13" text-anchor="middle"   fill="#1e293b">Youtube, selon le nombre de vues (en milliers), 2026</text><rect x="80" y="75.5" width="84" height="214.5" fill="#2b4c7e" stroke="#ffffff" stroke-width="1.5"/><text x="122" y="68.5" font-size="14" text-anchor="middle"   fill="#1e293b">65 %</text><rect x="164" y="230.6" width="84" height="59.4" fill="#2b4c7e" stroke="#ffffff" stroke-width="1.5"/><text x="206" y="223.6" font-size="14" text-anchor="middle"   fill="#1e293b">18 %</text><rect x="248" y="260.3" width="84" height="29.7" fill="#2b4c7e" stroke="#ffffff" stroke-width="1.5"/><text x="290" y="253.3" font-size="14" text-anchor="middle"   fill="#1e293b">9 %</text><rect x="332" y="273.5" width="84" height="16.5" fill="#2b4c7e" stroke="#ffffff" stroke-width="1.5"/><text x="374" y="266.5" font-size="14" text-anchor="middle"   fill="#1e293b">5 %</text><rect x="416" y="280.1" width="84" height="9.899999999999999" fill="#2b4c7e" stroke="#ffffff" stroke-width="1.5"/><text x="458" y="273.1" font-size="14" text-anchor="middle"   fill="#1e293b">3 %</text><path d="M80 50 V290 H510" fill="none" stroke="#0f172a" stroke-width="1.6"/><line x1="80" y1="290" x2="80" y2="296" stroke="#0f172a"/><text x="80" y="312" font-size="14" text-anchor="middle"   fill="#1e293b">0</text><line x1="164" y1="290" x2="164" y2="296" stroke="#0f172a"/><text x="164" y="312" font-size="14" text-anchor="middle"   fill="#1e293b">2</text><line x1="248" y1="290" x2="248" y2="296" stroke="#0f172a"/><text x="248" y="312" font-size="14" text-anchor="middle"   fill="#1e293b">4</text><line x1="332" y1="290" x2="332" y2="296" stroke="#0f172a"/><text x="332" y="312" font-size="14" text-anchor="middle"   fill="#1e293b">6</text><line x1="416" y1="290" x2="416" y2="296" stroke="#0f172a"/><text x="416" y="312" font-size="14" text-anchor="middle"   fill="#1e293b">8</text><line x1="500" y1="290" x2="500" y2="296" stroke="#0f172a"/><text x="500" y="312" font-size="14" text-anchor="middle"   fill="#1e293b">10</text><text x="290" y="340" font-size="15" text-anchor="middle"   fill="#1e293b">Nombre de vues (en milliers)</text><text x="30" y="170" font-size="15" text-anchor="middle" fill="#1e293b" transform="rotate(-90 30 170)">Pourcentage des vidéos (%)</text></svg>`,
+      "proba-revf-c1": `<svg viewBox="0 0 490 360" role="img" aria-label="Diagramme de Venn : P seulement 20 ; P et G seulement 20 ; G seulement 25 ; P et B seulement 13 ; les trois 15 ; G et B seulement 15 ; B seulement 9 ; aucun 3."><rect x="15" y="12" width="460" height="336" fill="none" stroke="#0f172a" stroke-width="1.6"/><circle cx="190" cy="135" r="98" fill="none" stroke="#0f172a" stroke-width="1.8"/><circle cx="300" cy="135" r="98" fill="none" stroke="#0f172a" stroke-width="1.8"/><circle cx="245" cy="228" r="98" fill="none" stroke="#0f172a" stroke-width="1.8"/><text x="105" y="52" font-size="20" text-anchor="middle"  font-style="italic" fill="#1e293b">P</text><text x="388" y="52" font-size="20" text-anchor="middle"  font-style="italic" fill="#1e293b">G</text><text x="352" y="322" font-size="20" text-anchor="middle"  font-style="italic" fill="#1e293b">B</text><text x="148" y="118" font-size="19" text-anchor="middle"   fill="#1e293b">20</text><text x="245" y="92" font-size="19" text-anchor="middle"   fill="#1e293b">20</text><text x="342" y="118" font-size="19" text-anchor="middle"   fill="#1e293b">25</text><text x="190" y="212" font-size="19" text-anchor="middle"   fill="#1e293b">13</text><text x="245" y="168" font-size="19" text-anchor="middle"   fill="#1e293b">15</text><text x="300" y="212" font-size="19" text-anchor="middle"   fill="#1e293b">15</text><text x="245" y="282" font-size="19" text-anchor="middle"   fill="#1e293b">9</text><text x="42" y="334" font-size="19" text-anchor="middle"   fill="#1e293b">3</text></svg>`,
+      "proba-revf-c12": `<svg viewBox="0 0 470 340" role="img" aria-label="Arbre de probabilité : S 0,50 puis E 0,02 et E' 0,98 ; B 0,30 puis E 0,04 et E' 0,96 ; M 0,20 puis E 0,05 et E' 0,95."><line x1="30" y1="170" x2="175" y2="60" stroke="#0f172a" stroke-width="1.6"/><text x="82" y="104" font-size="14" text-anchor="middle"   fill="#1e293b">0,50</text><text x="190" y="66" font-size="18" text-anchor="middle"  font-style="italic" fill="#1e293b">S</text><line x1="205" y1="60" x2="370" y2="25" stroke="#0f172a" stroke-width="1.6"/><line x1="205" y1="60" x2="370" y2="95" stroke="#0f172a" stroke-width="1.6"/><text x="290" y="34" font-size="14" text-anchor="middle"   fill="#1e293b">0,02</text><text x="290" y="98" font-size="14" text-anchor="middle"   fill="#1e293b">0,98</text><text x="385" y="30" font-size="17" text-anchor="start"  font-style="italic" fill="#1e293b">E</text><text x="385" y="101" font-size="17" text-anchor="start"  font-style="italic" fill="#1e293b">E′</text><line x1="30" y1="170" x2="175" y2="170" stroke="#0f172a" stroke-width="1.6"/><text x="100" y="162" font-size="14" text-anchor="middle"   fill="#1e293b">0,30</text><text x="190" y="176" font-size="18" text-anchor="middle"  font-style="italic" fill="#1e293b">B</text><line x1="205" y1="170" x2="370" y2="135" stroke="#0f172a" stroke-width="1.6"/><line x1="205" y1="170" x2="370" y2="205" stroke="#0f172a" stroke-width="1.6"/><text x="290" y="144" font-size="14" text-anchor="middle"   fill="#1e293b">0,04</text><text x="290" y="208" font-size="14" text-anchor="middle"   fill="#1e293b">0,96</text><text x="385" y="140" font-size="17" text-anchor="start"  font-style="italic" fill="#1e293b">E</text><text x="385" y="211" font-size="17" text-anchor="start"  font-style="italic" fill="#1e293b">E′</text><line x1="30" y1="170" x2="175" y2="280" stroke="#0f172a" stroke-width="1.6"/><text x="88" y="236" font-size="14" text-anchor="middle"   fill="#1e293b">0,20</text><text x="190" y="286" font-size="18" text-anchor="middle"  font-style="italic" fill="#1e293b">M</text><line x1="205" y1="280" x2="370" y2="245" stroke="#0f172a" stroke-width="1.6"/><line x1="205" y1="280" x2="370" y2="315" stroke="#0f172a" stroke-width="1.6"/><text x="290" y="254" font-size="14" text-anchor="middle"   fill="#1e293b">0,05</text><text x="290" y="318" font-size="14" text-anchor="middle"   fill="#1e293b">0,95</text><text x="385" y="250" font-size="17" text-anchor="start"  font-style="italic" fill="#1e293b">E</text><text x="385" y="321" font-size="17" text-anchor="start"  font-style="italic" fill="#1e293b">E′</text><circle cx="30" cy="170" r="3.5" fill="#0f172a"/></svg>`
     };
 
     // --- Figures d'électricité, dessinées en SVG pour rester nettes et hors ligne
@@ -15544,7 +16182,7 @@ Exemple : « On isole t : $$t = \\frac{1}{k}\\ln\\frac{[\\ce{A}]_{0}}{[\\ce{A}]_
       { id: "anat", name: "Anatomie et physiologie humaines", icon: "🫀", color: "#be123c", chapters: [] },
       { id: "em", name: "Électricité et magnétisme", icon: "⚡", color: "#b45309", chapters: [[1, "Charge électrique"], [2, "Champ électrique"], [3, "Théorème de Gauss"], [4, "Potentiel électrique"], [5, "Condensateurs"], [6, "Courant"], [7, "Circuits"], [8, "Champ magnétique"], [9, "Force magnétique"], [10, "Induction"]], search: "Rechercher (E13, P7, RC…)" },
       { id: "chimie", name: "Chimie des solutions", icon: "🧪", color: "#0f766e", chapters: [[1, "Solutions"], [2, "Cinétique"], [3, "Équilibre"], [4, "Acides/bases"], [5, "Tampons et titrages"], [6, "Oxydoréduction"], [7, "Guide de révision", "Révision"]], search: "Rechercher (2.4, pH, Kp…)" },
-      { id: "proba", name: "Probabilité et statistique", icon: "📊", color: "#4338ca", chapters: [[3, "Lois discrètes"], [4, "Lois continues"], [5, "Estimation"], [6, "Exercices supp. examen 3", "Révision"], [7, "Tests d'hypothèses", "Chap. 6"]], search: "Rechercher (E28, binomiale…)" }
+      { id: "proba", name: "Probabilité et statistique", icon: "📊", color: "#4338ca", chapters: [[3, "Lois discrètes"], [4, "Lois continues"], [5, "Estimation"], [6, "Exercices supp. examen 3", "Révision"], [7, "Tests d'hypothèses", "Chap. 6"], [8, "Exercices supp. examen final", "Révision finale"]], search: "Rechercher (E28, binomiale…)" }
     ];
     const courseById = id => COURSES.find(c => c.id === id);
     // Nom d'un chapitre : « Chapitre 4 » (ou « Chap. 4 »), sauf si le cours lui donne un nom à part (3e élément, ex. « Révision »)
