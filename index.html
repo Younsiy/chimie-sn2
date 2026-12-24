@@ -17221,6 +17221,7 @@ $$\nu = (\text{nb de modalités de la 1re variable} - 1)(\text{nb de modalités 
       migrateOldDrawings();
       applyIdRenames();
       await seedP96();
+      seedEm59();
       setupInput();
 
       $("noteInput").addEventListener("input", function () {
@@ -17266,7 +17267,19 @@ $$\nu = (\text{nb de modalités de la 1re variable} - 1)(\text{nb de modalités 
     // Version 61 : les 96 exercices des examens 1 et 2 de probabilités, déjà faits sur papier, arrivent « Réussi » et « Repassé ».
     // Une seule fois par appareil (clé sn2v2_seed_p96) ; un statut choisi par l'étudiant, ici ou sur un autre appareil, passe toujours avant.
     const SEED_P96 = new Set(EXERCISES.filter(e => /^proba-(ch1-e|ch2-e|rev2-e)\d+$/.test(e.id) || ["proba-ch3-e3", "proba-ch3-e5", "proba-ch3-e8", "proba-ch3-e9"].includes(e.id)).map(e => e.id));
-    function seedValue(lsKey, id) { return SEED_P96.has(id) ? (lsKey === LS.status ? "done" : lsKey === LS.repass ? 1 : undefined) : undefined; }
+    // v63 : clôture des diapos des examens 1 et final uniquement.
+    const SEED_EM59 = new Set([0,10,11,2,16,0,0,0,6,7,7].flatMap((n,ch) =>
+      Array.from({length:n}, (_,i) => 'em-ch' + ch + '-sup' + (i+1))));
+    function seedEm59() {
+      const flag = "sn2v2_seed_em59";
+      if (safeGet(flag, 0)) return;
+      SEED_EM59.forEach(id => {
+        exStatusMap[id] = "done";
+        repassMap[id] = 1;
+      });
+      if (safeSet(LS.status, exStatusMap) && safeSet(LS.repass, repassMap)) safeSet(flag, 1);
+    }
+    function seedValue(lsKey, id) { return (SEED_P96.has(id) || SEED_EM59.has(id)) ? (lsKey === LS.status ? "done" : lsKey === LS.repass ? 1 : undefined) : undefined; }
     async function seedP96() {
       if (safeGet("sn2v2_seed_p96", 0)) return;
       // Déjà connus par la synchro (même effacés) : on n'y touche pas
